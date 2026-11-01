@@ -1,10 +1,10 @@
 package io.github.dirtyredz.evileyeclient.config;
 
-import io.github.dirtyredz.evileyeclient.pickup.PickupSettings;
-import io.github.dirtyredz.evileyeclient.pickup.PickupSettings.AmountDisplay;
-import io.github.dirtyredz.evileyeclient.pickup.PickupSettings.CombineMode;
-import io.github.dirtyredz.evileyeclient.pickup.PickupSettings.EntryBackground;
-import io.github.dirtyredz.evileyeclient.pickup.PickupSettings.ScreenCorner;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings.AmountDisplay;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings.CombineMode;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings.EntryBackground;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings.ScreenCorner;
 import net.minecraft.ChatFormatting;
 import net.neoforged.neoforge.common.ModConfigSpec;
 

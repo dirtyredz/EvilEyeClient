@@ -24,6 +24,21 @@ config="${mod_id}.effects.mixins.json"
 [[mixins]]
 config="${mod_id}.tooltips.mixins.json"
 
+[[mixins]]
+config="${mod_id}.controls.mixins.json"
+
+[[mixins]]
+config="${mod_id}.gestures.mixins.json"
+
+[[mixins]]
+config="${mod_id}.crafting.mixins.json"
+
+[[mixins]]
+config="${mod_id}.defaults.mixins.json"
+
+[[mixins]]
+config="${mod_id}.resourcepacks.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
@@ -38,10 +53,10 @@ config="${mod_id}.tooltips.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-# Optional server-side producers (pick-up receipts, food snapshots); used only when present.
+# Optional server-side partner (pick-up receipts, food snapshots, crafting actions); used only when present.
 [[dependencies.${mod_id}]]
     modId="evileye_tweaks"
     type="optional"
-    versionRange="[0.3.0,)"
+    versionRange="[0.5.0,)"
     ordering="NONE"
     side="BOTH"

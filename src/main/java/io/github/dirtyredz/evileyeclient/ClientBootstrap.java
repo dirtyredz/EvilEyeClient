@@ -1,17 +1,23 @@
 package io.github.dirtyredz.evileyeclient;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
-import io.github.dirtyredz.evileyeclient.effects.HudEffects;
-import io.github.dirtyredz.evileyeclient.effects.ScreenEffects;
-import io.github.dirtyredz.evileyeclient.food.FoodDebugText;
-import io.github.dirtyredz.evileyeclient.food.FoodHud;
-import io.github.dirtyredz.evileyeclient.food.FoodSnapshotState;
-import io.github.dirtyredz.evileyeclient.food.FoodTooltips;
-import io.github.dirtyredz.evileyeclient.health.HealthHud;
-import io.github.dirtyredz.evileyeclient.health.atlas.TintedHeartSource;
+import io.github.dirtyredz.evileyeclient.hud.effects.HudEffects;
+import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
+import io.github.dirtyredz.evileyeclient.hud.food.FoodDebugText;
+import io.github.dirtyredz.evileyeclient.hud.food.FoodHud;
+import io.github.dirtyredz.evileyeclient.hud.food.FoodSnapshotState;
+import io.github.dirtyredz.evileyeclient.hud.food.FoodTooltips;
+import io.github.dirtyredz.evileyeclient.hud.health.HealthHud;
+import io.github.dirtyredz.evileyeclient.hud.health.atlas.TintedHeartSource;
 import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
-import io.github.dirtyredz.evileyeclient.pickup.PickupHud;
+import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControls;
+import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingKeys;
+import io.github.dirtyredz.evileyeclient.inventory.crafting.RecipeBookButton;
+import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
+import io.github.dirtyredz.evileyeclient.screens.advancements.AdvancementScreens;
+import io.github.dirtyredz.evileyeclient.screens.controls.ControlsScreens;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupHud;
 import io.github.dirtyredz.evileyeclient.tooltips.enchantments.EnchantmentDescriptions;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -27,6 +33,7 @@ import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
@@ -68,6 +75,16 @@ final class ClientBootstrap {
         NeoForge.EVENT_BUS.addListener(RenderTooltipEvent.GatherComponents.class, FoodTooltips::onGatherComponents);
         NeoForge.EVENT_BUS.addListener(CustomizeGuiOverlayEvent.DebugText.class, FoodDebugText::onDebugText);
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, FoodSnapshotState::onLoggingOut);
+
+        // Screens, inventory input and crafting controls (wave 3). Options defaults and resource-pack policy
+        // act from their mixins before mods load, so they need no registration.
+        AdvancementScreens.register();
+        ControlsScreens.register();
+        MouseGestures.register();
+        modBus.addListener(RegisterKeyMappingsEvent.class, CraftingKeys::register);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, CraftingControls::onKeyPressed);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, CraftingControls::onMouseClicked);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
 
         if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {
             ThirstOverlays.init(modBus);

@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.config;
 
-import io.github.dirtyredz.evileyeclient.health.HealthSettings;
-import io.github.dirtyredz.evileyeclient.health.HealthSettings.Palette;
+import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
+import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings.Palette;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;

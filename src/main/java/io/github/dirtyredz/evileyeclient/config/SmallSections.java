@@ -1,11 +1,12 @@
 package io.github.dirtyredz.evileyeclient.config;
 
-import io.github.dirtyredz.evileyeclient.food.FoodSettings;
+import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
+import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControlSettings;
 import io.github.dirtyredz.evileyeclient.tooltips.enchantments.EnchantmentSettings;
 import io.github.dirtyredz.evileyeclient.warnings.WarningSettings;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** The three short sections: {@code [warnings]}, {@code [enchantments]} and {@code [food]}. */
+/** The short sections: {@code [warnings]}, {@code [enchantments]}, {@code [food]} and {@code [crafting]}. */
 final class SmallSections {
     private final ModConfigSpec.BooleanValue suppressExperimental;
 
@@ -25,6 +26,10 @@ final class SmallSections {
     private final ModConfigSpec.BooleanValue healthPreview;
     private final ModConfigSpec.BooleanValue saturationOverlay;
     private final ModConfigSpec.BooleanValue offhand;
+
+    private final ModConfigSpec.BooleanValue craftingHotkeys;
+    private final ModConfigSpec.BooleanValue rightClickCraftsStack;
+    private final ModConfigSpec.BooleanValue hideRecipeBookButton;
 
     SmallSections(ModConfigSpec.Builder builder) {
         builder.comment("World creation and loading prompts.").push("warnings");
@@ -56,6 +61,13 @@ final class SmallSections {
         saturationOverlay = builder.comment("Show current saturation over the hunger bar.").define("showSaturationHudOverlay", f.saturationOverlay());
         offhand = builder.comment("Previews also use food held in the off hand.").define("showFoodValuesHudOverlayWhenOffhand", f.offhand());
         builder.pop();
+
+        CraftingControlSettings c = CraftingControlSettings.DEFAULT;
+        builder.comment("Crafting-grid keys and clicks; Evil Eye Tweaks on the server performs them.").push("crafting");
+        craftingHotkeys = builder.comment("The crafting keys (Controls > Key Binds > Crafting) act in crafting screens.").define("hotkeys", c.hotkeys());
+        rightClickCraftsStack = builder.comment("Right-clicking a crafting result crafts a full stack onto the cursor.").define("rightClickCraftsStack", c.rightClickCraftsStack());
+        hideRecipeBookButton = builder.comment("Hide the recipe-book button on crafting screens (EMI and JEI replace it).").define("hideRecipeBookButton", c.hideRecipeBookButton());
+        builder.pop();
     }
 
     WarningSettings warnings() {
@@ -65,6 +77,10 @@ final class SmallSections {
     EnchantmentSettings enchantments() {
         return new EnchantmentSettings(enchantEnabled.get(), enchantOnlyBooks.get(), enchantOnlyTable.get(),
                 enchantRequireShift.get(), ConfigColors.parseNamedOrHex(enchantColor.get()));
+    }
+
+    CraftingControlSettings crafting() {
+        return new CraftingControlSettings(craftingHotkeys.get(), rightClickCraftsStack.get(), hideRecipeBookButton.get());
     }
 
     FoodSettings food() {

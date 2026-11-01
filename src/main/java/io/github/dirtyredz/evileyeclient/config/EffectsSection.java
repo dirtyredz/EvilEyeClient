@@ -1,11 +1,11 @@
 package io.github.dirtyredz.evileyeclient.config;
 
-import io.github.dirtyredz.evileyeclient.effects.EffectSettings;
-import io.github.dirtyredz.evileyeclient.effects.EffectSettings.AmplifierCorner;
-import io.github.dirtyredz.evileyeclient.effects.EffectSettings.Renderer;
-import io.github.dirtyredz.evileyeclient.effects.EffectSettings.ScreenOptions;
-import io.github.dirtyredz.evileyeclient.effects.EffectSettings.WidgetStyle;
-import io.github.dirtyredz.evileyeclient.effects.WidgetType;
+import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
+import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings.AmplifierCorner;
+import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings.Renderer;
+import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings.ScreenOptions;
+import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings.WidgetStyle;
+import io.github.dirtyredz.evileyeclient.hud.effects.WidgetType;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;

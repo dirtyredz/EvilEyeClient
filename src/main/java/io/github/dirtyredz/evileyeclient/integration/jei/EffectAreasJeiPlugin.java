@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.integration.jei;
 
 import io.github.dirtyredz.evileyeclient.EvilEyeClient;
-import io.github.dirtyredz.evileyeclient.effects.ScreenEffects;
+import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;

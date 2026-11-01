@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dirtyredz.evileyeclient.screens.controls.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyBindsScreenAccessor",
+    "KeyEntryAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

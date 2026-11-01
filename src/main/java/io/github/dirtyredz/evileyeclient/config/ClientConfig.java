@@ -1,9 +1,12 @@
 package io.github.dirtyredz.evileyeclient.config;
 
-import io.github.dirtyredz.evileyeclient.effects.EffectSettings;
-import io.github.dirtyredz.evileyeclient.food.FoodSettings;
-import io.github.dirtyredz.evileyeclient.health.HealthSettings;
-import io.github.dirtyredz.evileyeclient.pickup.PickupSettings;
+import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
+import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
+import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
+import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControlSettings;
+import io.github.dirtyredz.evileyeclient.inventory.gestures.GestureSettings;
+import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings;
+import io.github.dirtyredz.evileyeclient.screens.advancements.AdvancementSettings;
 import io.github.dirtyredz.evileyeclient.tooltips.enchantments.EnchantmentSettings;
 import io.github.dirtyredz.evileyeclient.warnings.WarningSettings;
 import net.neoforged.fml.event.config.ModConfigEvent;
@@ -21,6 +24,8 @@ public final class ClientConfig {
     private static final PickupSection PICKUP;
     private static final EffectsSection EFFECTS;
     private static final HealthSection HEALTH;
+    private static final AdvancementsSection ADVANCEMENTS;
+    private static final GesturesSection GESTURES;
 
     private static volatile WarningSettings warnings = WarningSettings.DEFAULT;
     private static volatile PickupSettings pickup = PickupSettings.DEFAULT;
@@ -28,6 +33,9 @@ public final class ClientConfig {
     private static volatile HealthSettings health = HealthSettings.DEFAULT;
     private static volatile EnchantmentSettings enchantments = EnchantmentSettings.DEFAULT;
     private static volatile FoodSettings food = FoodSettings.DEFAULT;
+    private static volatile CraftingControlSettings crafting = CraftingControlSettings.DEFAULT;
+    private static volatile AdvancementSettings advancements = AdvancementSettings.DEFAULT;
+    private static volatile GestureSettings gestures = GestureSettings.DEFAULT;
     private static volatile int generation;
 
     static {
@@ -36,6 +44,8 @@ public final class ClientConfig {
         PICKUP = new PickupSection(builder);
         EFFECTS = new EffectsSection(builder);
         HEALTH = new HealthSection(builder);
+        ADVANCEMENTS = new AdvancementsSection(builder);
+        GESTURES = new GesturesSection(builder);
         SPEC = builder.build();
     }
 
@@ -66,6 +76,18 @@ public final class ClientConfig {
         return food;
     }
 
+    public static CraftingControlSettings crafting() {
+        return crafting;
+    }
+
+    public static AdvancementSettings advancements() {
+        return advancements;
+    }
+
+    public static GestureSettings gestures() {
+        return gestures;
+    }
+
     /** Increments on every reload. */
     public static int generation() {
         return generation;
@@ -77,9 +99,12 @@ public final class ClientConfig {
             warnings = SMALL.warnings();
             enchantments = SMALL.enchantments();
             food = SMALL.food();
+            crafting = SMALL.crafting();
             pickup = PICKUP.read();
             effects = EFFECTS.read();
             health = HEALTH.read();
+            advancements = ADVANCEMENTS.read();
+            gestures = GESTURES.read();
         }
         generation++;
     }
