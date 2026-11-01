@@ -137,6 +137,17 @@ server and do nothing without it. Feature paths are package names (`hud/` groups
 - Not ported: the on-screen buttons (the pack used HOTKEYS), per-mod grid providers (AE2 terminals and
   other modded grids), "transfer to grid".
 
+## Inventory sidebar (`inventory/sidebar/`, replaces FTB Library's sidebar buttons)
+
+- Buttons in the screen's top-left corner of the inventory (survival and creative), in the pack's FTB
+  layout: toggle creative/survival, set day, set night, toggle rain (first row), trash can (second row).
+- Each sends an ordinary command as the player (`gamemode`, `time set`, `weather`, `trashcan`) and is shown
+  only while the server's command tree offers that command to this player: the first four for operators
+  (or single player with cheats), the trash can wherever Evil Eye Essentials runs. Hidden buttons close up.
+- Icons are vanilla items; hovering shows the button's name. EMI and JEI keep their panels clear of it.
+- Settings in `[sidebar]` (on/off, corner, columns, buttons in order). Not ported: FTB's drag-to-edit mode
+  and its config-screen button, buttons other FTB mods add.
+
 ## Villager professions (`integration/professions/`, replaces Just Enough Professions)
 
 - A JEI category "Professions" (shown in EMI through its JEI bridge): one page per registered profession,

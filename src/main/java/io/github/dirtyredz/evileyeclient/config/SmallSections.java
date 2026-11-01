@@ -2,11 +2,16 @@ package io.github.dirtyredz.evileyeclient.config;
 
 import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControlSettings;
+import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarButton;
+import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarLayout;
+import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarSettings;
 import io.github.dirtyredz.evileyeclient.tooltips.enchantments.EnchantmentSettings;
 import io.github.dirtyredz.evileyeclient.warnings.WarningSettings;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** The short sections: {@code [warnings]}, {@code [enchantments]}, {@code [food]} and {@code [crafting]}. */
+import java.util.List;
+
+/** The short sections: {@code [warnings]}, {@code [enchantments]}, {@code [food]}, {@code [crafting]} and {@code [sidebar]}. */
 final class SmallSections {
     private final ModConfigSpec.BooleanValue suppressExperimental;
 
@@ -30,6 +35,11 @@ final class SmallSections {
     private final ModConfigSpec.BooleanValue craftingHotkeys;
     private final ModConfigSpec.BooleanValue rightClickCraftsStack;
     private final ModConfigSpec.BooleanValue hideRecipeBookButton;
+
+    private final ModConfigSpec.BooleanValue sidebarEnabled;
+    private final ModConfigSpec.EnumValue<SidebarLayout.Corner> sidebarCorner;
+    private final ModConfigSpec.IntValue sidebarColumns;
+    private final ModConfigSpec.ConfigValue<List<? extends String>> sidebarButtons;
 
     SmallSections(ModConfigSpec.Builder builder) {
         builder.comment("World creation and loading prompts.").push("warnings");
@@ -68,6 +78,16 @@ final class SmallSections {
         rightClickCraftsStack = builder.comment("Right-clicking a crafting result crafts a full stack onto the cursor.").define("rightClickCraftsStack", c.rightClickCraftsStack());
         hideRecipeBookButton = builder.comment("Hide the recipe-book button on crafting screens (EMI and JEI replace it).").define("hideRecipeBookButton", c.hideRecipeBookButton());
         builder.pop();
+
+        SidebarSettings s = SidebarSettings.DEFAULT;
+        builder.comment("Buttons beside the inventory (survival and creative). Each shows only while the server offers its command to you.").push("sidebar");
+        sidebarEnabled = builder.comment("Show the sidebar.").define("enabled", s.enabled());
+        sidebarCorner = builder.comment("Screen corner: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT or BOTTOM_RIGHT.").defineEnum("position", s.corner());
+        sidebarColumns = builder.comment("Buttons per row.").defineInRange("columns", s.columns(), 1, 16);
+        sidebarButtons = builder.comment("Buttons in order, row by row: gamemode, day, night, rain (operators) and trash_can (Evil Eye Essentials).")
+                .defineListAllowEmpty("buttons", SidebarButton.ids(s.buttons()), () -> "trash_can",
+                        value -> value instanceof String id && !SidebarButton.parse(List.of(id)).isEmpty());
+        builder.pop();
     }
 
     WarningSettings warnings() {
@@ -81,6 +101,11 @@ final class SmallSections {
 
     CraftingControlSettings crafting() {
         return new CraftingControlSettings(craftingHotkeys.get(), rightClickCraftsStack.get(), hideRecipeBookButton.get());
+    }
+
+    SidebarSettings sidebar() {
+        return new SidebarSettings(sidebarEnabled.get(), sidebarCorner.get(), sidebarColumns.get(),
+                SidebarButton.parse(List.copyOf(sidebarButtons.get())));
     }
 
     FoodSettings food() {

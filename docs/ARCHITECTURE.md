@@ -91,6 +91,6 @@ hooks; the one mixin is an accessor that identifies the recipe-book button.
 | Mod | Adapter | Gate |
 |---|---|---|
 | Evil Eye Tweaks | `integration/tweaks/TweaksBridge` | `ModList.isLoaded` before sending inter-mod messages |
-| JEI | `integration/jei/EffectAreasJeiPlugin`, `integration/professions/ProfessionsJeiPlugin` | JEI's `@JeiPlugin` scan |
-| EMI | `integration/emi/EffectAreasEmiPlugin` | EMI's `@EmiEntrypoint` scan |
+| JEI | `integration/jei/ScreenAreasJeiPlugin`, `integration/professions/ProfessionsJeiPlugin` | JEI's `@JeiPlugin` scan |
+| EMI | `integration/emi/ScreenAreasEmiPlugin` | EMI's `@EmiEntrypoint` scan |
 | Thirst Was Taken | `integration/thirst/*` | `ModList.isLoaded("thirst")` in `ClientBootstrap` |

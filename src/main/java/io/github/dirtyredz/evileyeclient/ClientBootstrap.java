@@ -15,6 +15,7 @@ import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControls;
 import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingKeys;
 import io.github.dirtyredz.evileyeclient.inventory.crafting.RecipeBookButton;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
+import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
 import io.github.dirtyredz.evileyeclient.screens.advancements.AdvancementScreens;
 import io.github.dirtyredz.evileyeclient.screens.controls.ControlsScreens;
 import io.github.dirtyredz.evileyeclient.hud.pickup.PickupHud;
@@ -85,6 +86,9 @@ final class ClientBootstrap {
         NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, CraftingControls::onKeyPressed);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, CraftingControls::onMouseClicked);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
+
+        // Inventory sidebar (wave 5, replaces FTB Library's sidebar buttons)
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, InventorySidebar::onScreenInit);
 
         if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {
             ThirstOverlays.init(modBus);

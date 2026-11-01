@@ -5,6 +5,7 @@ import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
 import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControlSettings;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.GestureSettings;
+import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarSettings;
 import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings;
 import io.github.dirtyredz.evileyeclient.screens.advancements.AdvancementSettings;
 import io.github.dirtyredz.evileyeclient.tooltips.enchantments.EnchantmentSettings;
@@ -36,6 +37,7 @@ public final class ClientConfig {
     private static volatile CraftingControlSettings crafting = CraftingControlSettings.DEFAULT;
     private static volatile AdvancementSettings advancements = AdvancementSettings.DEFAULT;
     private static volatile GestureSettings gestures = GestureSettings.DEFAULT;
+    private static volatile SidebarSettings sidebar = SidebarSettings.DEFAULT;
     private static volatile int generation;
 
     static {
@@ -88,6 +90,10 @@ public final class ClientConfig {
         return gestures;
     }
 
+    public static SidebarSettings sidebar() {
+        return sidebar;
+    }
+
     /** Increments on every reload. */
     public static int generation() {
         return generation;
@@ -100,6 +106,7 @@ public final class ClientConfig {
             enchantments = SMALL.enchantments();
             food = SMALL.food();
             crafting = SMALL.crafting();
+            sidebar = SMALL.sidebar();
             pickup = PICKUP.read();
             effects = EFFECTS.read();
             health = HEALTH.read();

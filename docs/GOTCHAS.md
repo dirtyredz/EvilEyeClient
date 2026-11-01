@@ -35,3 +35,6 @@
   keys do nothing (Tab then keeps vanilla's focus behaviour).
 - **Gesture clicks go through `slotClicked`.** The creative inventory overrides it; calling the game mode
   directly would break the creative survival tab.
+- **Sidebar buttons follow the command tree, not the op list.** The server sends each player only the commands
+  they may run, and resends it when their permission level changes; a button appears or disappears the next
+  time the inventory opens. On a server without Evil Eye Essentials the trash can never shows.

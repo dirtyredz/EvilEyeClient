@@ -145,3 +145,12 @@ files, class names (no code) and the keys and packs saved in the pack's instance
   [client]: mode HOTKEYS, right-click crafts stack, hide the vanilla crafting guide. Key defaults from the
   instances' saved options (K, Ctrl+K, Shift+K compress; Tab, Ctrl+Tab refill; others unbound). The key
   names become `key.evileye_client.crafting.*`; saved `key.craftingtweaks.*` values are imported once.
+
+## Wave 5 (0.3.0)
+
+- **FTB Library 2101.1.39 (ARR) sidebar.** Observed from its `assets/ftblibrary/sidebar_buttons/*.json`, its
+  language file and the pack's `ftblibrary-client.snbt` (no code read): `toggle/gamemode` (`/ftblibrary
+  gamemode`, survival/creative), `toggle/day`, `toggle/night`, `toggle/rain` (all `requires_op`), FTB
+  Essentials' `trash_can` (`/trashcan`, needs the server mod) and a config button; position `top_left`, grid
+  gamemode/day/night/rain on row 0, trash can and config on row 1. Ours: same buttons and order through
+  vanilla commands, visibility from the command tree; no config button, edit mode or custom icons.

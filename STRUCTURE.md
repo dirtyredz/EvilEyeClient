@@ -29,6 +29,7 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/crafting/` — crafting keys, key/click handling, recipe-book button hiding, settings
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/crafting/mixin/` — image-button accessor; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/sidebar/` — inventory sidebar buttons: button commands and grid placement (pure), settings, widget, screen adapter
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/` — first-install key, options and server-list defaults (pure key rules plus the applier)
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/` — resource-pack policy (pure parser) and its application
@@ -61,6 +62,7 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 | Key binds | `screens/controls/ControlsScreens`, `SearchableKeyBindsScreen`, `KeyIndex`, `KeySearchQuery`, `KeyEntryFilter` (pure), `FreeKeysList` | Search, filters, sort, free keys, reset all over vanilla's own entries |
 | Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
 | Crafting controls | `inventory/crafting/CraftingKeys`, `CraftingControls`, `RecipeBookButton` | Keys and result right-click become requests to Evil Eye Tweaks |
+| Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
 | Integrations | `integration/tweaks/TweaksBridge`, `jei/*`, `emi/*`, `professions/*`, `thirst/*` | Optional mods, each loaded only when present |

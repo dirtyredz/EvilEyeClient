@@ -1,5 +1,10 @@
 {
   "evileye_client.enchantments.hold_shift": "Hold Shift for enchantment descriptions.",
+  "evileye_client.sidebar.gamemode": "Toggle creative / survival",
+  "evileye_client.sidebar.day": "Set time to day",
+  "evileye_client.sidebar.night": "Set time to night",
+  "evileye_client.sidebar.rain": "Toggle rain",
+  "evileye_client.sidebar.trash_can": "Trash can",
   "enchantment.ars_elemental.soulbound.desc": "The item stays with you when you die instead of dropping.",
   "enchantment.farmersdelight.backstabbing.desc": "Knives deal extra damage when they hit a target from behind.",
   "enchantment.minecraft.aqua_affinity.desc": "Removes the mining speed penalty for breaking blocks while underwater.",

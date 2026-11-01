@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 2026-11-01 - Wave 5: the inventory sidebar replaces FTB Library's (0.3.0)
+
+**Decision.** FTB Library leaves the pack with FTB Essentials (owner ruling: absorb small mods into owned
+mods); its sidebar buttons are rebuilt here as `inventory/sidebar/`. Buttons send vanilla commands (and
+Evil Eye Essentials' `/trashcan`) and are shown from the command tree the server sends, so permissions decide
+visibility with no handshake or server code. Icons are vanilla item renders. **Why:** a client-only mod
+cannot ask the server for permissions, but the command tree is already filtered per player; vanilla items
+need no art and no licence. **Rejected:** server-side toggle commands like FTB's `/ftblibrary day` (the
+vanilla commands do the same); copying FTB's icons (All Rights Reserved); FTB's per-button grid coordinates
+and edit mode (an ordered list and a column count give the same layout).
+
 ## 2026-11-01 - Wave 3: screens, input, crafting keys and first-install defaults (0.2.0)
 
 **Decision.** Better Advancements, Controlling, Mouse Tweaks, Just Enough Professions, Default Options,
