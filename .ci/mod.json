@@ -1,0 +1,49 @@
+{
+  "modId": "evileye_client",
+  "mainPackage": "io.github.dirtyredz.evileyeclient",
+  "profile": "neoforge-1.21.1",
+  "releaseBranch": "main",
+  "datagen": false,
+  "gametests": true,
+  "packSide": "client",
+  "jar": {
+    "requiredEntries": [
+      "META-INF/LICENSE",
+      "META-INF/neoforge.mods.toml",
+      "evileye_client.warnings.mixins.json",
+      "evileye_client.pickup.mixins.json",
+      "evileye_client.effects.mixins.json",
+      "evileye_client.tooltips.mixins.json",
+      "assets/evileye_client/lang/en_us.json",
+      "assets/minecraft/atlases/gui.json",
+      "assets/appleskin/textures/icons.png"
+    ],
+    "forbiddenEntries": [
+      "META-INF/mods.toml",
+      "data/evileye_client/structure/**",
+      "**/*GameTests.class",
+      "**/GameTestFixtures.class"
+    ],
+    "manifestExcludes": [
+      "MixinConfigs"
+    ],
+    "entryContains": [
+      {
+        "entry": "META-INF/neoforge.mods.toml",
+        "contains": "modId=\"evileye_client\""
+      },
+      {
+        "entry": "META-INF/neoforge.mods.toml",
+        "contains": "displayTest=\"IGNORE_ALL_VERSION\""
+      },
+      {
+        "entry": "evileye_client.pickup.mixins.json",
+        "contains": "\"compatibilityLevel\": \"JAVA_21\""
+      },
+      {
+        "entry": "META-INF/LICENSE",
+        "contains": "MIT License"
+      }
+    ]
+  }
+}

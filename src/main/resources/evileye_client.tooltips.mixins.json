@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dirtyredz.evileyeclient.tooltips.enchantments.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ItemEnchantmentsMixin",
+    "ItemStackTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

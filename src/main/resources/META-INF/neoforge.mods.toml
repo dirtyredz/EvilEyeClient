@@ -1,0 +1,47 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/dirtyredz/EvilEyeClient/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+description='''${mod_description}'''
+# Client presentation only: servers neither need nor check it.
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="${mod_id}.warnings.mixins.json"
+
+[[mixins]]
+config="${mod_id}.pickup.mixins.json"
+
+[[mixins]]
+config="${mod_id}.effects.mixins.json"
+
+[[mixins]]
+config="${mod_id}.tooltips.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional server-side producers (pick-up receipts, food snapshots); used only when present.
+[[dependencies.${mod_id}]]
+    modId="evileye_tweaks"
+    type="optional"
+    versionRange="[0.3.0,)"
+    ordering="NONE"
+    side="BOTH"

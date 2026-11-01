@@ -1,0 +1,81 @@
+package io.github.dirtyredz.evileyeclient;
+
+import io.github.dirtyredz.evileyeclient.config.ClientConfig;
+import io.github.dirtyredz.evileyeclient.effects.HudEffects;
+import io.github.dirtyredz.evileyeclient.effects.ScreenEffects;
+import io.github.dirtyredz.evileyeclient.food.FoodDebugText;
+import io.github.dirtyredz.evileyeclient.food.FoodHud;
+import io.github.dirtyredz.evileyeclient.food.FoodSnapshotState;
+import io.github.dirtyredz.evileyeclient.food.FoodTooltips;
+import io.github.dirtyredz.evileyeclient.health.HealthHud;
+import io.github.dirtyredz.evileyeclient.health.atlas.TintedHeartSource;
+import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
+import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
+import io.github.dirtyredz.evileyeclient.pickup.PickupHud;
+import io.github.dirtyredz.evileyeclient.tooltips.enchantments.EnchantmentDescriptions;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ContainerScreenEvent;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterSpriteSourceTypesEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderTooltipEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+/** Client registration only: configuration, listeners and layers. Feature logic lives in its own package. */
+final class ClientBootstrap {
+    private ClientBootstrap() {
+    }
+
+    static void init(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
+        modBus.addListener(ModConfigEvent.Loading.class, ClientConfig::onConfigEvent);
+        modBus.addListener(ModConfigEvent.Reloading.class, ClientConfig::onConfigEvent);
+        modBus.addListener(InterModEnqueueEvent.class, TweaksBridge::enqueue);
+        modBus.addListener(RegisterGuiLayersEvent.class, ClientBootstrap::registerLayers);
+        modBus.addListener(RegisterSpriteSourceTypesEvent.class, TintedHeartSource::register);
+        modBus.addListener(RegisterClientReloadListenersEvent.class, EnchantmentDescriptions::registerReloadListener);
+        modBus.addListener(RegisterClientTooltipComponentFactoriesEvent.class, FoodTooltips::registerFactory);
+
+        // Pick-up log
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, PickupHud::onClientTick);
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, PickupHud::onLoggingOut);
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.Clone.class, PickupHud::onRespawn);
+
+        // Status effects
+        NeoForge.EVENT_BUS.addListener(RenderGuiLayerEvent.Pre.class, HudEffects::onRenderLayer);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.RenderInventoryMobEffects.class, ScreenEffects::onVanillaInventoryEffects);
+        NeoForge.EVENT_BUS.addListener(ContainerScreenEvent.Render.Background.class, ScreenEffects::onBackground);
+        NeoForge.EVENT_BUS.addListener(ContainerScreenEvent.Render.Foreground.class, ScreenEffects::onForeground);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Closing.class, ScreenEffects::onClosing);
+
+        // Hearts: lowest priority so other mods' health-bar tweaks see the vanilla layer first, as Colorful Hearts did.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RenderGuiLayerEvent.Pre.class, HealthHud::onRenderLayer);
+
+        // Food
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, FoodHud::onClientTick);
+        NeoForge.EVENT_BUS.addListener(RenderTooltipEvent.GatherComponents.class, FoodTooltips::onGatherComponents);
+        NeoForge.EVENT_BUS.addListener(CustomizeGuiOverlayEvent.DebugText.class, FoodDebugText::onDebugText);
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, FoodSnapshotState::onLoggingOut);
+
+        if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {
+            ThirstOverlays.init(modBus);
+        }
+    }
+
+    private static void registerLayers(RegisterGuiLayersEvent event) {
+        FoodHud.registerLayers(event);
+        PickupHud.registerLayer(event);
+    }
+}
