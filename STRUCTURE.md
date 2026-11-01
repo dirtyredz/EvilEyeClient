@@ -10,17 +10,30 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/config/` — the client config spec, one section class per feature, colour parsing
 - `src/main/java/io/github/dirtyredz/evileyeclient/warnings/` — experimental-warning settings
 - `src/main/java/io/github/dirtyredz/evileyeclient/warnings/mixin/` — create-world and open-world prompt seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/pickup/` — pick-up log model, layout, sources, text and HUD layer
-- `src/main/java/io/github/dirtyredz/evileyeclient/pickup/render/` — entry sprites and the fade buffer
-- `src/main/java/io/github/dirtyredz/evileyeclient/pickup/mixin/` — take-packet seam; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/effects/` — effect widget settings, grid layout, arrangement cache, renderer, HUD and screen handlers
-- `src/main/java/io/github/dirtyredz/evileyeclient/effects/mixin/` — menu-type accessor; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/health/` — heart palettes, layout and the health layer
-- `src/main/java/io/github/dirtyredz/evileyeclient/health/atlas/` — GUI atlas source deriving tinted hearts; pixel tint math
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/` — grouping parent for the in-game status displays below; no code of its own
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/pickup/` — pick-up log model, layout, sources, text and HUD layer
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/pickup/render/` — entry sprites and the fade buffer
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/pickup/mixin/` — take-packet seam; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/effects/` — effect widget settings, grid layout, arrangement cache, renderer, HUD and screen handlers
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/effects/mixin/` — menu-type accessor; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/health/` — heart palettes, layout and the health layer
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/health/atlas/` — GUI atlas source deriving tinted hearts; pixel tint math
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/food/` — food math, held-food query, HUD layers, tooltips, F3 line, server snapshot state
 - `src/main/java/io/github/dirtyredz/evileyeclient/tooltips/enchantments/` — description keys, lookup cache, settings
 - `src/main/java/io/github/dirtyredz/evileyeclient/tooltips/enchantments/mixin/` — tooltip seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/food/` — food math, held-food query, HUD layers, tooltips, F3 line, server snapshot state
-- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod sinks), `jei/`, `emi/` (exclusion areas), `thirst/` (Thirst Was Taken overlays)
+- `src/main/java/io/github/dirtyredz/evileyeclient/screens/advancements/` — full-size advancements screen, tabs, widgets, tooltip, painters, settings
+- `src/main/java/io/github/dirtyredz/evileyeclient/screens/advancements/layout/` — pure window, tab, criteria, line and scroll math
+- `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/` — searchable Key Binds screen, binding index, query and filter (pure), free-keys list
+- `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/mixin/` — Key Binds screen and entry accessors; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/` — mouse drag and wheel gestures: pure policy, drag and wheel planning, the screen adapter
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/crafting/` — crafting keys, key/click handling, recipe-book button hiding, settings
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/crafting/mixin/` — image-button accessor; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/` — first-install key, options and server-list defaults (pure key rules plus the applier)
+- `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/` — resource-pack policy (pure parser) and its application
+- `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod hand-off), `jei/`, `emi/` (exclusion areas), `professions/` (JEI villager category), `thirst/` (Thirst Was Taken overlays)
 - `src/main/resources/` — `META-INF/neoforge.mods.toml`, one mixin config per feature, lang, generated textures, `assets/minecraft/atlases/gui.json`, `assets/appleskin/` (re-skinnable default food sheet)
 - `src/test/java/io/github/dirtyredz/evileyeclient/` — pure JUnit tests mirroring the feature packages
 - `src/gameTest/java/io/github/dirtyredz/evileyeclient/` — dedicated-server GameTests (`GameTestFixtures` at the root, one class per feature); never in the release jar
@@ -33,22 +46,35 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 
 | Component | Files | Responsibility |
 |---|---|---|
-| Bootstrap | `EvilEyeClient`, `ClientBootstrap` | Client-only registration of config, listeners and layers |
+| Bootstrap | `EvilEyeClient`, `ClientBootstrap` | Client-only registration of config, listeners, layers and keys |
 | Config | `config/ClientConfig`, `*Section`, `SmallSections`, `ConfigColors` | Spec, reload, immutable snapshots, generation counter |
 | Warnings | `warnings/mixin/*` | Skip experimental prompts without touching world data |
-| Pick-up log | `pickup/PickupLog`, `PickupEntry`, `PickupMergeKeys`, `PickupLayout` (pure) | Bounded indexed aggregation and geometry |
-| Pick-up I/O | `pickup/PickupSources`, `pickup/mixin/*`, `PickupHud`, `PickupText`, `render/*` | Take packet and receipts in, cached text and faded sprites out |
-| Effects | `effects/EffectGridLayout`, `EffectWidgetMath` (pure), `EffectArrangement` | Grid, durations, blink, blacklist; rebuild-on-change cache |
-| Effects UI | `effects/HudEffects`, `ScreenEffects`, `EffectWidgetRenderer` | Replace vanilla HUD and inventory effect drawing, tooltips, viewer areas |
-| Hearts | `health/HeartLayout` (pure), `HeartSprites`, `HealthHud` | Row/colour stacking, palette sprites, the health layer |
-| Heart atlas | `health/atlas/TintedHeartSource`, `HeartTint` (pure) | Tinted variants of the active pack's hearts at resource load |
+| Pick-up log | `hud/pickup/PickupLog`, `PickupEntry`, `PickupMergeKeys`, `PickupLayout` (pure) | Bounded indexed aggregation and geometry |
+| Pick-up I/O | `hud/pickup/PickupSources`, `mixin/*`, `PickupHud`, `PickupText`, `render/*` | Take packet and receipts in, cached text and faded sprites out |
+| Effects | `hud/effects/EffectGridLayout`, `EffectWidgetMath` (pure), `EffectArrangement` | Grid, durations, blink, blacklist; rebuild-on-change cache |
+| Effects UI | `hud/effects/HudEffects`, `ScreenEffects`, `EffectWidgetRenderer` | Replace vanilla HUD and inventory effect drawing, tooltips, viewer areas |
+| Hearts | `hud/health/HeartLayout` (pure), `HeartSprites`, `HealthHud` | Row/colour stacking, palette sprites, the health layer |
+| Heart atlas | `hud/health/atlas/TintedHeartSource`, `HeartTint` (pure) | Tinted variants of the active pack's hearts at resource load |
+| Food | `hud/food/FoodMath`, `FlashAlpha` (pure), `HeldFood`, `FoodSnapshotState`, `FoodHud`, `FoodTooltips`, `FoodDebugText` | Estimates, previews, overlays, tooltips, F3 |
 | Enchantments | `tooltips/enchantments/DescriptionKeys` (pure), `EnchantmentDescriptions`, mixins | Key convention, cached lookup, tooltip insertion |
-| Food | `food/FoodMath`, `FlashAlpha` (pure), `HeldFood`, `FoodSnapshotState`, `FoodHud`, `FoodTooltips`, `FoodDebugText` | Estimates, previews, overlays, tooltips, F3 |
-| Integrations | `integration/tweaks/TweaksBridge`, `jei/*`, `emi/*`, `thirst/*` | Optional mods, each loaded only when present |
+| Advancements | `screens/advancements/AdvancementScreens`, `BigAdvancementsScreen`, `TabContents`, `EntryWidget`, `EntryTooltip`, painters, `layout/*` (pure) | Swap in the full-size screen; incremental layout on advancement updates |
+| Key binds | `screens/controls/ControlsScreens`, `SearchableKeyBindsScreen`, `KeyIndex`, `KeySearchQuery`, `KeyEntryFilter` (pure), `FreeKeysList` | Search, filters, sort, free keys, reset all over vanilla's own entries |
+| Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
+| Crafting controls | `inventory/crafting/CraftingKeys`, `CraftingControls`, `RecipeBookButton` | Keys and result right-click become requests to Evil Eye Tweaks |
+| First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
+| Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
+| Integrations | `integration/tweaks/TweaksBridge`, `jei/*`, `emi/*`, `professions/*`, `thirst/*` | Optional mods, each loaded only when present |
 
 ## Dependency direction
 
 `mixin` -> feature handlers -> pure layout/math classes -> settings records. Feature packages read
-`config/ClientConfig` snapshots. `food/FoodHud` uses `health/HealthHud` for the coloured health
-preview (one direction only). `integration/*` depends on features, never the reverse; `TweaksBridge`
-hands `PickupSources` and `FoodSnapshotState` methods to Evil Eye Tweaks as sinks.
+`config/ClientConfig` snapshots. `hud/food/FoodHud` uses `hud/health/HealthHud` for the coloured health
+preview (one direction only). `inventory/crafting/CraftingKeys` declares its legacy key names to
+`options/defaults/FirstInstallDefaults` (one direction only). `integration/*` depends on features, never the
+reverse; `TweaksBridge` hands `PickupSources`, `FoodSnapshotState` and `CraftingControls` methods to Evil
+Eye Tweaks and receives its crafting sender in return.
+
+## Structural notes
+
+- The package root holds ten entries; the four HUD features were grouped under `hud/` in 0.2.0 to keep it
+  readable. `config/` holds one section class per large feature; short sections share `SmallSections`.

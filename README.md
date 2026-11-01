@@ -1,6 +1,6 @@
 # Evil Eye Client
 
-Client presentation for the Evil Eye pack, NeoForge 1.21.1 (21.1.265), Java 21. Mod id
+Client presentation and controls for the Evil Eye pack, NeoForge 1.21.1 (21.1.265), Java 21. Mod id
 `evileye_client`, package `io.github.dirtyredz.evileyeclient`. MIT licensed. Client-only: dedicated
 servers load it and do nothing, and clients with it join servers without it.
 
@@ -15,9 +15,17 @@ upstream code, translations or textures were copied):
 | Coloured hearts above 20 health, absorption and status palettes | Colorful Hearts 10.5.9 | 0.1.0 |
 | Enchantment descriptions in tooltips | Enchantment Descriptions 21.1.11 (and its library Bookshelf) | 0.1.0 |
 | Food values: saturation, exhaustion, previews, tooltips, F3 | AppleSkin 3.0.9 (also Thirst Was Taken's AppleSkin overlays) | 0.1.0 |
+| Full-size advancements screen | Better Advancements 0.4.3.21 | 0.2.0 |
+| Searchable Key Binds screen with filters and free keys | Controlling 19.0.5 (and its library Searchables) | 0.2.0 |
+| Inventory mouse gestures | Mouse Tweaks 2.26.1 | 0.2.0 |
+| Crafting-grid keys, result right-click, no recipe-book button (server half in Evil Eye Tweaks) | Crafting Tweaks 21.1.11 (and its library Balm) | 0.2.0 |
+| Villager professions in JEI/EMI | Just Enough Professions 4.0.5 | 0.2.0 |
+| First-install keys, options and servers from `config/defaultoptions/` | Default Options 21.1.8 | 0.2.0 |
+| Default resource packs, required and force-compatible packs | Resource Pack Overrides 21.1.0 | 0.2.0 |
 
 Pick-up receipts for backpacks and real saturation/exhaustion come from Evil Eye Tweaks (0.3.0+) on
-the server; without it both features fall back to what vanilla sends. Exact behaviour:
+the server; without it both features fall back to what vanilla sends. The crafting keys need Evil Eye
+Tweaks 0.5.0+ on the server and do nothing without it. Exact behaviour:
 [FEATURES.md](FEATURES.md). Upstream evidence and deliberate differences:
 [docs/upstream-contracts.md](docs/upstream-contracts.md).
 

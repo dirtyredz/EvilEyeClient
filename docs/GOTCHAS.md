@@ -21,3 +21,17 @@
   player; if a mod changes durations without ticking, the layout still rebuilds on the next real change
   (amplifier, flags, add/remove), never per frame.
 - **`assets/appleskin/` is deliberate.** Removing it breaks CozyUI+'s food re-skin; do not "clean it up".
+- **Options load twice at start-up.** `Options.load` runs once in the `Options` constructor (vanilla
+  mappings only, before mods construct) and again as `load(true)` after mod loading (NeoForge's key
+  reload). `FirstInstallDefaults` captures which keys options.txt held on the first call, so a save made in
+  between cannot hide a never-chosen key, and applies defaults after both.
+- **Pack default keys also change "Reset".** `keybindings.txt` replaces each listed mapping's default key
+  and modifier (`KeyMappingAccessor`), so Reset and Controls' conflict view use the pack's choice.
+- **Resource-pack ids must be NeoForge's.** A stale id in `resourcepacks.json` is skipped silently. Mod
+  packs are `mod/<namespace>:<path>`; file packs are `file/<exact installed file name>`.
+- **The recipe-book button is only hidden when the book is closed.** Hiding it while the book is open would
+  leave no way to close it.
+- **Crafting keys need the server.** Without Evil Eye Tweaks 0.5.0+ on the server the sender declines and the
+  keys do nothing (Tab then keeps vanilla's focus behaviour).
+- **Gesture clicks go through `slotClicked`.** The creative inventory overrides it; calling the game mode
+  directly would break the creative survival tab.

@@ -19,6 +19,12 @@ Each feature splits pure decisions from game glue:
 | Hearts | `HeartLayout`, `HeartTint`, `HeartSprites` | `HealthHud`, `TintedHeartSource` |
 | Enchantments | `DescriptionKeys` | `EnchantmentDescriptions`, two mixins |
 | Food | `FoodMath`, `FlashAlpha` | `HeldFood`, `FoodHud`, `FoodTooltips`, `FoodDebugText` |
+| Advancements | `layout/WindowLayout`, `TabPlacement`, `CriteriaList`, `ConnectionLines`, `ScrollMath` | `BigAdvancementsScreen`, `TabContents`, `EntryWidget`, `EntryTooltip`, painters |
+| Key binds | `KeySearchQuery`, `KeyEntryFilter` | `SearchableKeyBindsScreen`, `KeyIndex`, `FreeKeysList`, accessors |
+| Gestures | `GesturePolicy`, `DragState`, `WheelMover`, `ScrollAccumulator` | `MouseGestures`, `ScreenSlots` |
+| First-install defaults | `KeyDefaults` | `FirstInstallDefaults`, options/key-mapping mixins |
+| Resource-pack policy | `PackPolicy` | `PackOverrides`, pack/repository/options/reload mixins |
+| Professions | `ProfessionRecipes.group` | `ProfessionsJeiPlugin`, `ProfessionCategory`, `VillagerRenderCache` |
 
 GameTests (dedicated server) exercise the common-side glue against real game objects: merge keys on
 real stacks, held-food selection and estimates with real players and items, effect filtering/ordering
@@ -36,15 +42,40 @@ enchantment.
   tinted sprites are built once per resource reload.
 - Enchantments: resolved description key per (enchantment, level), cleared on resource reload.
 - Food: the held-food query runs once per GUI tick and is shared by all layers.
+- Advancements: widget positions, tab placement and connection segments are rebuilt only on
+  advancement updates (`ClientAdvancements.Listener`) and window resizes.
+- Key binds: one index of every binding (name, category, key, unbound, conflicting) per screen open or
+  binding change; filtering and sorting are a pass over it.
+- Professions: profession-to-workstation pages are built once when JEI registers recipes; one villager
+  model per profession, created on first draw and dropped when the world changes.
 
 ## Data from the server (Evil Eye Tweaks)
 
-Tweaks owns two optional payloads (`evileye_tweaks:pickup_receipt`, `evileye_tweaks:food_snapshot`)
+Tweaks owns the optional payloads (`evileye_tweaks:pickup_receipt`, `evileye_tweaks:food_snapshot`, and the
+server-bound `evileye_tweaks:crafting_action` described below)
 and their client handlers. Its handlers hand immutable values to sinks this mod registers by
 inter-mod message during loading (`integration/tweaks/TweaksBridge`): `Consumer<ItemStack>` for
 receipts, `BiConsumer<Float, Float>` for (saturation, exhaustion). Neither mod compiles against the
 other. Without Tweaks: no receipts (vanilla take packets still drive the log), and food falls back to
 vanilla-synced saturation with exhaustion hidden. Client food data is never written.
+
+## Options-time features
+
+`options/defaults` and `options/resourcepacks` act inside `Options.load` (before and after both the full
+start-up load and NeoForge's key reload once mods have registered their mappings), inside
+`PackRepository.reload`/`rebuildSelected` for the client repository only, and after
+`Minecraft.clearResourcePacksOnError`. They read plain files (`config/defaultoptions/`,
+`config/evileye_client/resourcepacks.json`) because they run before the mod config is loaded, and they
+never write options.txt themselves.
+
+## Crafting controls and Evil Eye Tweaks
+
+The crafting keys and the result right-click only ask; Evil Eye Tweaks 0.5.0+ owns the
+`evileye_tweaks:crafting_action` payload and performs every move on the server. Its client half hands
+this mod a `BiPredicate<String, Integer>` sender (action id, menu slot) through the same inter-mod hand-off
+as the sinks; the sender returns false when the server lacks the channel, and the key press is then left to
+others. Screen events (`ScreenEvent.KeyPressed.Pre`, `MouseButtonPressed.Pre`, `Init.Post`) are the only
+hooks; the one mixin is an accessor that identifies the recipe-book button.
 
 ## Resources
 
@@ -60,6 +91,6 @@ vanilla-synced saturation with exhaustion hidden. Client food data is never writ
 | Mod | Adapter | Gate |
 |---|---|---|
 | Evil Eye Tweaks | `integration/tweaks/TweaksBridge` | `ModList.isLoaded` before sending inter-mod messages |
-| JEI | `integration/jei/EffectAreasJeiPlugin` | JEI's `@JeiPlugin` scan |
+| JEI | `integration/jei/EffectAreasJeiPlugin`, `integration/professions/ProfessionsJeiPlugin` | JEI's `@JeiPlugin` scan |
 | EMI | `integration/emi/EffectAreasEmiPlugin` | EMI's `@EmiEntrypoint` scan |
 | Thirst Was Taken | `integration/thirst/*` | `ModList.isLoaded("thirst")` in `ClientBootstrap` |

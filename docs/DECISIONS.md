@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-11-01 - Wave 3: screens, input, crafting keys and first-install defaults (0.2.0)
+
+**Decision.** Better Advancements, Controlling, Mouse Tweaks, Just Enough Professions, Default Options,
+Resource Pack Overrides and Crafting Tweaks' client half are reimplemented here; Crafting Tweaks' grid
+actions run in Evil Eye Tweaks, which hands this mod its sender over inter-mod comms (the reverse of the
+sinks). Screens are swapped through `ScreenEvent.Opening`, inventory input uses screen events and vanilla
+clicks only, and the professions category is a plain JEI plugin that EMI shows through its JEI bridge.
+`config/defaultoptions/` keeps Default Options' location and syntax; the resource-pack policy is read from
+`config/evileye_client/resourcepacks.json`. The HUD features moved under `hud/` so the package root stays at
+ten entries. **Why:** each feature stays in its own package with pure, unit-tested decisions; the options
+features must run before mod configs load, so they read plain files. **Rejected:** a compile dependency on
+Tweaks for the crafting protocol (no hosted Maven artifact); keeping `key.craftingtweaks.*` names (saved
+bindings are imported once instead); an EMI-native professions plugin (JEI's is already shown in EMI and
+also serves JEI); Crafting Tweaks' buttons and modded-grid providers (the pack used HOTKEYS mode).
+
 ## 2026-11-01 - Tweaks data reaches the client through inter-mod sinks
 
 **Decision.** Evil Eye Tweaks owns the receipt and food payloads and their client handlers; this mod

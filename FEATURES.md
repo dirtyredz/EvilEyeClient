@@ -1,8 +1,9 @@
 # Features
 
-Everything is client presentation. Settings: `config/evileye_client-client.toml` (defaults are the
-pack's effective upstream settings). Two features use server data from Evil Eye Tweaks 0.3.0+ when the
-server has it and fall back to vanilla data when it does not.
+Everything runs on the client. Settings: `config/evileye_client-client.toml` (defaults are the
+pack's effective upstream settings). Two features use server data from Evil Eye Tweaks when the server has
+it and fall back to vanilla data when it does not; the crafting keys need Evil Eye Tweaks 0.5.0+ on the
+server and do nothing without it. Feature paths are package names (`hud/` groups the in-game displays).
 
 ## Experimental-world prompts (`warnings/`, replaces Yeetus Experimentus)
 
@@ -14,7 +15,7 @@ server has it and fall back to vanilla data when it does not.
   backup prompt is unaffected.
 - `[warnings] suppressExperimentalWarnings = true`.
 
-## Pick-up log (`pickup/`, replaces Pick Up Notifier)
+## Pick-up log (`hud/pickup/`, replaces Pick Up Notifier)
 
 - Bottom-right list of what you picked up: items (with rarity colour), arrows, experience (points
   gained, shimmering orb), merged per item; named or rarer copies get their own line
@@ -28,7 +29,7 @@ server has it and fall back to vanilla data when it does not.
 - Not ported: the per-dimension item blacklist files (the pack has none), `force_client_only`
   (receipts and take packets never overlap here, so there is nothing to deduplicate).
 
-## Status-effect widgets (`effects/`, replaces Stylish Effects)
+## Status-effect widgets (`hud/effects/`, replaces Stylish Effects)
 
 - HUD: compact widgets (icon + "m:ss", ∞ from one hour) in the top-right corner, five per row, 85 %
   opacity; hidden while F3 is open or when the open screen shows widgets itself. Effects applied
@@ -45,7 +46,7 @@ server has it and fall back to vanilla data when it does not.
 - Not ported: the INVENTORY_COMPACT and INVENTORY_FULL_SIZE widget types and the menu-type debug chat
   line (the pack used neither); amplifier digit "X".
 
-## Coloured hearts (`health/`, replaces Colorful Hearts)
+## Coloured hearts (`hud/health/`, replaces Colorful Hearts)
 
 - First row: the resource pack's own hearts (New Hearts in the pack). Each further 20 health shows the
   next colour stacked over the previous one (orange, yellow, green, teal, purple, pink, red, salmon,
@@ -70,7 +71,7 @@ server has it and fall back to vanilla data when it does not.
 - Lookups are cached per enchantment and level until the next resource reload.
 - Options: only books, only in the enchanting table, require Shift (with a hint line), colour.
 
-## Food values (`food/`, replaces AppleSkin)
+## Food values (`hud/food/`, replaces AppleSkin)
 
 - Saturation drawn over the hunger bar; exhaustion as a bar behind it.
 - Holding food (main hand, else off hand): flashing preview of the hunger, saturation and health it
@@ -85,3 +86,80 @@ server has it and fall back to vanilla data when it does not.
   original.
 - Thirst Was Taken: its quenched overlay, drink preview, thirst exhaustion bar and drink tooltips
   (which it only draws when AppleSkin is installed) are drawn here with Thirst's own textures.
+
+## Advancements screen (`screens/advancements/`, replaces Better Advancements)
+
+- Opening advancements (L, or the pause menu) shows a window that fills the screen (`uiScaling = 100`
+  percent); tabs line the window, above first and then the other sides when they run out.
+- Drag or scroll to move the tree. Tabs keep the server's order (`orderTabsAlphabetically = false`).
+  Choosing a tab tells the server, as vanilla does; advancement ids and progress are only read.
+- Icon frames and the hover title bar use the pack colours (unfinished white/blue `#0489C1`, finished gold
+  `#DBA213`); connection lines are vanilla-style elbows in white (`drawDirectLines`, `hideLines` off).
+- Hovering dims the tree (`backgroundFade`) and shows title, description, progress and the criteria the
+  player already has (`criteriaDetail = DEFAULT`; also `OFF`, `SPOILER` for missing only, `ALL`), without
+  Shift. A list taller than the screen pages every 66 ticks at `criteriaRotationSpeed = 3`.
+- Layout is recomputed on advancement updates and resizes, never per frame.
+- Not ported: the inventory button and above-tabs-only placement (both off in the pack), per-advancement
+  colour overrides from data, widget dragging, zoom.
+
+## Key binds screen (`screens/controls/`, replaces Controlling)
+
+- Options > Controls > Key Binds opens with a search box focused. Text matches a binding's name, its
+  category or its key; `name:`, `category:` and `key:` restrict a term; space-separated terms must all match.
+- Footer: Show unbound, Show conflicts (NeoForge's own conflict rules, as the red marking), sort None / A-Z
+  / Z-A, Free keys (keyboard keys no binding uses), Reset all (second click confirms), Done.
+- Rows are vanilla's own entries, so rebinding, Esc to clear, modifiers, per-row reset and conflict
+  tooltips behave as vanilla. The binding index is built when the screen opens or a binding changes.
+- Not ported: Searchables' autocomplete dropdown, quoted phrases and negation; free keys are read-only.
+
+## Inventory gestures (`inventory/gestures/`, replaces Mouse Tweaks)
+
+- Right-drag with an item: one item into each slot entered. Left-drag with an item: pick matching stacks
+  into the cursor; with Shift, quick-move them. Shift+left-drag with an empty cursor: quick-move each slot.
+- Wheel over a slot moves items one at a time between the slot's inventory and the other one (searching
+  last to first, normal direction, amount proportional to the wheel).
+- Every move is an ordinary vanilla click, so the server checks it. Press, drag and release are never
+  cancelled (Inventory Profiles Next and the recipe viewers still see them); the wheel is cancelled only
+  when it moved something, after EMI and JEI had their turn.
+- Settings in `[gestures]`. Not ported: other mods' opt-out annotations and the debug switch.
+
+## Crafting-grid controls (`inventory/crafting/`, client half of the Crafting Tweaks replacement)
+
+- Keys (Controls > Key Binds > Crafting Grid; screen-only): compress the hovered stack K, one Ctrl+K, all
+  of that item Shift+K; refill the last recipe Tab, one per cell Ctrl+Tab; rotate, rotate back, balance,
+  spread, clear, clear-and-drop and decompress one/stack/all are available unbound.
+- Right-click a crafting result (crafting table or inventory) to craft a full stack onto the cursor.
+- The vanilla recipe-book button is hidden on crafting screens; if the book is already open it stays that
+  once, so it can be closed.
+- Keys work in screens that show a crafting grid (and compress only on the player's own slots); a key is
+  consumed only when the request went out (the server has Evil Eye Tweaks), which then performs every move.
+- Bindings saved under Crafting Tweaks' names are adopted once. Settings in `[crafting]`.
+- Not ported: the on-screen buttons (the pack used HOTKEYS), per-mod grid providers (AE2 terminals and
+  other modded grids), "transfer to grid".
+
+## Villager professions (`integration/professions/`, replaces Just Enough Professions)
+
+- A JEI category "Professions" (shown in EMI through its JEI bridge): one page per registered profession,
+  vanilla and modded, that has a job-site block; the workstation blocks rotate in the slot and the
+  villager wearing that profession follows the mouse. Emerald and villager spawn egg are the catalysts.
+- Recipes are built when JEI registers them; villager models are created lazily per world, never spawned.
+- Not ported: per-mod item swaps, Shift for the raw id, the custom background.
+
+## First-install defaults (`options/defaults/`, replaces Default Options)
+
+- `config/defaultoptions/keybindings.txt` (`key_<name>:<key>[:<modifier>]`): each listed key becomes that
+  binding's default ("Reset" restores it) and its value wherever `options.txt` had no saved value at
+  startup. A player's saved choice is never overwritten; once saved, a key is never re-applied.
+- `config/defaultoptions/options.txt` and `servers.dat` are copied into a game directory that has none.
+- Not ported: default difficulty and difficulty lock (the pack left them at vanilla), the save-defaults
+  command, `defaultoptions/extra`.
+
+## Resource-pack policy (`options/resourcepacks/`, replaces Resource Pack Overrides)
+
+- `config/evileye_client/resourcepacks.json` (Resource Pack Overrides schema 2, never written by the mod):
+  `default_packs` are selected in that order when `options.txt` has no resource packs yet, keeping ones
+  with an old pack format; `pack_overrides` set `required`, `force_compatible`, `fixed_position` and
+  `default_position` (groups `"$$name"` supported). Required packs are re-added on every launch.
+- After a failed resource reload the defaults are selected again (5 times per session), not nothing.
+- The built-in vanilla pack stays below every other bottom pack.
+- Not ported: `title`, `description` and `hidden` overrides and the pack-screen debug keys (unused).

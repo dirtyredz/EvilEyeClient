@@ -15,6 +15,15 @@ implementation under MIT. Study notes: `artifacts/minecraft-mods/jobs/2026-11-01
 | `appleskin-neoforge-mc1.21-3.0.9.jar` (248787 / 7854442) | `38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df` | The Unlicense |
 | `bookshelf-neoforge-1.21.1-21.1.81.jar` (228525 / 7606240), library | `19e88d40da2b6a114c2b808f7fb469d96e66a5379df0a8a43fcb7834498b3e76` | LGPL-2.1; only Enchantment Descriptions used it |
 | `ThirstWasTaken-1.21.1-2.1.5.jar` (kept; integration target) | — | MIT |
+| `BetterAdvancements-NeoForge-1.21.1-0.4.3.21.jar` (CurseForge 272515 / 5850587) | `60b548bef04a2f0e1da686ee9035c2e3d4ed0459a17d7a4836fc26af6de6b60e` | "Don't Be a Jerk" non-commercial |
+| `Controlling-neoforge-1.21.1-19.0.5.jar` (Modrinth xv94TkTM / FaNppCJJ) | `cc525fb6b030d9e4d33176983f278919e17b33935e2ca568929bdfa98f2b44a0` | MIT |
+| `Searchables-neoforge-1.21.1-1.0.2.jar`, library | `ca193f0c69033d8f709f9e073a7c1ef4ea46714e5c2f94eb23ace12781c6aa68` | MIT; only Controlling used it |
+| `defaultoptions-neoforge-1.21.1-21.1.8.jar` | `d12790dc1f0857778d282c00ad5be56882ac6fce44769c1f012be09b5604874a` | All Rights Reserved (not decompiled) |
+| `ResourcePackOverrides-v21.1.0-1.21.1-NeoForge.jar` | `5aab7282d287a7de64d6be4e20f4c3b9c577add436ac89fd643b6ce9b4445738` | MPL-2.0 |
+| `JustEnoughProfessions-neoforge-1.21.1-4.0.5.jar` | `b320b47f1791f56df9e1a05138f0e312e6e54541945ff15f2f1fd398cd1d4d9d` | MIT |
+| `MouseTweaks-neoforge-mc1.21-2.26.1.jar` (CurseForge 60089 / 5637846) | `68e6f4201c5de97b77929a7215c9552495696ca6a3bf3ae4eacc34e135f6cc8b` | BSD-3-Clause |
+| `craftingtweaks-neoforge-1.21.1-21.1.11.jar` (client half; server half in Evil Eye Tweaks) | `0964fefc4a07120a53232b2d934fac4baf15fdaa99b69add30a18a642bc1cf98` | All Rights Reserved (not decompiled) |
+| `balm-neoforge-1.21.1-21.0.66.jar`, library | `6be660e1f6d169553bf44f66d4f78bb9e96a1d66ce108d9608819e3ce6bfba34` | All Rights Reserved; only Crafting Tweaks and Default Options used it |
 
 Pack configs read: `config/stylisheffects-client.toml`, `config/colorfulhearts.toml`,
 `config/appleskin-client.toml`, `config/enchdesc.json` (an older key format the 1.21.1 jar ignores, so
@@ -101,3 +110,38 @@ and only to clients that negotiated it, kept per player object (cleared on logou
 food data is not written. Fallback without Tweaks: vanilla saturation, exhaustion hidden. Not ported:
 the `FoodValuesEvent`/`HUDOverlayEvent`/`TooltipOverlayEvent` API (no consumer in the pack except
 Thirst, handled directly).
+
+## Wave 3 (0.2.0)
+
+Study notes and decompiled open-licence sources: `artifacts/evil-eye-pack/jobs/2026-11-01-evileye-wave3/study/`.
+The two All Rights Reserved jars were not decompiled: their behaviour comes from their configs, language
+files, class names (no code) and the keys and packs saved in the pack's instances.
+
+- **Better Advancements 0.4.3.21.** Pack values from `config/betteradvancements-client.toml`. The 1.21.1 jar
+  has no `colorWholeCriteriaText` or `criteriaRotationSpeed` (the pack file came from the 1.20 build); ours
+  keeps both: whole-criterion colouring off, and paging of criteria lists taller than the screen every 66
+  ticks at speed 3 (upstream draws a long list past the screen edge). Criteria detail values are upper case
+  (`DEFAULT`, not `Default`).
+- **Controlling 19.0.5 / Searchables 1.0.2.** Observed: subclass of `KeyBindsScreen` with a search box
+  (Searchables' field syntax and autocomplete), All/None/Conflicting display modes, None/A-Z/Z-A sort, a
+  free-keys list and confirm-to-reset. Ours: same screen shape over vanilla entries; `name:`/`category:`/
+  `key:` terms instead of Searchables' grammar, no autocomplete.
+- **Mouse Tweaks 2.26.1.** `config/MouseTweaks.cfg`: RMB 1, LMB with item 1, LMB without item 1, wheel 1,
+  search order 1 (last to first), direction 0 (normal), scaling 0 (proportional). Same gestures through
+  `slotClicked`; its `IMTModGuiContainer3Ex` API and opt-out annotations are not provided (no pack mod uses
+  them).
+- **Just Enough Professions 4.0.5.** Observed: JEI category per profession with job-site POI blocks, villager
+  render, emerald and spawn-egg catalysts. Ours: same, without per-mod item swaps or the custom background.
+- **Default Options 21.1.8 (ARR).** Observed from behaviour and files: `config/defaultoptions/keybindings.txt`
+  sets keys missing from options.txt and becomes their default; `options.txt`/`servers.dat` defaults for
+  fresh instances; a difficulty default (the pack's generated `defaultoptions-common.toml` left NORMAL, the
+  vanilla default). Ours: keys, options.txt and servers.dat; difficulty and the save command not ported.
+- **Resource Pack Overrides 21.1.0.** Observed: schema-2 `default_packs` on an empty selection,
+  incompatible defaults kept, `required`/`force_compatible`/`fixed_position`/`default_position`/`hidden`/
+  `title`/`description` overrides, groups, failed-reload fallback (5 per session), vanilla pack kept lowest.
+  Ours: all but `hidden`, `title` and `description` (unused). Policy file renamed to
+  `config/evileye_client/resourcepacks.json`.
+- **Crafting Tweaks 21.1.11 (ARR), client half.** Pack values from `config/craftingtweaks-common.toml`
+  [client]: mode HOTKEYS, right-click crafts stack, hide the vanilla crafting guide. Key defaults from the
+  instances' saved options (K, Ctrl+K, Shift+K compress; Tab, Ctrl+Tab refill; others unbound). The key
+  names become `key.evileye_client.crafting.*`; saved `key.craftingtweaks.*` values are imported once.
