@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 class KeyDefaultsTest {
     private static final Map<String, Binding> PACK = KeyDefaults.parse(List.of(
             "key_chloride.zoom:key.keyboard.z",
-            "key_key.evileye_client.crafting.compress_stack:key.keyboard.k",
+            "key_key.mca.map:key.keyboard.m",
             "key_key.mca.skin_library:key.keyboard.unknown",
             "not a key line",
             "key_broken"));
@@ -23,16 +23,16 @@ class KeyDefaultsTest {
     void parsesKeysAndModifiersAndSkipsOtherLines() {
         Map<String, Binding> saved = KeyDefaults.parse(List.of(
                 "version:3955",
-                "key_key.craftingtweaks.compress_one:key.keyboard.k:CONTROL",
+                "key_key.mca.map:key.keyboard.m:CONTROL",
                 "resourcePacks:[\"vanilla\"]"));
-        assertEquals(Map.of("key.craftingtweaks.compress_one", new Binding("key.keyboard.k", "CONTROL")), saved);
+        assertEquals(Map.of("key.mca.map", new Binding("key.keyboard.m", "CONTROL")), saved);
         assertEquals(3, PACK.size());
         assertEquals(new Binding("key.keyboard.unknown", null), PACK.get("key.mca.skin_library"));
     }
 
     @Test
     void aFreshInstanceGetsThePackKeyAsDefaultAndValue() {
-        Decision decision = KeyDefaults.decide("chloride.zoom", PACK, Map.of(), null);
+        Decision decision = KeyDefaults.decide("chloride.zoom", PACK, Map.of());
         assertEquals(new Binding("key.keyboard.z", null), decision.packDefault());
         assertEquals(new Binding("key.keyboard.z", null), decision.applyNow());
     }
@@ -40,35 +40,13 @@ class KeyDefaultsTest {
     @Test
     void aSavedChoiceIsNeverOverwrittenButResetStillRestoresThePackKey() {
         Map<String, Binding> saved = Map.of("chloride.zoom", new Binding("key.keyboard.c", null));
-        Decision decision = KeyDefaults.decide("chloride.zoom", PACK, saved, null);
+        Decision decision = KeyDefaults.decide("chloride.zoom", PACK, saved);
         assertEquals(new Binding("key.keyboard.z", null), decision.packDefault());
         assertNull(decision.applyNow());
     }
 
     @Test
-    void aLegacySavedBindingCarriesOverOnceAndBeatsThePackDefault() {
-        Map<String, Binding> saved = Map.of("key.craftingtweaks.compress_stack", new Binding("key.keyboard.j", "ALT"));
-        Decision decision = KeyDefaults.decide("key.evileye_client.crafting.compress_stack", PACK, saved,
-                "key.craftingtweaks.compress_stack");
-        assertEquals(new Binding("key.keyboard.k", null), decision.packDefault());
-        assertEquals(new Binding("key.keyboard.j", "ALT"), decision.applyNow());
-
-        Map<String, Binding> afterSave = Map.of("key.evileye_client.crafting.compress_stack", new Binding("key.keyboard.j", "ALT"),
-                "key.craftingtweaks.compress_stack", new Binding("key.keyboard.k", null));
-        assertNull(KeyDefaults.decide("key.evileye_client.crafting.compress_stack", PACK, afterSave,
-                "key.craftingtweaks.compress_stack").applyNow());
-    }
-
-    @Test
-    void aLegacyBindingAloneStillApplies() {
-        Map<String, Binding> saved = Map.of("key.craftingtweaks.refill_last", new Binding("key.keyboard.tab", "CONTROL"));
-        Decision decision = KeyDefaults.decide("key.evileye_client.crafting.refill_last", PACK, saved, "key.craftingtweaks.refill_last");
-        assertNull(decision.packDefault());
-        assertEquals(new Binding("key.keyboard.tab", "CONTROL"), decision.applyNow());
-    }
-
-    @Test
     void unlistedKeysAreLeftToTheirMod() {
-        assertEquals(Decision.NONE, KeyDefaults.decide("key.jump", PACK, Map.of(), null));
+        assertEquals(Decision.NONE, KeyDefaults.decide("key.jump", PACK, Map.of()));
     }
 }

@@ -2,8 +2,7 @@
 
 Everything runs on the client. Settings: `config/evileye_client-client.toml` (defaults are the
 pack's effective upstream settings). Two features use server data from Evil Eye Tweaks when the server has
-it and fall back to vanilla data when it does not; the crafting keys need Evil Eye Tweaks 0.5.0+ on the
-server and do nothing without it. Feature paths are package names (`hud/` groups the in-game displays).
+it and fall back to vanilla data when it does not. Feature paths are package names (`hud/` groups the in-game displays).
 
 ## Experimental-world prompts (`warnings/`, replaces Yeetus Experimentus)
 
@@ -125,19 +124,13 @@ server and do nothing without it. Feature paths are package names (`hud/` groups
   when it moved something, after EMI and JEI had their turn.
 - Settings in `[gestures]`. Not ported: other mods' opt-out annotations and the debug switch.
 
-## Crafting-grid controls (`inventory/crafting/`, client half of the Crafting Tweaks replacement)
+## Recipe-book button (`inventory/recipebook/`)
 
-- Keys (Controls > Key Binds > Crafting Grid; screen-only): compress the hovered stack K, one Ctrl+K, all
-  of that item Shift+K; refill the last recipe Tab, one per cell Ctrl+Tab; rotate, rotate back, balance,
-  spread, clear, clear-and-drop and decompress one/stack/all are available unbound.
-- Right-click a crafting result (crafting table or inventory) to craft a full stack onto the cursor.
-- The vanilla recipe-book button is hidden on crafting screens; if the book is already open it stays that
-  once, so it can be closed.
-- Keys work in screens that show a crafting grid (and compress only on the player's own slots); a key is
-  consumed only when the request went out (the server has Evil Eye Tweaks), which then performs every move.
-- Bindings saved under Crafting Tweaks' names are adopted once. Settings in `[crafting]`.
-- Not ported: the on-screen buttons (the pack used HOTKEYS), per-mod grid providers (AE2 terminals and
-  other modded grids), "transfer to grid".
+- The vanilla recipe-book button is hidden on crafting screens (crafting table and inventory); if the book
+  is already open it stays that once, so it can be closed. Setting: `[recipeBook] hideButton`.
+- Removed in 0.3.2 (owner decision, unused): the crafting-grid keys (rotate, balance, spread, clear, refill
+  last, compress/decompress) and the result right-click that crafts a stack. EMI's "+" recipe fill is EMI's
+  own and is unaffected.
 
 ## Inventory sidebar (`inventory/sidebar/`, replaces FTB Library's sidebar buttons)
 

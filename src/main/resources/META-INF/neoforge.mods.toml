@@ -31,7 +31,7 @@ config="${mod_id}.controls.mixins.json"
 config="${mod_id}.gestures.mixins.json"
 
 [[mixins]]
-config="${mod_id}.crafting.mixins.json"
+config="${mod_id}.recipebook.mixins.json"
 
 [[mixins]]
 config="${mod_id}.defaults.mixins.json"
@@ -53,7 +53,7 @@ config="${mod_id}.resourcepacks.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-# Optional server-side partner (pick-up receipts, food snapshots, crafting actions); used only when present.
+# Optional server-side partner (pick-up receipts and food snapshots); used only when present.
 [[dependencies.${mod_id}]]
     modId="evileye_tweaks"
     type="optional"

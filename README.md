@@ -18,14 +18,13 @@ upstream code, translations or textures were copied):
 | Full-size advancements screen | Better Advancements 0.4.3.21 | 0.2.0 |
 | Searchable Key Binds screen with filters and free keys | Controlling 19.0.5 (and its library Searchables) | 0.2.0 |
 | Inventory mouse gestures | Mouse Tweaks 2.26.1 | 0.2.0 |
-| Crafting-grid keys, result right-click, no recipe-book button (server half in Evil Eye Tweaks) | Crafting Tweaks 21.1.11 (and its library Balm) | 0.2.0 |
+| No recipe-book button on crafting screens | Crafting Tweaks 21.1.11 (and its library Balm) | 0.2.0 (keys removed in 0.3.2) |
 | Villager professions in JEI/EMI | Just Enough Professions 4.0.5 | 0.2.0 |
 | First-install keys, options and servers from `config/defaultoptions/` | Default Options 21.1.8 | 0.2.0 |
 | Default resource packs, required and force-compatible packs | Resource Pack Overrides 21.1.0 | 0.2.0 |
 
 Pick-up receipts for backpacks and real saturation/exhaustion come from Evil Eye Tweaks (0.3.0+) on
-the server; without it both features fall back to what vanilla sends. The crafting keys need Evil Eye
-Tweaks 0.5.0+ on the server and do nothing without it. Exact behaviour:
+the server; without it both features fall back to what vanilla sends. Exact behaviour:
 [FEATURES.md](FEATURES.md). Upstream evidence and deliberate differences:
 [docs/upstream-contracts.md](docs/upstream-contracts.md).
 

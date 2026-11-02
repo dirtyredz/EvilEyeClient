@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 2026-11-01 - 0.3.2: the crafting-grid controls are removed
+
+**Decision.** The Crafting Tweaks keys (rotate, balance, spread, clear, refill last, compress/decompress), the
+result right-click that crafts a stack, their key category and the `key.craftingtweaks.*` adoption are
+removed; the matching server actions leave Evil Eye Tweaks in the same release. Only the recipe-book button
+hiding stays (now `inventory/recipebook/`, setting `[recipeBook] hideButton`). **Why:** owner ruling, the
+controls are unused; the owner fills recipes with EMI's "+" (and Dank storage through DankRecipeTransfer),
+which neither depends on nor shares code with these. **Tradeoff:** an old `[crafting]` section in a saved
+config is ignored; `hideRecipeBookButton` moves to `[recipeBook] hideButton` and resets to its default (hidden).
+The 0.2.0 entry below records the original design.
+
 ## 2026-11-01 - 0.3.1: trial fixes (hearts, trash-can icon, pick-up scale)
 
 **Decision.** (1) Base hearts are read from `textures/gui/sprites/`; hearts missing from the atlas fall back to

@@ -61,16 +61,12 @@ public final class KeyDefaults {
      * @param name       the mapping's name
      * @param packKeys   parsed keybindings.txt
      * @param savedKeys  parsed options.txt as it was at startup
-     * @param legacyName the name an upstream mod saved this mapping under, or {@code null}
      */
-    public static Decision decide(String name, Map<String, Binding> packKeys, Map<String, Binding> savedKeys,
-                                  @Nullable String legacyName) {
+    public static Decision decide(String name, Map<String, Binding> packKeys, Map<String, Binding> savedKeys) {
         Binding packDefault = packKeys.get(name);
-        if (savedKeys.containsKey(name)) {
-            return packDefault == null ? Decision.NONE : new Decision(packDefault, null);
+        if (packDefault == null) {
+            return Decision.NONE;
         }
-        Binding legacy = legacyName == null ? null : savedKeys.get(legacyName);
-        Binding now = legacy != null ? legacy : packDefault;
-        return packDefault == null && now == null ? Decision.NONE : new Decision(packDefault, now);
+        return new Decision(packDefault, savedKeys.containsKey(name) ? null : packDefault);
     }
 }

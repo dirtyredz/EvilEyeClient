@@ -27,8 +27,8 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/mixin/` — Key Binds screen and entry accessors; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/` — mouse drag and wheel gestures: pure policy, drag and wheel planning, the screen adapter
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/crafting/` — crafting keys, key/click handling, recipe-book button hiding, settings
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/crafting/mixin/` — image-button accessor; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/recipebook/` — recipe-book button hiding and its setting
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/sidebar/` — inventory sidebar buttons: button commands and grid placement (pure), settings, widget, screen adapter
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/` — first-install key, options and server-list defaults (pure key rules plus the applier)
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
@@ -61,7 +61,7 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 | Advancements | `screens/advancements/AdvancementScreens`, `BigAdvancementsScreen`, `TabContents`, `EntryWidget`, `EntryTooltip`, painters, `layout/*` (pure) | Swap in the full-size screen; incremental layout on advancement updates |
 | Key binds | `screens/controls/ControlsScreens`, `SearchableKeyBindsScreen`, `KeyIndex`, `KeySearchQuery`, `KeyEntryFilter` (pure), `FreeKeysList` | Search, filters, sort, free keys, reset all over vanilla's own entries |
 | Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
-| Crafting controls | `inventory/crafting/CraftingKeys`, `CraftingControls`, `RecipeBookButton` | Keys and result right-click become requests to Evil Eye Tweaks |
+| Recipe-book button | `inventory/recipebook/RecipeBookButton`, `RecipeBookSettings` | Hides the vanilla button on crafting screens (EMI and JEI replace it) |
 | Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
@@ -71,10 +71,8 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 
 `mixin` -> feature handlers -> pure layout/math classes -> settings records. Feature packages read
 `config/ClientConfig` snapshots. `hud/food/FoodHud` uses `hud/health/HealthHud` for the coloured health
-preview (one direction only). `inventory/crafting/CraftingKeys` declares its legacy key names to
-`options/defaults/FirstInstallDefaults` (one direction only). `integration/*` depends on features, never the
-reverse; `TweaksBridge` hands `PickupSources`, `FoodSnapshotState` and `CraftingControls` methods to Evil
-Eye Tweaks and receives its crafting sender in return.
+preview (one direction only). `integration/*` depends on features, never the
+reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods to Evil Eye Tweaks.
 
 ## Structural notes
 

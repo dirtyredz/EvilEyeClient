@@ -51,8 +51,7 @@ enchantment.
 
 ## Data from the server (Evil Eye Tweaks)
 
-Tweaks owns the optional payloads (`evileye_tweaks:pickup_receipt`, `evileye_tweaks:food_snapshot`, and the
-server-bound `evileye_tweaks:crafting_action` described below)
+Tweaks owns the optional payloads (`evileye_tweaks:pickup_receipt` and `evileye_tweaks:food_snapshot`)
 and their client handlers. Its handlers hand immutable values to sinks this mod registers by
 inter-mod message during loading (`integration/tweaks/TweaksBridge`): `Consumer<ItemStack>` for
 receipts, `BiConsumer<Float, Float>` for (saturation, exhaustion). Neither mod compiles against the
@@ -68,14 +67,11 @@ start-up load and NeoForge's key reload once mods have registered their mappings
 `config/evileye_client/resourcepacks.json`) because they run before the mod config is loaded, and they
 never write options.txt themselves.
 
-## Crafting controls and Evil Eye Tweaks
+## Recipe-book button
 
-The crafting keys and the result right-click only ask; Evil Eye Tweaks 0.5.0+ owns the
-`evileye_tweaks:crafting_action` payload and performs every move on the server. Its client half hands
-this mod a `BiPredicate<String, Integer>` sender (action id, menu slot) through the same inter-mod hand-off
-as the sinks; the sender returns false when the server lacks the channel, and the key press is then left to
-others. Screen events (`ScreenEvent.KeyPressed.Pre`, `MouseButtonPressed.Pre`, `Init.Post`) are the only
-hooks; the one mixin is an accessor that identifies the recipe-book button.
+`inventory/recipebook/RecipeBookButton` listens to `ScreenEvent.Init.Post` and removes the vanilla recipe-book
+button from crafting screens; the one mixin is an accessor that identifies the button by its sprite set.
+The crafting-grid keys and their server protocol were removed in 0.3.2.
 
 ## Resources
 

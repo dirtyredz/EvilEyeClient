@@ -3,7 +3,7 @@ package io.github.dirtyredz.evileyeclient.config;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
 import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
-import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControlSettings;
+import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookSettings;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.GestureSettings;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarSettings;
 import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings;
@@ -34,7 +34,7 @@ public final class ClientConfig {
     private static volatile HealthSettings health = HealthSettings.DEFAULT;
     private static volatile EnchantmentSettings enchantments = EnchantmentSettings.DEFAULT;
     private static volatile FoodSettings food = FoodSettings.DEFAULT;
-    private static volatile CraftingControlSettings crafting = CraftingControlSettings.DEFAULT;
+    private static volatile RecipeBookSettings recipeBook = RecipeBookSettings.DEFAULT;
     private static volatile AdvancementSettings advancements = AdvancementSettings.DEFAULT;
     private static volatile GestureSettings gestures = GestureSettings.DEFAULT;
     private static volatile SidebarSettings sidebar = SidebarSettings.DEFAULT;
@@ -78,8 +78,8 @@ public final class ClientConfig {
         return food;
     }
 
-    public static CraftingControlSettings crafting() {
-        return crafting;
+    public static RecipeBookSettings recipeBook() {
+        return recipeBook;
     }
 
     public static AdvancementSettings advancements() {
@@ -105,7 +105,7 @@ public final class ClientConfig {
             warnings = SMALL.warnings();
             enchantments = SMALL.enchantments();
             food = SMALL.food();
-            crafting = SMALL.crafting();
+            recipeBook = SMALL.recipeBook();
             sidebar = SMALL.sidebar();
             pickup = PICKUP.read();
             effects = EFFECTS.read();

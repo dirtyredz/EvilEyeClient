@@ -11,9 +11,7 @@ import io.github.dirtyredz.evileyeclient.hud.health.HealthHud;
 import io.github.dirtyredz.evileyeclient.hud.health.atlas.TintedHeartSource;
 import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
-import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingControls;
-import io.github.dirtyredz.evileyeclient.inventory.crafting.CraftingKeys;
-import io.github.dirtyredz.evileyeclient.inventory.crafting.RecipeBookButton;
+import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookButton;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
 import io.github.dirtyredz.evileyeclient.screens.advancements.AdvancementScreens;
@@ -77,14 +75,11 @@ final class ClientBootstrap {
         NeoForge.EVENT_BUS.addListener(CustomizeGuiOverlayEvent.DebugText.class, FoodDebugText::onDebugText);
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, FoodSnapshotState::onLoggingOut);
 
-        // Screens, inventory input and crafting controls (wave 3). Options defaults and resource-pack policy
+        // Screens, inventory input and the recipe-book button (wave 3). Options defaults and resource-pack policy
         // act from their mixins before mods load, so they need no registration.
         AdvancementScreens.register();
         ControlsScreens.register();
         MouseGestures.register();
-        modBus.addListener(RegisterKeyMappingsEvent.class, CraftingKeys::register);
-        NeoForge.EVENT_BUS.addListener(ScreenEvent.KeyPressed.Pre.class, CraftingControls::onKeyPressed);
-        NeoForge.EVENT_BUS.addListener(ScreenEvent.MouseButtonPressed.Pre.class, CraftingControls::onMouseClicked);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
 
         // Inventory sidebar (wave 5, replaces FTB Library's sidebar buttons)

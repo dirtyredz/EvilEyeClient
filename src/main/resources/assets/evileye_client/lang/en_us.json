@@ -78,20 +78,5 @@
   "evileye_client.configuration.advancements.completedLineColor": "Finished Line Colour",
   "evileye_client.configuration.advancements.uncompletedLineColor": "Unfinished Line Colour",
   "evileye_client.configuration.advancements.colorWholeCriteriaText": "Colour Whole Criterion",
-  "evileye_client.configuration.advancements.criteriaRotationSpeed": "Criteria Page Speed",
-  "key.categories.evileye_client.crafting": "Crafting Grid",
-  "key.evileye_client.crafting.rotate": "Rotate Grid",
-  "key.evileye_client.crafting.rotate_counter_clockwise": "Rotate Grid (Counter-Clockwise)",
-  "key.evileye_client.crafting.balance": "Balance Grid",
-  "key.evileye_client.crafting.spread": "Spread Grid",
-  "key.evileye_client.crafting.clear": "Clear Grid",
-  "key.evileye_client.crafting.force_clear": "Clear Grid (Drop What Does Not Fit)",
-  "key.evileye_client.crafting.compress_one": "Compress One",
-  "key.evileye_client.crafting.compress_stack": "Compress Stack",
-  "key.evileye_client.crafting.compress_all": "Compress All",
-  "key.evileye_client.crafting.decompress_one": "Decompress One",
-  "key.evileye_client.crafting.decompress_stack": "Decompress Stack",
-  "key.evileye_client.crafting.decompress_all": "Decompress All",
-  "key.evileye_client.crafting.refill_last": "Refill Last Recipe",
-  "key.evileye_client.crafting.refill_last_stack": "Refill Last Recipe (Full Stacks)"
+  "evileye_client.configuration.advancements.criteriaRotationSpeed": "Criteria Page Speed"
 }

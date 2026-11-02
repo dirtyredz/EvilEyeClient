@@ -1,12 +1,16 @@
-package io.github.dirtyredz.evileyeclient.inventory.crafting;
+package io.github.dirtyredz.evileyeclient.inventory.recipebook;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
-import io.github.dirtyredz.evileyeclient.inventory.crafting.mixin.ImageButtonAccessor;
+import io.github.dirtyredz.evileyeclient.inventory.recipebook.mixin.ImageButtonAccessor;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.client.gui.screens.recipebook.RecipeUpdateListener;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.inventory.ResultSlot;
+import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 import java.util.ArrayList;
@@ -22,11 +26,11 @@ public final class RecipeBookButton {
     }
 
     public static void onScreenInit(ScreenEvent.Init.Post event) {
-        if (!ClientConfig.crafting().hideRecipeBookButton()
+        if (!ClientConfig.recipeBook().hideButton()
                 || !(event.getScreen() instanceof AbstractContainerScreen<?> screen)
                 || !(screen instanceof RecipeUpdateListener listener)
                 || listener.getRecipeBookComponent().isVisible()
-                || !CraftingControls.hasCraftingGrid(screen.getMenu())) {
+                || !hasCraftingGrid(screen.getMenu())) {
             return;
         }
         List<GuiEventListener> buttons = new ArrayList<>();
@@ -37,5 +41,15 @@ public final class RecipeBookButton {
             }
         }
         buttons.forEach(event::removeListener);
+    }
+
+    /** True when the menu shows a crafting container's slots (crafting table and inventory). */
+    private static boolean hasCraftingGrid(AbstractContainerMenu menu) {
+        for (Slot slot : menu.slots) {
+            if (slot.container instanceof CraftingContainer && !(slot instanceof ResultSlot)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

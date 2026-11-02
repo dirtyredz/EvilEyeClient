@@ -144,7 +144,8 @@ files, class names (no code) and the keys and packs saved in the pack's instance
 - **Crafting Tweaks 21.1.11 (ARR), client half.** Pack values from `config/craftingtweaks-common.toml`
   [client]: mode HOTKEYS, right-click crafts stack, hide the vanilla crafting guide. Key defaults from the
   instances' saved options (K, Ctrl+K, Shift+K compress; Tab, Ctrl+Tab refill; others unbound). The key
-  names become `key.evileye_client.crafting.*`; saved `key.craftingtweaks.*` values are imported once.
+  names became `key.evileye_client.crafting.*`; saved `key.craftingtweaks.*` values were imported once.
+  Removed in 0.3.2 except the hidden recipe-book button (see DECISIONS).
 
 ## Wave 5 (0.3.0)
 

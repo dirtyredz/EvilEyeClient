@@ -18,7 +18,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * First-install defaults from {@code config/defaultoptions/} (Default Options replacement):
@@ -36,20 +35,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class FirstInstallDefaults {
     public static final String FOLDER = "defaultoptions";
     private static final Logger LOGGER = LoggerFactory.getLogger(EvilEyeClient.MOD_ID);
-    private static final Map<String, String> LEGACY_NAMES = new ConcurrentHashMap<>();
 
     private static Map<String, Binding> savedAtStartup;
     private static Map<String, Binding> packKeys;
 
     private FirstInstallDefaults() {
-    }
-
-    /**
-     * Declares that {@code oldName} (an upstream mod's mapping this mod replaced) holds a player's choice
-     * for {@code newName}; it is used once, while options.txt has nothing saved under the new name.
-     */
-    public static void legacyName(String newName, String oldName) {
-        LEGACY_NAMES.put(newName, oldName);
     }
 
     /** First options load of the session: copy missing files, then remember which keys were saved. */
@@ -66,12 +56,12 @@ public final class FirstInstallDefaults {
 
     /** After each options load: pack defaults onto every listed mapping; values where none was saved. */
     public static synchronized void afterLoad(KeyMapping[] mappings) {
-        if (savedAtStartup == null || (packKeys.isEmpty() && LEGACY_NAMES.isEmpty())) {
+        if (savedAtStartup == null || packKeys.isEmpty()) {
             return;
         }
         boolean changed = false;
         for (KeyMapping mapping : mappings) {
-            Decision decision = KeyDefaults.decide(mapping.getName(), packKeys, savedAtStartup, LEGACY_NAMES.get(mapping.getName()));
+            Decision decision = KeyDefaults.decide(mapping.getName(), packKeys, savedAtStartup);
             if (decision.packDefault() != null) {
                 KeyMappingAccessor access = (KeyMappingAccessor) mapping;
                 access.evileye$setDefaultKey(key(decision.packDefault()));

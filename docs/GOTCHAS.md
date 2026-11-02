@@ -35,8 +35,6 @@
   packs are `mod/<namespace>:<path>`; file packs are `file/<exact installed file name>`.
 - **The recipe-book button is only hidden when the book is closed.** Hiding it while the book is open would
   leave no way to close it.
-- **Crafting keys need the server.** Without Evil Eye Tweaks 0.5.0+ on the server the sender declines and the
-  keys do nothing (Tab then keeps vanilla's focus behaviour).
 - **Gesture clicks go through `slotClicked`.** The creative inventory overrides it; calling the game mode
   directly would break the creative survival tab.
 - **Sidebar buttons follow the command tree, not the op list.** The server sends each player only the commands
