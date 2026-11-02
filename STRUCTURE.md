@@ -99,3 +99,5 @@ reservations; gestures, effects and the sidebar read `EquipmentView`.
 ## Inventory actions (0.5.1)
 
 inventory/sorting/ owns SortOrder (pure facts/comparator), ComponentOrder (supported component values), CreativeOrderCache (search catalog and localized facts) and InventorySortInput (key/mouse dispatch). integration/tweaks/SortTweaksBridge is the JDK/Minecraft-only sort-v1 IMC handoff. The existing gestures accessor is reused without new mixins.
+
+TransferButtons and TransferButtonLayout own widgets and actual viewer exclusions in inventory/transfer/. AutoRefillClient and AutoRefillClientState own negotiated GUI-suspended preferences in inventory/refill/. Their loader-gated IMC callbacks live in integration/tweaks/, and RefillSection/TransferSection own config.

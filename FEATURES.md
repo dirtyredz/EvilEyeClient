@@ -229,3 +229,5 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 ## Inventory actions (0.5.1)
 
 One rebindable sort action (middle mouse by default) orders the storage under the cursor. Main-inventory and hotbar hover select only the 27 main slots; hotbar, armour, offhand and crafting remain fixed. Client creative-search rank and localized primary collation produce source indices; Tweaks derives and commits every item. Creative catalog tabs retain clone behavior; survival wrappers map to inventory-menu indices. Supported screens are the known vanilla storage set, player inventory and Dank. Unknown and process menus fail closed. Sorting and transfers have separate client switches; the server denylist narrows both.
+
+Refill is negotiated and suspended while a GUI is open. Native consumption refills the selected hand or offhand from the main inventory, matching full components; nonempty remainders and manual drops do not trigger it. Near-break tools prefer identical matches, then the best tagged same-kind spare; the worn tool is retained.
