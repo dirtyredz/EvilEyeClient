@@ -1,0 +1,11 @@
+{
+  "effects.hud.offsetX": {"label": "Horizontal offset", "unit": "scaled GUI pixels"},
+  "effects.hud.offsetY": {"label": "Vertical offset", "unit": "scaled GUI pixels"},
+  "effects.hud.screenSideRight": {"label": "Grow from right"},
+  "effects.hud.rendererType": {"label": "HUD renderer"},
+  "effects.inventory.screenBorderDistance": {"label": "Inventory edge distance", "unit": "scaled GUI pixels"},
+  "effects.inventory.rendererType": {"label": "Inventory renderer"},
+  "sorting.enabled": {"label": "Inventory sorting"},
+  "transfer.enabled": {"label": "Transfer buttons"},
+  "refill.enabled": {"label": "Automatic hand refill"}
+}

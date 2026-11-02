@@ -16,6 +16,7 @@ import java.util.List;
 
 /** The pick-up log's GUI layer and lifecycle. One log per client session. */
 public final class PickupHud {
+    private static final PickupPresentationPolicy PRESENTATION = new PickupPresentationPolicy();
     private static final PickupLog LOG = new PickupLog();
 
     private PickupHud() {
@@ -50,6 +51,7 @@ public final class PickupHud {
         }
         PickupSettings settings = ClientConfig.pickup();
         List<PickupEntry> entries = LOG.entries();
+        PRESENTATION.refresh(ClientConfig.generation(), entries);
         Font font = minecraft.font;
         int[] widths = new int[entries.size()];
         float[] ages = new float[entries.size()];
