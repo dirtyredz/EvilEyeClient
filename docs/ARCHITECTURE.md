@@ -25,6 +25,8 @@ Each feature splits pure decisions from game glue:
 | First-install defaults | `KeyDefaults` | `FirstInstallDefaults`, options/key-mapping mixins |
 | Resource-pack policy | `PackPolicy` | `PackOverrides`, pack/repository/options/reload mixins |
 | Professions | `ProfessionRecipes.group` | `ProfessionsJeiPlugin`, `ProfessionCategory`, `VillagerRenderCache` |
+| Equipment panel | `EquipmentLayout`, `EquipmentViewport`, `EquipmentInteractionPolicy`, `EquipmentRecipeTransferLayout` | `EquipmentScreen`, `EquipmentView`, `EquipmentPainter`, `EquipmentControls`, `EquipmentVisibilityEditor`, `SlotPositionAccess` |
+| Cosmetic armour | `CosmeticArmorRenderPolicy` | `CosmeticArmorState`, `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `PlayerRendererMixin` |
 
 GameTests (dedicated server) exercise the common-side glue against real game objects: merge keys on
 real stacks, held-food selection and estimates with real players and items, effect filtering/ordering
@@ -57,6 +59,56 @@ inter-mod message during loading (`integration/tweaks/TweaksBridge`): `Consumer<
 receipts, `BiConsumer<Float, Float>` for (saturation, exhaustion). Neither mod compiles against the
 other. Without Tweaks: no receipts (vanilla take packets still drive the log), and food falls back to
 vanilla-synced saturation with exhaustion hidden. Client food data is never written.
+
+Inter-mod messages used (all `java.util.function` values; neither mod compiles against the other):
+
+| Direction | Name | Value | Owner of the adapter |
+|---|---|---|---|
+| Client to Tweaks | `pickup_receipts`, `food_snapshots` sinks | `Consumer<ItemStack>`, `BiConsumer<Float, Float>` | `TweaksBridge` |
+| Client to Tweaks | `cosmetic_armor_display_v1` | `BiConsumer<UUID, CompoundTag>` | `CosmeticArmorTweaksBridge` |
+| Client to Tweaks | `equipment_screen_v1` | `Function<AbstractContainerMenu, Screen>` | `EquipmentTweaksBridge` |
+| Tweaks to client | `equipment_menu_description_v1` | `Function<AbstractContainerMenu, CompoundTag>` | `EquipmentTweaksBridge` |
+| Tweaks to client | `equipment_open_v1` | `BooleanSupplier` | `EquipmentTweaksBridge` |
+| Tweaks to client | `equipment_visibility_v1` | `Consumer<CompoundTag>` | `EquipmentTweaksBridge` |
+
+The panel is available only once all three Tweaks-to-client callbacks have arrived; with an older Tweaks the
+Curios screen stays.
+
+## Equipment panel (presentation over an owned menu)
+
+Evil Eye Tweaks owns the menu (`evileye_tweaks:equipment`), its payloads and every rule about what a slot
+accepts; this mod owns only how it looks and where input goes. The server menu has stable slot identities
+(index contract: 0 result, 1-4 grid, 5-8 armour, 9-35 inventory, 36-44 hotbar, 45 offhand, 46-49 cosmetic
+armour, 50+ curio pairs), so `EquipmentScreen` is an `AbstractContainerScreen` that, from the menu
+description Tweaks supplies (`EquipmentDescription`: ordered curio ids, names, render-toggle capability), moves
+each slot to its panel position through `SlotPositionAccess`. All clicks are ordinary container clicks. Curio
+slots outside the 4-row viewport are moved off the panel (`EquipmentViewport` decides pairing, grouping and
+scroll), which is why hidden slots receive no input. `EquipmentView` publishes bounds, per-index kinds and
+modal state so the sidebar, gestures and effects can step aside. `EquipmentLayout` is the only geometry
+(304x224, or 304x196 compact when the window is short; it keeps clear of the sidebar's `reservations`
+and when nothing fits, Curios's own screen opens instead). The Visibility editor
+is an in-panel modal; it builds the full desired state (armour Show equipment / Show skin, the client-local
+"Cosmetics / Real equipment" choice, per-curio-type render flags) and sends it once through the visibility
+callback, never slot by slot.
+
+Entry: the Curios key (G) and the inventory's Curios button are intercepted, not replaced. Two `@Pseudo`
+mixins call `CuriosEquipmentIntegration.tryOpen()` (config enabled, all four Tweaks callbacks present, window fits)
+and cancel only Curios's request (the key press is still consumed; the button handler is cancelled before it
+clears the cursor or recipe book). Otherwise Curios behaves as before. The Curios client API is not a compile
+dependency: `@Pseudo` string targets, and everything about curio slots comes from Tweaks' description.
+
+EMI's recipe fill (`EquipmentEmiPlugin`) targets the 2x2 grid only, fills from inventory/hotbar (9-44), and
+refuses recipes larger than 2x2. JEI recipe transfer is not implemented (see FEATURES).
+
+## Cosmetic armour display
+
+Tweaks sends each player's cosmetic armour and skin mask to negotiated clients; the sink
+(`CosmeticArmorTweaksBridge`) stores an immutable display per UUID in `CosmeticArmorState` (cleared on logout).
+`PlayerRendererMixin` wraps `render`, `renderRightHand` and `renderLeftHand`; `CosmeticArmorRenderScope`
+swaps the player's armour list for the display chosen by `CosmeticArmorRenderPolicy` (skin hides; cosmetic
+replaces when shown; else real) and restores it in a `finally`, counting nesting so a hand render inside a body
+render cannot restore early. The swap is generic over the armour list, so it works with any armour layer that
+reads it. Nothing is written back to the entity.
 
 ## Options-time features
 

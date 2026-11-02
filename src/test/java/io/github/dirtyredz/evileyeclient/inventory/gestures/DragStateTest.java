@@ -53,6 +53,23 @@ class DragStateTest {
     }
 
     @Test
+    void resetDropsTheRememberedPress() {
+        DragState<Object> state = new DragState<>();
+        state.press(1, a, false, true);
+        state.press(0, a, true, true);
+        assertTrue(state.rightDragActive());
+        assertTrue(state.leftDragActive());
+        state.reset();
+        assertFalse(state.rightDragActive());
+        assertFalse(state.leftDragActive());
+        assertNull(state.drag(1, null));
+        DragState.Step<Object> step = state.drag(1, b);
+        assertFalse(step.takeOverRight());
+        assertNull(step.original());
+        assertSame(b, step.entered());
+    }
+
+    @Test
     void leavingToNoSlotStillTakesOver() {
         DragState<Object> state = new DragState<>();
         state.press(1, a, false, true);

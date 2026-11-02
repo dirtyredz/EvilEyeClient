@@ -36,6 +36,30 @@ still applies. Smooth 4x droplet sprites for `thirst:textures/gui/thirst_icons.p
 CozyUI+ by explicit order. Thirst draws its own bar from `thirst_icons.png` (empty at u 0, half at u 8, full at
 u 16, 8px stride), so frames keep art inside columns 4..31 of each 36px cell to stay clear of the overlap.
 
+## 2026-11-01 - 0.4.0: the equipment panel absorbs Cosmetic Armor Reworked
+
+**Decision.** Cosmetic armour is owned by Evil Eye Tweaks (storage, menu, sync) and displayed by this mod, so
+Cosmetic Armor Reworked (CAR) leaves the pack. One owned server menu holds real armour, cosmetic armour, both
+curio layers, the 2x2 grid and the inventory, and both curio layers are editable at the same time. The Curios
+key (G) and inventory button open it; E keeps the vanilla inventory. **Why:** the consolidation ruling (absorb
+small mods into owned mods), and one menu gives one cursor and one slot-index space, which a combined view
+cannot get from two menus. **Rejected:** a CAR-backed companion menu (keeps CAR and still needs a custom
+menu); client-only switching between CAR's and Curios' menus (two server menus cannot share a cursor or slot
+indices, and opening one closes the other); an editing-layer switch with a preview of the other layer (the
+owned menu makes it unnecessary); replacing E (creative inventory and the sidebar stay untouched).
+**Tradeoffs:** Tweaks must be on both sides; a capacity change closes the panel and needs a reopen; JEI
+recipe transfer is not provided for the panel (EMI is the pack's viewer).
+
+## 2026-11-01 - 0.4.0: Curios is not a compile dependency
+
+**Decision.** This mod never compiles against Curios. Everything about curio slots (ids, order, names, render
+toggles) arrives in Tweaks' menu description, and the two entry mixins target Curios classes by string with
+`@Pseudo`. **Why:** a Curios jar would be one more hosted-runner dependency and a version coupling for two
+call sites; the description keeps this mod valid for any curio set. **Rejected:** a `compileOnly` Curios API
+(Tweaks already carries that one, where the server logic needs it); reading Curios handlers on the client
+(would duplicate Tweaks' topology and could disagree with the server). **Tradeoff:** the mixin targets are
+checked only by the pack's client audit (see GOTCHAS).
+
 ## 2026-11-01 - 0.3.2: the crafting-grid controls are removed
 
 **Decision.** The Crafting Tweaks keys (rotate, balance, spread, clear, refill last, compress/decompress), the

@@ -110,4 +110,30 @@ class WheelMoverTest {
         List<SlotFacts> slots = List.of(chest("stone", 10, 0), refuses);
         assertEquals(List.of(), WheelMover.pushTargets(slots, slots.get(0), 1, false));
     }
+
+    private static SlotFacts ignoredMine(Object key, int count, int y) {
+        return new SlotFacts(true, y, true, false, key, count, 64, 64, true, true);
+    }
+
+    @Test
+    void ignoredSlotsAreNeverClickedAsSourceOrDestination() {
+        GestureSettings s = settings(ScrollDirection.NORMAL, SearchOrder.LAST_TO_FIRST);
+        Board push = new Board(Cursor.EMPTY, chest("stone", 10, 0), ignoredMine("stone", 5, 100),
+                ignoredMine(null, 0, 100), mine("stone", 3, 100));
+        assertTrue(new WheelMover(push, s).move(0, -1));
+        assertEquals(List.of("0:0", "3:1", "0:0"), push.log);
+
+        Board pull = new Board(Cursor.EMPTY, chest("stone", 10, 0), mine("stone", 5, 100), ignoredMine("stone", 7, 100));
+        assertTrue(new WheelMover(pull, s).move(0, 1));
+        assertEquals(List.of("1:0", "0:1", "1:0"), pull.log);
+
+        Board onlyIgnored = new Board(Cursor.EMPTY, chest("stone", 10, 0), ignoredMine("stone", 5, 100), ignoredMine(null, 0, 100));
+        assertFalse(new WheelMover(onlyIgnored, s).move(0, -1));
+        assertFalse(new WheelMover(onlyIgnored, s).move(0, 1));
+        assertTrue(onlyIgnored.log.isEmpty());
+
+        Board hoverIgnored = new Board(Cursor.EMPTY, ignoredMine("stone", 5, 100), chest("stone", 10, 0));
+        assertFalse(new WheelMover(hoverIgnored, s).move(0, -1));
+        assertTrue(hoverIgnored.log.isEmpty());
+    }
 }

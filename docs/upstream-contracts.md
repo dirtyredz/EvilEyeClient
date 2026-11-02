@@ -155,3 +155,24 @@ files, class names (no code) and the keys and packs saved in the pack's instance
   Essentials' `trash_can` (`/trashcan`, needs the server mod) and a config button; position `top_left`, grid
   gamemode/day/night/rain on row 0, trash can and config on row 1. Ours: same buttons and order through
   vanilla commands, visibility from the command tree; no config button, edit mode or custom icons.
+
+## Equipment panel (0.4.0)
+
+Behaviour-only study; no code, text or art copied. Study notes: `artifacts/minecraft-mods/jobs/2026-11-01-equipment-screen-plan/`.
+
+| Jar | SHA-256 | Licence |
+|---|---|---|
+| `cosmeticarmorreworked-1.21.1-v1-neoforge.jar` (CurseForge 237307 / 5610814) | `6328049755735159c55f5918ac301cff53a8d8790c3fe63e32e7d8a0e37f123f` | not recorded; studied for behaviour only |
+| `curios-neoforge-9.5.1+1.21.1.jar` | not recorded | not recorded (compile dependency of Tweaks only, not of this mod) |
+
+- **Cosmetic Armor Reworked (CAR).** Observed: four cosmetic slots (storage 0/1/2/3 = feet/legs/chest/head),
+  one item per slot and `ItemStack.canEquip`, per-slot skin flags, a local display-disable switch, its own
+  `RecipeBookMenu` that replaces the current menu, uncompressed `playerdata/<uuid>.cosarmor`
+  (`Size`, `Items`, `Hidden`; the pack's files carry `Size` 11). Appearance rule: skin flag hides, else a non-empty
+  cosmetic replaces, else real armour. Ours: same rule in `CosmeticArmorRenderPolicy`; storage, menu and sync
+  live in Evil Eye Tweaks and the file is converted by Evil Eye World Migration. Not ported: `/coshat`,
+  `/clearcosarmor`, the hidden-flags payloads (dormant in this jar).
+- **Curios 9.5.1 surfaces this mod touches (by string, `@Pseudo`).** `top.theillusivec4.curios.client.ClientEventHandler.onClientTick`
+  (its `PacketDistributor.sendToServer` call is wrapped), and `top.theillusivec4.curios.client.gui.CuriosButton`
+  (`lambda$new$0`, the button's press handler, at `HEAD`). The key mapping `key.curios.open.desc` is read to close
+  the panel on the same key. No Curios type is referenced in code. Re-check these three names after a Curios bump.

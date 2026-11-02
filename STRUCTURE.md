@@ -26,6 +26,10 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/screens/advancements/layout/` — pure window, tab, criteria, line and scroll math
 - `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/` — searchable Key Binds screen, binding index, query and filter (pure), free-keys list
 - `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/mixin/` — Key Binds screen and entry accessors; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/` — equipment panel: screen over Tweaks' menu, view, pure layout/viewport/interaction policy, painter, scroll controls, Visibility editor, menu description, EMI transfer layout
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/mixin/` — slot position accessor; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/cosmeticarmor/` — cosmetic armour display: per-player state, render policy (pure), render scope, glue, settings
+- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/cosmeticarmor/mixin/` — player renderer wraps; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/` — mouse drag and wheel gestures: pure policy, drag and wheel planning, the screen adapter
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/inventory/recipebook/` — recipe-book button hiding and its setting
@@ -35,7 +39,9 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/` — resource-pack policy (pure parser) and its application
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod hand-off), `jei/`, `emi/` (exclusion areas; `emi/mixin/` JEI-bridge slot lookup), `enderio/` (Ender IO screen z-leak guard), `professions/` (JEI villager category), `thirst/` (Thirst Was Taken overlays), `curios/` (Curios slot stacks for the magnet widget)
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod hand-off: pick-up, food, equipment, cosmetic armour), `jei/`, `emi/` (exclusion areas, equipment recipe fill; `emi/mixin/` JEI-bridge slot lookup), `enderio/` (Ender IO screen z-leak guard), `professions/` (JEI villager category), `thirst/` (Thirst Was Taken overlays), `curios/` (Curios slot stacks for the magnet widget; equipment-panel entry routing, below)
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/curios/` — entry routing from Curios's key and inventory button to the equipment panel; names no Curios type
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
 - `src/main/resources/` — `META-INF/neoforge.mods.toml`, one mixin config per feature, lang, generated textures, `assets/minecraft/atlases/gui.json`, `assets/appleskin/` (re-skinnable default food sheet)
 - `src/test/java/io/github/dirtyredz/evileyeclient/` — pure JUnit tests mirroring the feature packages
 - `src/gameTest/java/io/github/dirtyredz/evileyeclient/` — dedicated-server GameTests (`GameTestFixtures` at the root, one class per feature); never in the release jar
@@ -67,16 +73,24 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 | Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
-| Integrations | `integration/tweaks/TweaksBridge`, `jei/*`, `emi/*`, `enderio/EnderScreenDepth`, `professions/*`, `thirst/*` | Optional mods, each loaded only when present |
+| Equipment panel | `inventory/equipment/EquipmentScreen`, `EquipmentView`, `EquipmentPainter`, `EquipmentControls`, `EquipmentVisibilityEditor`, `EquipmentDescription`, `EquipmentEntry`, `EquipmentLayout`, `EquipmentViewport`, `EquipmentInteractionPolicy`, `EquipmentRecipeTransferLayout` (pure), `EquipmentSettings` | Presentation over Tweaks' equipment menu: places its slots, draws the panel, routes input, edits visibility |
+| Cosmetic armour display | `inventory/cosmeticarmor/CosmeticArmorState`, `CosmeticArmorRenderPolicy` (pure), `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `CosmeticArmorSettings`, `mixin/PlayerRendererMixin` | Draws own and other players' cosmetic armour by swapping the armour list around the player render |
+| Curios entry | `integration/curios/CuriosEquipmentIntegration`, `mixin/CuriosClientEventHandlerMixin`, `mixin/CuriosButtonMixin` | Replace only Curios's opening request with the panel's, when available |
+| Integrations | `integration/tweaks/TweaksBridge`, `EquipmentTweaksBridge`, `CosmeticArmorTweaksBridge`, `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*` | Optional mods, each loaded only when present |
 
 ## Dependency direction
 
 `mixin` -> feature handlers -> pure layout/math classes -> settings records. Feature packages read
 `config/ClientConfig` snapshots. `hud/food/FoodHud` uses `hud/health/HealthHud` for the coloured health
 preview (one direction only). `integration/*` depends on features, never the
-reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods to Evil Eye Tweaks.
+reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods to Evil Eye Tweaks; `EquipmentTweaksBridge`
+hands it the panel's screen factory and receives its menu description, open request and visibility sender;
+`CosmeticArmorTweaksBridge` hands it the `CosmeticArmorState` sink. The panel reuses `inventory/sidebar`
+reservations; gestures, effects and the sidebar read `EquipmentView`.
 
 ## Structural notes
 
+- `inventory/` holds five features (gestures, recipebook, sidebar, equipment, cosmeticarmor); the equipment
+  panel is the largest package and keeps geometry, viewport and interaction rules in pure classes.
 - The package root holds ten entries; the four HUD features were grouped under `hud/` in 0.2.0 to keep it
   readable. `config/` holds one section class per large feature; short sections share `SmallSections`.

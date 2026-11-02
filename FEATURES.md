@@ -1,8 +1,8 @@
 # Features
 
 Everything runs on the client. Settings: `config/evileye_client-client.toml` (defaults are the
-pack's effective upstream settings). Two features use server data from Evil Eye Tweaks when the server has
-it and fall back to vanilla data when it does not. Feature paths are package names (`hud/` groups the in-game displays).
+pack's effective upstream settings). Four features use server data from Evil Eye Tweaks when the server has
+it (pick-up receipts and food values fall back to vanilla data; the equipment panel and cosmetic armour display need it). Feature paths are package names (`hud/` groups the in-game displays).
 
 ## Experimental-world prompts (`warnings/`, replaces Yeetus Experimentus)
 
@@ -47,7 +47,7 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
   without an icon are hidden on the HUD.
 - Screens: the same widgets right of every container screen (the vanilla inventory list is always
   hidden), falling back to the small 24x24 widget when space is short; hidden for
-  `curios:curios_container`, `tconstruct:*` and `mekanism:*` menus; effects without an icon still
+  `curios:curios_container`, `tconstruct:*` and `mekanism:*` menus and the equipment panel (the HUD widgets stay); effects without an icon still
   show. Hovering shows name, level, remaining time and the effect's description if a translation
   exists. JEI and EMI keep their panels clear of the widgets.
 - Blink in the last 10 seconds, cyan border for ambient (beacon) effects, amplifier digit (II to IX)
@@ -147,7 +147,7 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
 
 ## Inventory sidebar (`inventory/sidebar/`, replaces FTB Library's sidebar buttons)
 
-- Buttons in the screen's top-left corner of the inventory (survival and creative), in the pack's FTB
+- Buttons in the screen's top-left corner of the inventory (survival and creative) and beside the equipment panel, in the pack's FTB
   layout: toggle creative/survival, set day, set night, toggle rain (first row), trash can (second row).
 - Each sends an ordinary command as the player (`gamemode`, `time set`, `weather`, `trashcan`) and is shown
   only while the server's command tree offers that command to this player: the first four for operators
@@ -189,3 +189,38 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
 - Ender IO machine screens no longer draw EMI's item-list stacks over EMI's tooltips.
 - EMI's recipe-view missing-ingredient highlights for JEI-provided recipes (Ender IO machines) land on the
   missing slots instead of the top-left corner. Applied only when EMI and JEI are both installed.
+
+## Equipment panel (`inventory/equipment/`, replaces Curios's screen and Cosmetic Armor Reworked's menu)
+
+- The Curios key (G, unchanged binding) and the inventory's Curios button open one panel instead of Curios's screen:
+  equipped curios left, real armour beside the player model, four cosmetic armour slots on the right, curio
+  cosmetics beyond them, a 2x2 crafting grid, inventory, hotbar and offhand below. E still opens the vanilla
+  inventory (survival and creative) with its sidebar. Both curio layers and both armour columns are live at once;
+  there is no editing-layer switch.
+- Needs Evil Eye Tweaks 0.7.0+ on the server and the client; `[equipment] enabled` (default true). Without them, with
+  a window too small for the panel (a chat line explains the GUI scale once) or with the setting off, Curios
+  opens its own screen as before.
+- Sizes: 304x224, or 304x196 compact when the window is short; at 320x240 with the default two-row sidebar the
+  compact panel sits at (8,42). It keeps clear of the sidebar buttons.
+- Curios are grouped by their real identifier, one group per row start, in Curios's own order. The 4-row viewport
+  scrolls with the wheel over a grid or gutter, or by clicking and dragging the gutter. Wheel over a slot still
+  moves items (gestures).
+- Visibility... button opens an in-panel editor: per armour position Show equipment / Show skin (skin hides
+  both real and cosmetic), the local choice "This client shows Cosmetics / Real equipment", and per curio type
+  Shown / Hidden / Mixed (expandable to single slots; "Always shown" where Curios forbids toggling). It sends the
+  full desired state once; the server validates it.
+- Sidebar buttons stay visible; the status-effect HUD widgets stay on the HUD while the panel is open. Quick-move,
+  drag and wheel gestures work on the panel; slots scrolled out of view never receive input, and equipment slots are
+  never automatic targets unless hovered.
+- EMI's "+" fills the 2x2 grid from the inventory and hotbar and refuses larger recipes. Known gap: JEI recipe
+  transfer is not implemented for the panel (EMI is the pack's viewer).
+- Not ported: CAR's `/coshat` and `/clearcosarmor` commands and its own screen.
+
+## Cosmetic armour display (`inventory/cosmeticarmor/`)
+
+- Shows each player's cosmetic armour (own and others', first person arms included) in place of the worn armour at
+  that position: Show skin hides both, an empty cosmetic slot shows the real armour.
+- `[cosmeticArmor] showCosmetics = true`; off shows real equipment everywhere (skin choices still hide armour).
+  Also switchable in the Visibility editor.
+- Data comes from Evil Eye Tweaks (negotiated clients only); state is cleared on logout. Nothing is written to the
+  entity.

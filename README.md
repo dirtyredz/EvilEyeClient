@@ -22,9 +22,12 @@ upstream code, translations or textures were copied):
 | Villager professions in JEI/EMI | Just Enough Professions 4.0.5 | 0.2.0 |
 | First-install keys, options and servers from `config/defaultoptions/` | Default Options 21.1.8 | 0.2.0 |
 | Default resource packs, required and force-compatible packs | Resource Pack Overrides 21.1.0 | 0.2.0 |
+| Equipment panel: curios, armour, cosmetic armour and inventory in one live screen (Curios key and button) | Curios's screen, Cosmetic Armor Reworked 1.21.1-v1 (storage moved to Evil Eye Tweaks) | 0.4.0 |
+| Cosmetic armour drawn on players | Cosmetic Armor Reworked 1.21.1-v1 | 0.4.0 |
 
 Pick-up receipts for backpacks and real saturation/exhaustion come from Evil Eye Tweaks (0.3.0+) on
-the server; without it both features fall back to what vanilla sends. Exact behaviour:
+the server; without it both features fall back to what vanilla sends. The equipment panel and cosmetic armour
+display need Evil Eye Tweaks 0.7.0+ on both sides (it owns the menu and the data). Exact behaviour:
 [FEATURES.md](FEATURES.md). Upstream evidence and deliberate differences:
 [docs/upstream-contracts.md](docs/upstream-contracts.md).
 

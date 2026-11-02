@@ -52,3 +52,21 @@
 - **EMI's JEI bridge (`dev.emi.emi.jemi`) is the target of `JemiRecipeHandlerMixin`.** It is `private static
   addIngredients` in EMI 1.1.24; re-check the signature and the `==` lookup after an EMI bump (the audit fails loudly
   because of `defaultRequire: 1`). Drop the mixin when EMI compares by equality upstream.
+- **The Curios entry is intercepted before the cursor is touched.** `CuriosButton`'s handler clears the cursor and
+  the recipe book before asking for Curios's screen, so `CuriosButtonMixin` cancels at `HEAD` (only from the
+  player and creative inventories); Tweaks moves a carried stack to the new menu itself. The G key is still
+  consumed by Curios and only its `sendToServer` is wrapped, so the saved binding and other mods' key hooks are
+  unaffected. Cancelling later would drop or duplicate the carried stack.
+- **Armour rendering must be restored.** `CosmeticArmorRenderScope` swaps the player's armour list for the
+  display and restores it in a `finally`; nesting is counted because the hand renders can run inside another
+  swap. A new render path that reads armour must go through the scope, and an exception must never leave the
+  swapped list on the entity.
+- **Hidden curio slots are moved off the panel, not removed.** The menu keeps every slot (stable identities), so
+  `EquipmentScreen` places out-of-viewport slots at `OFF_PANEL` coordinates and `EquipmentView` marks them
+  unreachable; gestures and `ScreenSlots` must ask the view, or a wheel/drag would hit an invisible slot.
+- **Only the pack's client audit checks the mixins.** The panel's screen logic is JUnit-tested through pure
+  classes, but `PlayerRendererMixin` and the two `@Pseudo` Curios mixins are never applied by GameTests: run
+  `tools/client_mixin/run.cjs` in the pack repo after touching them or after a Curios, NeoForge or Tweaks bump.
+  `@Pseudo` also hides a missing Curios target at startup, so the audit is the only place a rename shows.
+- **Not a crafting-grid return.** The panel has a 2x2 grid and no recipe book; the 0.3.2 removal of the
+  crafting-grid keys still stands.
