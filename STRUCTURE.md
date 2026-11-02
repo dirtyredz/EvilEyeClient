@@ -6,6 +6,10 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 
 ## Layout
 
+- `src/main/java/io/github/dirtyredz/evileyeclient/placement/` — pure settings, target geometry and sequence policy; common read-only PlacementRay; client reach-around, placement/breaking controllers and input lifetime
+- `src/main/java/io/github/dirtyredz/evileyeclient/placement/mixin/` — two client-only repeat-delay accessors
+- `src/main/java/io/github/dirtyredz/evileyeclient/config/PlacementSection.java` — four described placement settings; matching pure and GameTests under the test source sets' `placement/`
+
 - `src/main/java/io/github/dirtyredz/evileyeclient/` — mod entry (`EvilEyeClient`) and client registration (`ClientBootstrap`); no feature logic
 - `src/main/java/io/github/dirtyredz/evileyeclient/config/` — the client config spec, one section class per feature, colour parsing
 - `src/main/java/io/github/dirtyredz/evileyeclient/warnings/` — experimental-warning settings

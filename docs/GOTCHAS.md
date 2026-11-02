@@ -1,5 +1,11 @@
 # Gotchas
 
+- **Placement toggle state is session-only; its binding is persistent.** KeyDefaults must use the startup
+  options snapshot on both loads to preserve legacy modifiers and explicit unbinding. GameTests cover
+  obstruction and rejected block use, not client aiming. Audit both delay accessors with the pack's
+  `tools/testing/client_mixin/run.cjs`; bridging, slabs/stairs, fences, chests/gates and multiplayer corrections
+  still need owner acceptance.
+
 - **GameTests cannot see client mixins.** The GameTest server is a dedicated server; `client` mixin
   entries are not applied there. A wrong client injection point only shows in a real client: run the
   pack's client transformation audit (`tools/testing/client_mixin/run.cjs` in the pack repo) after changing

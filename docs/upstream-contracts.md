@@ -1,5 +1,25 @@
 # Upstream contracts
 
+## Pro Placer 21.1.1 (0.7.0)
+
+Behavior-only inspection of the pinned MPL-2.0 jar `ProPlacer-v21.1.1-1.21.1-NeoForge.jar`, SHA-256
+`20ee2f85ca16c7eacca35ff2226fd670c01f5e285c8dd6d304eea5a9bba0c6ac`. No code, wording or assets copied.
+Stable rechecked 2026-11-02: reach-around=true, fast-placement=true, bypass-use-block=false,
+normal-placement-blocks=[minecraft:scaffolding], key.fast_placement=key.keyboard.unknown.
+
+Observed: reach-around needs MISS, pitch >=45, grounded on-position (otherwise block-position below),
+horizontal facing neighbor, and unobstructed outline ray within interaction range. Its face point is
+horizontally centered at 75% of collision-shape height; empty-shape fallback uses fractional feet height.
+Fast sequences learn direction from two adjacent changed cells. Placement checks the next cell each
+tick, preserves fractional hit coordinates, and sets vanilla repeat delay to four while active.
+Creative breaking clears destroy delay only when picking the next cell. The toggle initializes from
+config at load, lasts for the application session, and reports an overlay message.
+
+Owned differences: exact IDs (no tag/wildcard/negation grammar), block items only, scaffolding always
+ordinary, and cleanup on invalid/rejected targets, item/components, screen/world/config changes.
+Pure geometry/sequence tests and dedicated-server obstruction/blocked-use tests cover decisions;
+manual client acceptance remains necessary. No server changes.
+
 Behaviour was studied from the exact jars the Evil Eye NeoForge pack pinned (migration cache
 `artifacts/evil-eye-pack/migration/neoforge-1.21.1/cache/mods/`), decompiled for behaviour only, and
 from the pack's config files. No code, translations or textures were copied; this mod is an independent

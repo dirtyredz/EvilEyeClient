@@ -1,5 +1,22 @@
 # Features
 
+## Placement assistance (0.7.0, replaces Pro Placer)
+
+Reach-around bridges beyond the block underfoot on a missed ray at 45 degrees downward or steeper,
+within ordinary unobstructed interaction range. Two adjacent successful placements establish a row
+or column; holding Use continues it once per tick, including into air. Two adjacent creative breaks
+similarly remove the repeat delay along that row. Survival breaking stays ordinary.
+
+Four described `[placement]` settings appear in the settings screen: `allowReachAroundPlacement=true`,
+`allowFastPlacement=true`, `bypassUseBlock=false`, `normalPlacementBlocks=["minecraft:scaffolding"]`.
+Chest/gate interactions remain normal by default. The unbound continuous-building key adopts saved
+`key.fast_placement`, including modifiers and explicit unbinding, unless the owned key is already saved.
+It toggles fast placement/breaking for the application session; restart uses config. Reach-around is independent.
+
+Sessions clear on release, rejection, item/component changes, screens, world/config changes and disconnect.
+Deliberate differences: exact-ID exclusions only, assistance restricted to block items, and stronger cleanup.
+No server mod, preview, custom world data or upstream assets.
+
 Everything runs on the client. Settings: `config/evileye_client-client.toml` (defaults are the
 pack's effective upstream settings). Six features use server data from Evil Eye Tweaks when the server has
 it (pick-up receipts and food values fall back to vanilla data; the equipment panel, cosmetic armour display, move-all and refill need it). Feature paths are package names (`hud/` groups the in-game displays).

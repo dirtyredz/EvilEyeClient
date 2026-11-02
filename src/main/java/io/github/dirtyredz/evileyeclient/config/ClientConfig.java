@@ -23,6 +23,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
+    private static final PlacementSection PLACEMENT;
+    private static volatile io.github.dirtyredz.evileyeclient.placement.PlacementSettings placement = io.github.dirtyredz.evileyeclient.placement.PlacementSettings.DEFAULT;
+    public static io.github.dirtyredz.evileyeclient.placement.PlacementSettings placement() { return placement; }
     private static final ActionRailSection ACTION_RAIL;
     private static volatile io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailSettings actionRail = io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailSettings.DEFAULT;
     public static io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailSettings actionRail() { return actionRail; }
@@ -68,6 +71,7 @@ public final class ClientConfig {
         builder.push("sorting");
         SORTING = builder.define("enabled", true);
         builder.pop();
+        PLACEMENT = new PlacementSection(builder);
         ACTION_RAIL = new ActionRailSection(builder);
         REFILL = new RefillSection(builder);
         TRANSFER = new TransferSection(builder);
@@ -155,6 +159,7 @@ public final class ClientConfig {
     /** Rebuilds every snapshot from the loaded spec (defaults until the file has loaded). */
     public static void reload() {
         if (SPEC.isLoaded()) {
+            placement = PLACEMENT.read();
             actionRail = ACTION_RAIL.read();
             sorting = SORTING.get();
             autoRefill = REFILL.enabled();

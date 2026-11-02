@@ -1,8 +1,18 @@
 {
-  "actionRail.enabled": { "label": "Inventory action rail" },
-  "actionRail.side": { "label": "Rail side" },
-  "actionRail.offsetX": { "label": "Outward offset", "unit": "scaled GUI pixels" },
-  "actionRail.offsetY": { "label": "Vertical offset", "unit": "scaled GUI pixels" },
+  "actionRail.enabled": {
+    "label": "Inventory action rail"
+  },
+  "actionRail.side": {
+    "label": "Rail side"
+  },
+  "actionRail.offsetX": {
+    "label": "Outward offset",
+    "unit": "scaled GUI pixels"
+  },
+  "actionRail.offsetY": {
+    "label": "Vertical offset",
+    "unit": "scaled GUI pixels"
+  },
   "effects.hud.offsetX": {
     "label": "Horizontal offset",
     "unit": "scaled GUI pixels"
@@ -35,5 +45,19 @@
   "refill.enabled": {
     "label": "Automatic hand refill",
     "description": "Ask compatible servers to replace consumed hand stacks and nearly broken tools from your main inventory."
+  },
+  "placement.allowReachAroundPlacement": {
+    "label": "Reach-around placement",
+    "description": "Look down at least 45 degrees beyond the supporting block. Ordinary block items only."
+  },
+  "placement.allowFastPlacement": {
+    "label": "Continuous building",
+    "description": "Also accelerates creative row and column breaking. Survival breaking keeps its normal timing."
+  },
+  "placement.bypassUseBlock": {
+    "label": "Bypass block interactions"
+  },
+  "placement.normalPlacementBlocks": {
+    "label": "Ordinary placement blocks"
   }
 }

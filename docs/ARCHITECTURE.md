@@ -1,5 +1,15 @@
 # Architecture
 
+## Placement assistance (0.7.0)
+
+PlacementInput owns feature listeners and the application-session toggle. Controllers observe ordinary
+interaction events, confirm the local block change on the next tick, then feed PlacementSequencePolicy.
+Two neighboring changes establish direction. PlacementRay gates continuation using ordinary range and
+outline occlusion; ReachAroundTarget supplies target geometry. Rejection and lifecycle changes discard
+pending observations and learned directions. Assisted placement calls MultiPlayerGameMode.useItemOn;
+creative breaking clears only its repeat delay before vanilla input. The server validates the existing
+packets. Temporary sneaking is restored in finally. No Tweaks protocol or dependency is needed.
+
 ## Sides
 
 `EvilEyeClient` is the only `@Mod` class. On a dedicated server it returns immediately, so client

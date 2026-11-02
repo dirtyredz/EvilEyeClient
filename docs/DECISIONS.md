@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-11-02 - Client-only Pro Placer absorption (0.7.0)
+
+Own placement in a feature package and described config section. Ordinary client interactions preserve
+prediction, permissions and item accounting without a server protocol. Match two-edit direction learning
+and per-tick continuation; use exact-ID exclusions and block items only. Stronger lifecycle/rejection
+cleanup prevents stale actions. The toggle is application-session state, independent of reach-around.
+Adopt its legacy binding in the existing two-load defaults chain: owned > legacy > pack.
+Puzzles Lib stays for Diagonal Fences. Modern UI stays independent of the owned settings widgets;
+the earlier settings decision's hypothetical removal is not this wave's plan.
+
 ## 2026-11-02 - 0.3.6: undo Ender IO's z leak on its screens; fix EMI's JEI-bridge slot lookup
 
 **Decision.** Two compatibility fixes live here rather than in the pack because both causes are Java-side.

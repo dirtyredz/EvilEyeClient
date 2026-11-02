@@ -16,7 +16,8 @@
       "evileye_client.tooltips.mixins.json",
       "assets/evileye_client/lang/en_us.json",
       "assets/minecraft/atlases/gui.json",
-      "assets/appleskin/textures/icons.png"
+      "assets/appleskin/textures/icons.png",
+      "evileye_client.placement.mixins.json"
     ],
     "forbiddenEntries": [
       "META-INF/mods.toml",

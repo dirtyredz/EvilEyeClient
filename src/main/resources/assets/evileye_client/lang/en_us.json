@@ -131,5 +131,9 @@
   "evileye_client.settings.add": "Add",
   "evileye_client.settings.save_draft": "Save draft",
   "evileye_client.settings.on": "ON",
-  "evileye_client.settings.off": "OFF"
+  "evileye_client.settings.off": "OFF",
+  "key.evileye_client.placement.toggle": "Toggle continuous building",
+  "key.categories.evileye_client.placement": "Evil Eye: Placement",
+  "message.evileye_client.placement.on": "Continuous building enabled",
+  "message.evileye_client.placement.off": "Continuous building disabled"
 }

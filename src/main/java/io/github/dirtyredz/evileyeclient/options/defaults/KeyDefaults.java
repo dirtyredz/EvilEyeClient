@@ -64,6 +64,10 @@ public final class KeyDefaults {
      */
     public static Decision decide(String name, Map<String, Binding> packKeys, Map<String, Binding> savedKeys) {
         Binding packDefault = packKeys.get(name);
+        if (name.equals("key.evileye_client.placement.toggle") && !savedKeys.containsKey(name)
+                && savedKeys.containsKey("key.fast_placement")) {
+            return new Decision(packDefault, savedKeys.get("key.fast_placement"));
+        }
         if (packDefault == null) {
             return Decision.NONE;
         }

@@ -81,3 +81,6 @@ config="${mod_id}.curios.mixins.json"
     versionRange="[9.5.1,)"
     ordering="NONE"
     side="CLIENT"
+
+[[mixins]]
+    config="evileye_client.placement.mixins.json"

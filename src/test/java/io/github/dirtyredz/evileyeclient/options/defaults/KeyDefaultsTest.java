@@ -49,4 +49,17 @@ class KeyDefaultsTest {
     void unlistedKeysAreLeftToTheirMod() {
         assertEquals(Decision.NONE, KeyDefaults.decide("key.jump", PACK, Map.of()));
     }
+
+    @Test
+    void placementAdoptsLegacyIncludingModifiersAndExplicitUnbinding() {
+        String owned = "key.evileye_client.placement.toggle";
+        Binding unbound = new Binding("key.keyboard.unknown", null);
+        var pack = Map.of(owned, unbound);
+        assertEquals(unbound, KeyDefaults.decide(owned, pack, Map.of()).applyNow());
+        for (Binding legacy : List.of(unbound, new Binding("key.keyboard.p", "CONTROL"))) {
+            assertEquals(legacy, KeyDefaults.decide(owned, pack, Map.of("key.fast_placement", legacy)).applyNow());
+            assertEquals(legacy, KeyDefaults.decide(owned, Map.of(), Map.of("key.fast_placement", legacy)).applyNow());
+            assertNull(KeyDefaults.decide(owned, pack, Map.of(owned, unbound, "key.fast_placement", legacy)).applyNow());
+        }
+    }
 }

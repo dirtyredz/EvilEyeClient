@@ -96,6 +96,7 @@ final class ClientBootstrap {
         AdvancementScreens.register();
         ControlsScreens.register();
         MouseGestures.register();
+        io.github.dirtyredz.evileyeclient.placement.PlacementInput.register(modBus);
         io.github.dirtyredz.evileyeclient.inventory.sorting.InventorySortInput.register(modBus);
         io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.register();
         io.github.dirtyredz.evileyeclient.inventory.refill.AutoRefillClient.register();
