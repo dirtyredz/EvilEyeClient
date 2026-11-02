@@ -145,3 +145,7 @@ widgets for both HUD and screens; the two large inventory types would be unused 
 **Decision.** `integration/thirst/` redraws Thirst's quenched overlay, drink preview, thirst exhaustion
 bar and drink tooltips. **Why:** Thirst only draws them when AppleSkin is installed (its classes extend
 AppleSkin's), so dropping AppleSkin would silently remove them. Uses Thirst's own textures and API.
+
+## 2026-11-02 - Keep IPN replacement policies inactive until the server contract is proven
+
+Client-side code will only order source indices and present controls; the server must derive every moved stack. The first stage contains pure eligibility, request bookkeeping, directional geometry and refill preferences, without bootstrap registrations. EquipmentView and existing gesture implementations remain the integration seams; neither is changed by this stage.

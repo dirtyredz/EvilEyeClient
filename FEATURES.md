@@ -224,3 +224,7 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
   Also switchable in the Visibility editor.
 - Data comes from Evil Eye Tweaks (negotiated clients only); state is cleared on logout. Nothing is written to the
   entity.
+
+## IPN replacement status (unreleased)
+
+The input, request-state, transfer geometry and refill-preference policies are staged with JUnit coverage only. No sort key, buttons or refill behavior is enabled yet. The existing release remains 0.4.0 and the pack still needs IPN.

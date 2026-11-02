@@ -142,3 +142,9 @@ The crafting-grid keys and their server protocol were removed in 0.3.2.
 | JEI | `integration/jei/ScreenAreasJeiPlugin`, `integration/professions/ProfessionsJeiPlugin` | JEI's `@JeiPlugin` scan |
 | EMI | `integration/emi/ScreenAreasEmiPlugin` | EMI's `@EmiEntrypoint` scan |
 | Thirst Was Taken | `integration/thirst/*` | `ModList.isLoaded("thirst")` in `ClientBootstrap` |
+
+## Staged inventory action policies (not connected)
+
+InventoryActionPolicy maps hovered hotbar/main storage to main-inventory sorting and refuses modal, carried, quick-craft, hidden, viewer-consumed and creative-catalog input. InventoryActionState owns one pending request for a versioned server descriptor; completion consumes that descriptor, and lifecycle resets discard it. The future bridge must reset before accepting descriptors for another menu or connection.
+
+TransferButtonLayout returns two actual 10x10 rectangles or nothing when they collide with supplied actionable areas or leave bounds. The future screen adapter must supply all occupied rectangles and authoritative capabilities. Presentation cannot grant server mutation access. AutoRefillClientState sends changed preferences only after negotiation and suspends whenever any GUI is open. There are currently no runtime callers or inventory writes.
