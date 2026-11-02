@@ -90,7 +90,7 @@ public record TintedHeartSource() implements SpriteSource {
 
     private static void emit(ResourceManager resources, Output output, ResourceLocation base,
                              Map<ResourceLocation, UnaryOperator<int[]>> targets) {
-        ResourceLocation file = TEXTURE_ID_CONVERTER.idToFile(base);
+        ResourceLocation file = HeartSprites.spriteFile(base);
         Optional<Resource> resource = resources.getResource(file);
         if (resource.isEmpty()) {
             LOGGER.warn("Missing heart sprite {}; its coloured variants are skipped", file);

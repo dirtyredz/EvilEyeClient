@@ -9,6 +9,7 @@ import io.github.dirtyredz.evileyeclient.hud.health.atlas.TintedHeartSource;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -171,12 +172,22 @@ public final class HealthHud {
         ResourceLocation sprite;
         if (icon.container()) {
             int variant = (hardcore ? 2 : 0) + (blinkContainer ? 1 : 0);
-            sprite = icon.half() ? CONTAINER_HALF[variant] : CONTAINER_FULL[variant];
+            sprite = icon.half() && inAtlas(CONTAINER_HALF[variant]) ? CONTAINER_HALF[variant] : CONTAINER_FULL[variant];
         } else {
             List<Drawing> drawings = icon.health() ? health : absorption;
-            sprite = drawings.get(icon.drawing() % drawings.size()).sprite(icon.half(), hardcore, blinkHeart);
+            Drawing drawing = drawings.get(icon.drawing() % drawings.size());
+            sprite = drawing.sprite(icon.half(), hardcore, blinkHeart);
+            if (!inAtlas(sprite)) {
+                sprite = drawing.fallback(icon.half(), hardcore, blinkHeart);
+            }
         }
         graphics.blitSprite(sprite, x, y, 9, 9);
+    }
+
+    /** Whether the GUI atlas holds this sprite (a derived tint is absent when its base sprite failed to load). */
+    private static boolean inAtlas(ResourceLocation sprite) {
+        return !MissingTextureAtlasSprite.getLocation().equals(
+                Minecraft.getInstance().getGuiSprites().getSprite(sprite).contents().name());
     }
 
     /** Vanilla's priority: poison, then wither, then freezing. */

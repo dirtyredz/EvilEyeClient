@@ -9,6 +9,10 @@
   a NeoForge bump.
 - **Tooltip lists can be immutable.** `ItemStack.getTooltipLines` returns `List.of()` for hidden
   tooltips; never add to the returned list in place (`ItemStackTooltipMixin` copies).
+- **Atlas-source files are not "textures/<id>.png".** GUI atlas sprite ids (`hud/heart/full`) live under
+  `textures/gui/sprites/`; `SpriteSource.TEXTURE_ID_CONVERTER` points at plain `textures/` and silently
+  missed every base heart in 0.3.0 (all tints skipped, magenta in game). Use `HeartSprites.spriteFile`.
+  `HealthHud` also falls back to the vanilla heart when a tint is absent from the atlas.
 - **Atlas sources run during resource reload.** `TintedHeartSource` reads the config snapshot at that
   moment; palette edits need F3+T. A missing base sprite is logged and its tints are skipped (the heart
   then draws as the missing texture).

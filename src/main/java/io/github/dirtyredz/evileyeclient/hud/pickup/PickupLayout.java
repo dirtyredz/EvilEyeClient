@@ -21,13 +21,13 @@ public final class PickupLayout {
     private PickupLayout() {
     }
 
-    /** Rendering scale for a 1..24 setting; 6 matches the GUI scale. */
-    public static float scale(int setting) {
-        return setting / 6.0F;
+    /** Rendering scale: the 0.5..3.0 setting is already a multiple of the GUI scale. */
+    public static float scale(double setting) {
+        return (float) setting;
     }
 
     /** Most entries that fit in {@code maxHeight} of the screen; never below one. */
-    public static int capacity(int guiHeight, int scaleSetting, double maxHeight) {
+    public static int capacity(int guiHeight, double scaleSetting, double maxHeight) {
         int scaledHeight = (int) (guiHeight / scale(scaleSetting));
         return Math.max(1, (int) (scaledHeight * maxHeight / ROW) - 1);
     }
@@ -67,7 +67,7 @@ public final class PickupLayout {
      * @return placements for the entries that are on screen, each with its fade (0 opaque, 1 gone)
      */
     public static List<Placement> place(int guiWidth, int guiHeight, ScreenCorner corner, int offsetX, int offsetY,
-                                        int scaleSetting, boolean move, int[] widths, float[] ages) {
+                                        double scaleSetting, boolean move, int[] widths, float[] ages) {
         float scale = scale(scaleSetting);
         int width = (int) (guiWidth / scale);
         int height = (int) (guiHeight / scale);

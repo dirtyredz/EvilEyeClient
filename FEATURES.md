@@ -20,6 +20,8 @@ server and do nothing without it. Feature paths are package names (`hud/` groups
 - Bottom-right list of what you picked up: items (with rarity colour), arrows, experience (points
   gained, shimmering orb), merged per item; named or rarer copies get their own line
   (`combineEntries = EXCLUDE_NAMED`).
+- Entries are drawn at 1.5 times the GUI scale by default (`scale`, 0.5 to 3.0; 0.3.1 raised it from 0.67),
+  anchored to the corner at any scale.
 - Entries last 80 ticks, then slide down off the screen over 20 ticks while fading. Up to half the
   screen height of entries; the oldest leave first.
 - Sources: the vanilla take packet (everything that reached the inventory; NeoForge reports the real
@@ -144,7 +146,8 @@ server and do nothing without it. Feature paths are package names (`hud/` groups
 - Each sends an ordinary command as the player (`gamemode`, `time set`, `weather`, `trashcan`) and is shown
   only while the server's command tree offers that command to this player: the first four for operators
   (or single player with cheats), the trash can wherever Evil Eye Essentials runs. Hidden buttons close up.
-- Icons are vanilla items; hovering shows the button's name. EMI and JEI keep their panels clear of it.
+- Icons are vanilla items, except the trash can, which has its own original 16x16 texture (made by
+  `tools/textures/GenerateTextures.java`); hovering shows the button's name. EMI and JEI keep their panels clear of it.
 - Settings in `[sidebar]` (on/off, corner, columns, buttons in order). Not ported: FTB's drag-to-edit mode
   and its config-screen button, buttons other FTB mods add.
 

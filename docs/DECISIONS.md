@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-11-01 - 0.3.1: trial fixes (hearts, trash-can icon, pick-up scale)
+
+**Decision.** (1) Base hearts are read from `textures/gui/sprites/`; hearts missing from the atlas fall back to
+the same vanilla family at draw time. (2) The trash can ships its own generated 16x16 texture
+(`SidebarButton.texture()`), the other buttons stay item icons. (3) The pick-up `scale` key becomes a double
+multiplier of the GUI scale (0.5 to 3.0, default 1.5) rather than adding a second size key. **Why:** a
+second scale key beside the integer one would conflict; the integer had no intuitive unit. **Tradeoff:** an
+existing integer `scale` value is out of range and resets to the default (the pack config is updated with the pin).
+
 ## 2026-11-01 - Wave 5: the inventory sidebar replaces FTB Library's (0.3.0)
 
 **Decision.** FTB Library leaves the pack with FTB Essentials (owner ruling: absorb small mods into owned

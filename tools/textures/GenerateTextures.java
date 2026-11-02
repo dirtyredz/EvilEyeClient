@@ -38,6 +38,26 @@ public class GenerateTextures {
         "..XXX..",
     };
 
+    // 16x16 sidebar trash can: '#' outline, L light, M mid, D dark.
+    static final String[] TRASH_CAN = {
+        "......####......",
+        "......#LL#......",
+        "..############..",
+        "..#LLLLLLLLLL#..",
+        "..#MMMMMMMMMM#..",
+        "...##########...",
+        "...#LMDMMDMD#...",
+        "...#LMDMMDMD#...",
+        "...#LMDMMDMD#...",
+        "...#LMDMMDMD#...",
+        "...#LMDMMDMD#...",
+        "...#LMDMMDMD#...",
+        "...#LMDMMDMD#...",
+        "....#LMDMMD#....",
+        "....########....",
+        "................",
+    };
+
     // Classic 3x5 digits, rows top to bottom.
     static final String[][] DIGITS = {
         {"111", "101", "101", "101", "111"},
@@ -63,6 +83,7 @@ public class GenerateTextures {
         written.add(save(root, "assets/evileye_client/textures/gui/tiny_numbers.png", tinyNumbers()));
         written.add(save(root, "assets/appleskin/textures/icons.png", appleskinIcons()));
         written.add(save(root, "assets/appleskin/textures/gui/sprites/tooltip_hunger_outline.png", hungerOutline()));
+        written.add(save(root, "assets/evileye_client/textures/gui/sidebar/trash_can.png", trashCan()));
         for (File f : written) {
             BufferedImage img = ImageIO.read(f);
             System.out.println("verified " + img.getWidth() + "x" + img.getHeight() + "  " + f.getPath());
@@ -214,6 +235,24 @@ public class GenerateTextures {
         for (int y = 0; y < 9; y++)
             for (int x = 0; x < 9; x++)
                 if (inMask(SHANK, x, y) && touchesOutside(SHANK, x, y)) img.setRGB(x, y, WHITE);
+        return img;
+    }
+
+    // ---- 5. sidebar trash can ----------------------------------------------------------
+
+    static BufferedImage trashCan() {
+        BufferedImage img = blank(16, 16);
+        for (int y = 0; y < 16; y++)
+            for (int x = 0; x < 16; x++) {
+                int c = switch (TRASH_CAN[y].charAt(x)) {
+                    case '#' -> argb(255, 0x2B2B2B);
+                    case 'L' -> argb(255, 0xC6C6C6);
+                    case 'M' -> argb(255, 0x8B8B8B);
+                    case 'D' -> argb(255, 0x5E5E5E);
+                    default -> 0;
+                };
+                if (c != 0) img.setRGB(x, y, c);
+            }
         return img;
     }
 }

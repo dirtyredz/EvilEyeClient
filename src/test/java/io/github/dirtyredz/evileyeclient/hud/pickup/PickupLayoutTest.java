@@ -15,13 +15,13 @@ class PickupLayoutTest {
     @Test
     void capacityFollowsScreenHeightAndShare() {
         // 270 GUI pixels / (4/6) = 405 scaled; half of it is 202.5 / 18 = 11 rows, minus one.
-        assertEquals(10, PickupLayout.capacity(270, 4, 0.5));
-        assertEquals(1, PickupLayout.capacity(10, 4, 0.5));
+        assertEquals(10, PickupLayout.capacity(270, 4 / 6.0, 0.5));
+        assertEquals(1, PickupLayout.capacity(10, 4 / 6.0, 0.5));
     }
 
     @Test
     void freshEntriesStackUpFromTheBottomRightCorner() {
-        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, 4, true,
+        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, 4 / 6.0, true,
                 new int[]{50, 30}, new float[]{0F, 0F});
         int width = (int) (480 / SCALE);
         int height = (int) (270 / SCALE);
@@ -33,7 +33,7 @@ class PickupLayoutTest {
 
     @Test
     void agingSlidesTheStackDownAndFadesTheOldest() {
-        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, 4, true,
+        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, 4 / 6.0, true,
                 new int[]{50, 30}, new float[]{0.5F, 0F});
         int anchor = (int) (270 / SCALE) - 18 - (int) (4 / SCALE);
         assertEquals(anchor + 9, placed.get(0).y());
@@ -44,7 +44,7 @@ class PickupLayoutTest {
 
     @Test
     void fullyAgedEntryLeavesTheScreen() {
-        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, 4, true,
+        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, 4 / 6.0, true,
                 new int[]{50, 30}, new float[]{1F, 0F});
         assertEquals(1, placed.size());
         assertEquals(1, placed.get(0).index());
@@ -52,7 +52,7 @@ class PickupLayoutTest {
 
     @Test
     void topLeftGrowsDownwardAndWithoutMoveFadesInPlace() {
-        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.TOP_LEFT, 8, 4, 4, false,
+        List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.TOP_LEFT, 8, 4, 4 / 6.0, false,
                 new int[]{50, 30}, new float[]{0.25F, 0F});
         int anchor = (int) (4 / SCALE);
         assertEquals((int) (8 / SCALE), placed.get(0).x());
@@ -79,5 +79,24 @@ class PickupLayoutTest {
         assertEquals(255, PickupLayout.textAlpha(0F, true));
         assertEquals(128, PickupLayout.textAlpha(0.5F, true));
         assertEquals(255, PickupLayout.textAlpha(0.5F, false));
+    }
+
+    @Test
+    void largerScalesStayAnchoredToTheBottomRightAtEveryScale() {
+        for (double scale : new double[]{0.5, 1.0, 1.5, 3.0}) {
+            List<Placement> placed = PickupLayout.place(480, 270, ScreenCorner.BOTTOM_RIGHT, 8, 4, scale, false,
+                    new int[]{50}, new float[]{0F});
+            Placement entry = placed.get(0);
+            // The entry's right edge and bottom edge sit the configured offsets from the screen edges (to a scaled pixel).
+            assertEquals(480, (entry.x() + 50) * scale + 8, scale + 1, "right edge at " + scale);
+            assertEquals(270, (entry.y() + PickupLayout.ROW) * scale + 4, scale + 1, "bottom edge at " + scale);
+        }
+    }
+
+    @Test
+    void scaleSettingIsAMultipleOfTheGuiScale() {
+        assertEquals(1.5F, PickupLayout.scale(PickupSettings.DEFAULT.scale()));
+        // 270 / 1.5 = 180 scaled; half of it is 90 / 18 = 5 rows, minus one.
+        assertEquals(4, PickupLayout.capacity(270, 1.5, 0.5));
     }
 }

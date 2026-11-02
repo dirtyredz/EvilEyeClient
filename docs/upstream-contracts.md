@@ -42,7 +42,7 @@ without touching `PrimaryLevelData`, so the world's lifecycle and NeoForge's sav
 
 Observed defaults: items, experience and arrows on; experience shows value; creative logging on;
 `EXCLUDE_NAMED` merging (same item, hover name and rarity); display 80 ticks, move 20, fade on; sprites
-on; white text, rarity colours; bottom right, offsets 8/4, half the screen height, scale 4 (of 6);
+on; white text, rarity colours; bottom right, offsets 8/4, half the screen height, scale 4 (of 6, i.e. 0.67 of the GUI scale; Evil Eye Client 0.3.1 defaults to 1.5);
 amount as text "x3" (mirrored "3x" on the right), single counts shown, no inventory total, no backdrop.
 Client: take-packet mixin after the thread hop; transparent sprites through an off-screen target.
 Server (NeoForge): `ItemEntityPickupEvent.Pre` at HIGH copies the stack, at LOW either sends a stack

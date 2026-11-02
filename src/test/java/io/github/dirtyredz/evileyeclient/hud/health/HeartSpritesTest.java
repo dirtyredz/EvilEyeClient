@@ -2,11 +2,16 @@ package io.github.dirtyredz.evileyeclient.hud.health;
 
 import io.github.dirtyredz.evileyeclient.hud.health.HeartSprites.Drawing;
 import io.github.dirtyredz.evileyeclient.hud.health.HeartSprites.Status;
+import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Palettes become sprite ids: the pack's own hearts where configured, derived tints otherwise. */
 class HeartSpritesTest {
@@ -55,5 +60,70 @@ class HeartSpritesTest {
         HealthSettings.Palette bare = new HealthSettings.Palette(false, List.of(), List.of(), List.of(), List.of());
         assertEquals(1, HeartSprites.rows(bare, true).size());
         assertEquals(2, HeartSprites.status(bare, true, Status.WITHERED).size());
+    }
+
+    /** Every heart sprite vanilla 1.21.1 registers in the GUI atlas (assets/minecraft/textures/gui/sprites/hud/heart). */
+    private static final Set<String> VANILLA = vanillaHearts();
+
+    private static Set<String> vanillaHearts() {
+        Set<String> ids = new HashSet<>();
+        for (String family : new String[]{"", "absorbing_", "poisoned_", "withered_", "frozen_"}) {
+            for (String variant : HeartSprites.VARIANTS) {
+                ids.add("minecraft:hud/heart/" + family + variant);
+            }
+        }
+        for (String container : new String[]{"container", "container_blinking", "container_hardcore", "container_hardcore_blinking"}) {
+            ids.add("minecraft:hud/heart/" + container);
+        }
+        return ids;
+    }
+
+    @Test
+    void everyRequestedHeartHasAVanillaRegisteredFallback() {
+        for (boolean health : new boolean[]{true, false}) {
+            HealthSettings.Palette palette = health ? PACK.health() : PACK.absorption();
+            List<Drawing> drawings = new ArrayList<>(HeartSprites.rows(palette, health));
+            for (Status status : Status.values()) {
+                drawings.addAll(HeartSprites.status(palette, health, status));
+            }
+            for (Drawing drawing : drawings) {
+                for (boolean half : new boolean[]{false, true}) {
+                    for (boolean hardcore : new boolean[]{false, true}) {
+                        for (boolean blinking : new boolean[]{false, true}) {
+                            String fallback = drawing.fallback(half, hardcore, blinking).toString();
+                            assertTrue(VANILLA.contains(fallback), "no vanilla sprite " + fallback + " for " + drawing);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void absorptionTintsFallBackToAbsorbingHeartsNotHealthHearts() {
+        Drawing tinted = HeartSprites.tinted(false, Status.NORMAL, 0xE1FA9B);
+        assertEquals("minecraft:hud/heart/absorbing_hardcore_half_blinking", tinted.fallback(true, true, true).toString());
+        Drawing poisoned = HeartSprites.tinted(true, Status.POISONED, 0x739B00);
+        assertEquals("minecraft:hud/heart/poisoned_full", poisoned.fallback(false, false, false).toString());
+    }
+
+    @Test
+    void everyTintSourceIsVanillaRegistered() {
+        for (boolean health : new boolean[]{true, false}) {
+            for (Status status : Status.values()) {
+                for (String variant : HeartSprites.VARIANTS) {
+                    String id = HeartSprites.tintSource(health, status, variant).toString();
+                    assertTrue(VANILLA.contains(id), id);
+                }
+            }
+        }
+    }
+
+    @Test
+    void spriteIdsResolveToFilesUnderTheGuiSpriteFolder() {
+        // The 0.3.0 bug: files were looked up under textures/hud/heart (the plain texture folder), so every
+        // tinted heart was skipped and drew as the missing texture.
+        assertEquals("minecraft:textures/gui/sprites/hud/heart/absorbing_full.png",
+                HeartSprites.spriteFile(ResourceLocation.withDefaultNamespace("hud/heart/absorbing_full")).toString());
     }
 }

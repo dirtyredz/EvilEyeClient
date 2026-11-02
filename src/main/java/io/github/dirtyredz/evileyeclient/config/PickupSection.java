@@ -29,7 +29,7 @@ final class PickupSection {
     private final ModConfigSpec.IntValue offsetX;
     private final ModConfigSpec.IntValue offsetY;
     private final ModConfigSpec.DoubleValue maxHeight;
-    private final ModConfigSpec.IntValue scale;
+    private final ModConfigSpec.DoubleValue scale;
     private final ModConfigSpec.EnumValue<AmountDisplay> amount;
     private final ModConfigSpec.BooleanValue inventoryCount;
     private final ModConfigSpec.BooleanValue singleCount;
@@ -62,7 +62,8 @@ final class PickupSection {
         offsetX = builder.comment("Distance from the side edge.").defineInRange("offsetX", d.offsetX(), 0, Integer.MAX_VALUE);
         offsetY = builder.comment("Distance from the top or bottom edge.").defineInRange("offsetY", d.offsetY(), 0, Integer.MAX_VALUE);
         maxHeight = builder.comment("Share of the screen height the log may fill.").defineInRange("maxHeight", d.maxHeight(), 0.0, 1.0);
-        scale = builder.comment("Entry size; 6 matches the GUI scale, lower fits more rows.").defineInRange("scale", d.scale(), 1, 24);
+        scale = builder.comment("Entry size as a multiple of the GUI scale: 1.0 matches it, larger is bigger, smaller fits more rows.")
+                .defineInRange("scale", d.scale(), 0.5, 3.0);
         amount = builder.comment("Where the amount shows: OFF, SPRITE (on the icon), TEXT (\"x3\"), BOTH.")
                 .defineEnum("displayAmount", d.amount());
         inventoryCount = builder.comment("Add how many you now hold in total.").define("inventoryCount", d.inventoryCount());

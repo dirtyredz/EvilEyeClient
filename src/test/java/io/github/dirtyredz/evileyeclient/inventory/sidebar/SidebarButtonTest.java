@@ -45,4 +45,14 @@ class SidebarButtonTest {
         assertEquals(4, SidebarSettings.DEFAULT.columns());
         assertEquals(SidebarLayout.Corner.TOP_LEFT, SidebarSettings.DEFAULT.corner());
     }
+
+    @Test
+    void everyButtonHasExactlyOneIconSourceAndTheTrashCanDrawsItsOwnTexture() {
+        for (SidebarButton button : SidebarButton.values()) {
+            assertEquals(1, (button.icon() != null ? 1 : 0) + (button.texture() != null ? 1 : 0), button.id());
+        }
+        assertEquals("evileye_client:textures/gui/sidebar/trash_can.png", SidebarButton.TRASH_CAN.texture());
+        java.io.File file = new java.io.File("src/main/resources/assets/evileye_client/textures/gui/sidebar/trash_can.png");
+        org.junit.jupiter.api.Assertions.assertTrue(file.isFile(), "trash can texture must ship: " + file);
+    }
 }

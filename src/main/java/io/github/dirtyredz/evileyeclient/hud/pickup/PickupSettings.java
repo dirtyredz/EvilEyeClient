@@ -3,7 +3,7 @@ package io.github.dirtyredz.evileyeclient.hud.pickup;
 import net.minecraft.ChatFormatting;
 
 /**
- * Validated pick-up log settings. Defaults are Pick Up Notifier 21.1.1's, which the pack never changed.
+ * Validated pick-up log settings. Defaults are Pick Up Notifier 21.1.1's except the scale, enlarged in 0.3.1 after the in-game trial.
  *
  * @param includeItems       log item entities
  * @param includeExperience  log experience orbs
@@ -22,7 +22,7 @@ import net.minecraft.ChatFormatting;
  * @param offsetX            distance from the side edge, GUI pixels
  * @param offsetY            distance from the top or bottom edge, GUI pixels
  * @param maxHeight          share of the screen height the log may fill
- * @param scale              1 to 24; 6 is the GUI scale itself
+ * @param scale              0.5 to 3.0 times the GUI scale; 1.0 draws entries at the GUI scale
  * @param amount             where the picked-up amount is shown
  * @param inventoryCount     add the total held in the inventory
  * @param singleCount        show "x1" for single items
@@ -33,11 +33,11 @@ public record PickupSettings(boolean includeItems, boolean includeExperience, bo
                              boolean experienceValue, boolean disableInCreative, CombineMode combine,
                              int displayTime, boolean move, int moveTime, boolean fadeAway, boolean drawSprites,
                              ChatFormatting textColor, boolean ignoreRarity, ScreenCorner corner, int offsetX,
-                             int offsetY, double maxHeight, int scale, AmountDisplay amount, boolean inventoryCount,
+                             int offsetY, double maxHeight, double scale, AmountDisplay amount, boolean inventoryCount,
                              boolean singleCount, EntryBackground background, boolean itemName) {
     public static final PickupSettings DEFAULT = new PickupSettings(true, true, true, true, false,
             CombineMode.EXCLUDE_NAMED, 80, true, 20, true, true, ChatFormatting.WHITE, false, ScreenCorner.BOTTOM_RIGHT,
-            8, 4, 0.5, 4, AmountDisplay.TEXT, false, true, EntryBackground.NONE, true);
+            8, 4, 0.5, 1.5, AmountDisplay.TEXT, false, true, EntryBackground.NONE, true);
 
     /** Which entries merge into one line. */
     public enum CombineMode {
