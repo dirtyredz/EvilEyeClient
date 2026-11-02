@@ -156,3 +156,7 @@ Every registered Client leaf is discovered recursively through public ModConfigS
 Tweaks supplies server COMMON catalogs and commits through versioned IMC callbacks using JDK maps. This mod never treats a local sibling TOML as authoritative server data. Each provider has its own revision and outcome; Apply is not a distributed transaction. Disconnect discards remote drafts; pending requests block duplicate submission. A compatible service is optional.
 
 The screen uses GuiGraphics and owned widgets, without Modern UI. Pause placement checks actual widget bounds and rechecks before rendering. If no free rectangle exists, the mod-list config entry remains available. Compact layouts expose a description drawer; the pane scrolls independently. Resource-pack policy and first-install files are outside the editor and are never written.
+
+## Action rail (0.6.1)
+
+inventory/actionrail owns the pure column layout, settings snapshot and screen adapter. The adapter refreshes capabilities and collision bounds before rendering and viewer queries. Both ScreenAreas plugins expose the same actual bounding rectangle. InventorySortInput shares its existing sorting submission with the rail; no server protocol changes. The sidebar keeps operator commands and lends its trash widget to the rail. Effects remain independently configured and are collision reservations.

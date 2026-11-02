@@ -45,7 +45,7 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 - HUD: compact widgets (icon + "m:ss", ∞ from one hour) in the top-right corner, five per row, 85 %
   opacity; hidden while F3 is open or when the open screen shows widgets itself. Effects applied
   without an icon are hidden on the HUD.
-- Screens: the same widgets right of every container screen (the vanilla inventory list is always
+- Screens: the same widgets left of every container screen by default (the vanilla inventory list is always
   hidden), falling back to the small 24x24 widget when space is short; hidden for
   `curios:curios_container`, `tconstruct:*` and `mekanism:*` menus and the equipment panel (the HUD widgets stay); effects without an icon still
   show. Hovering shows name, level, remaining time and the effect's description if a translation
@@ -148,13 +148,13 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 ## Inventory sidebar (`inventory/sidebar/`, replaces FTB Library's sidebar buttons)
 
 - Buttons in the screen's top-left corner of the inventory (survival and creative) and beside the equipment panel, in the pack's FTB
-  layout: toggle creative/survival, set day, set night, toggle rain (first row), trash can (second row).
-- Each sends an ordinary command as the player (`gamemode`, `time set`, `weather`, `trashcan`) and is shown
+  layout: toggle creative/survival, set day, set night, toggle rain. Trash now lives in the action rail.
+- Each sends an ordinary command as the player (`gamemode`, `time set`, `weather`) and is shown
   only while the server's command tree offers that command to this player: the first four for operators
-  (or single player with cheats), the trash can wherever Evil Eye Essentials runs. Hidden buttons close up.
+  (or single player with cheats). Hidden buttons close up. The rail shows trash wherever the command tree offers it.
 - Icons are vanilla items, except the trash can, which has its own original 16x16 texture (made by
   `tools/textures/GenerateTextures.java`); hovering shows the button's name. EMI and JEI keep their panels clear of it.
-- Settings in `[sidebar]` (on/off, corner, columns, buttons in order). Not ported: FTB's drag-to-edit mode
+- Settings in `[sidebar]` (on/off, corner, columns, operator buttons in order; legacy trash_can entries are ignored). Not ported: FTB's drag-to-edit mode
   and its config-screen button, buttons other FTB mods add.
 
 ## Villager professions (`integration/professions/`, replaces Just Enough Professions)
@@ -200,7 +200,7 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 - Needs Evil Eye Tweaks 0.7.0+ on the server and the client; `[equipment] enabled` (default true). Without them, with
   a window too small for the panel (a chat line explains the GUI scale once) or with the setting off, Curios
   opens its own screen as before.
-- Sizes: 304x224, or 304x196 compact when the window is short; at 320x240 with the default two-row sidebar the
+- Sizes: 304x224, or 304x196 compact when the window is short; at 320x240 with a configured two-row sidebar the
   compact panel sits at (8,42). It keeps clear of the sidebar buttons.
 - Curios are grouped by their real identifier, one group per row start, in Curios's own order. The 4-row viewport
   scrolls with the wheel over a grid or gutter, or by clicking and dragging the gutter. Wheel over a slot still
@@ -238,3 +238,9 @@ Refill is negotiated and suspended while a GUI is open. Native consumption refil
 Open **Evil Eye** from Pause or the mod-list config entry. Mod buttons and scrolling section tabs cover dynamically discovered settings, including sorting, transfer, refill, magnet and equipment. Collapsible groups and global search include paths and descriptions. Controls edit drafts; Apply saves validated changes, Undo discards drafts, and each row has a keyboard-accessible reset plus right-click reset. Lists preserve order and support adding, editing, removing and moving entries. Numeric typing never silently clamps.
 
 Client settings are local. Updated Tweaks supplies authoritative Tweaks/Essentials COMMON settings: the singleplayer host may edit without cheats; remote operators need level 2. Other players can inspect values with a read-only explanation. Without the service, local settings still work. Server/world restart, resource reload and screen-reopen effects are described explicitly. Heart palette saves offer Reload resources. A dirty close offers Apply, Discard or Continue. Pack-policy files and saved player data are outside scope.
+
+## Inventory action rail (0.6.1)
+
+One column outside the panel, with 18-pixel buttons and 2-pixel gaps: move-all to player, move-all to storage, sort, trash. Unsupported actions close up. Sort uses the owned key action's ordering and submission, targeting storage when described, otherwise main inventory. Transfer and sort retain their separate switches, denylist and server capability gates. Trash follows the server command tree independently of the operator sidebar. Creative catalog tabs have no rail. Carried stacks, quick-crafting and equipment modals hide it.
+
+[actionRail] provides enabled, side (RIGHT default or LEFT), offsetX (extra outward distance) and offsetY (downward from panel top); all are in the settings catalog with descriptions. The rail hides as a whole if clipped or overlapping active slots, visible widgets, effects or sidebar reservations. No automatic side switching, no per-screen offsets and no edits to other mods' buttons. EMI/JEI receive its exact bounding rectangle, including gaps. Inventory effects default left; saved settings are preserved.

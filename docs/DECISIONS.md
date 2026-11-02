@@ -162,3 +162,7 @@ The IPN cutover uses client-local ordering and authoritative physical-store comm
 ## 2026-11-02 - Owned settings UI and optional common service
 
 Use original vanilla-rendered widgets, not Modern UI lifecycle classes or assets. Wave-6 removal of Modern UI therefore needs no settings rewrite; this change does not remove it. Tweaks owns one optional server service for both COMMON providers; Essentials contributes through allowlisted IMC. Keep COMMON instance scope and per-provider commits, with authoritative revisions rather than a cross-mod transaction. Choice and list editing use focused modal screens so long values remain accessible at compact sizes.
+
+## 2026-11-02 - One inventory action rail (0.6.1)
+
+Owner decision: move-all, sort and trash share one outside-panel column; operator actions remain in the sidebar. Remove Dank-specific offsets entirely. Use a configurable side with a hide fallback when there is insufficient room or a collision, avoiding an unexpected jump onto left-side effects. Defaults move inventory effects left without rewriting saved configs. Sort targets described storage first, then main inventory; the existing middle-click target behavior is unchanged. Trash availability follows the command tree, independently of sidebar configuration.
