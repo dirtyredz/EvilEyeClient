@@ -2,7 +2,7 @@
 
 - **GameTests cannot see client mixins.** The GameTest server is a dedicated server; `client` mixin
   entries are not applied there. A wrong client injection point only shows in a real client: run the
-  pack's client transformation audit (`tools/client_mixin/run.cjs` in the pack repo) after changing
+  pack's client transformation audit (`tools/testing/client_mixin/run.cjs` in the pack repo) after changing
   any mixin, and keep `defaultRequire: 1` so a missed target fails loudly at startup.
 - **`WorldOpenFlowsMixin` uses a local ordinal.** `openWorldCheckWorldStemCompatibility`'s second
   boolean local is "lifecycle is not stable" in NeoForge 21.1.265. Re-check the decompiled method after
@@ -66,7 +66,7 @@
   unreachable; gestures and `ScreenSlots` must ask the view, or a wheel/drag would hit an invisible slot.
 - **Only the pack's client audit checks the mixins.** The panel's screen logic is JUnit-tested through pure
   classes, but `PlayerRendererMixin` and the two `@Pseudo` Curios mixins are never applied by GameTests: run
-  `tools/client_mixin/run.cjs` in the pack repo after touching them or after a Curios, NeoForge or Tweaks bump.
+  `tools/testing/client_mixin/run.cjs` in the pack repo after touching them or after a Curios, NeoForge or Tweaks bump.
   `@Pseudo` also hides a missing Curios target at startup, so the audit is the only place a rename shows.
 - **Not a crafting-grid return.** The panel has a 2x2 grid and no recipe book; the 0.3.2 removal of the
   crafting-grid keys still stands.

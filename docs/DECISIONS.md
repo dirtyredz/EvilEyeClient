@@ -50,9 +50,9 @@ owned menu makes it unnecessary); replacing E (creative inventory and the sideba
 **Tradeoffs:** Tweaks must be on both sides; a capacity change closes the panel and needs a reopen; JEI
 recipe transfer is not provided for the panel (EMI is the pack's viewer).
 
-## 2026-11-01 - 0.4.0: Curios is not a compile dependency
+## 2026-11-01 - 0.4.0: the equipment panel does not use the Curios API
 
-**Decision.** This mod never compiles against Curios. Everything about curio slots (ids, order, names, render
+**Decision.** The panel code never calls the Curios API (only the 0.3.5 magnet widget's `CuriosStacks` does, behind its own gate). Everything about curio slots (ids, order, names, render
 toggles) arrives in Tweaks' menu description, and the two entry mixins target Curios classes by string with
 `@Pseudo`. **Why:** a Curios jar would be one more hosted-runner dependency and a version coupling for two
 call sites; the description keeps this mod valid for any curio set. **Rejected:** a `compileOnly` Curios API
