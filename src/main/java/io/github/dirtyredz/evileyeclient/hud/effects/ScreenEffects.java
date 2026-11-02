@@ -4,6 +4,7 @@ import io.github.dirtyredz.evileyeclient.config.ClientConfig;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings.Renderer;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings.ScreenOptions;
 import io.github.dirtyredz.evileyeclient.hud.effects.mixin.AbstractContainerMenuAccessor;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -118,7 +119,9 @@ public final class ScreenEffects {
     }
 
     private static boolean supports(Screen screen) {
-        if (!(screen instanceof AbstractContainerScreen<?> container)) {
+        // The equipment panel uses the whole width it is given; the HUD keeps showing effects instead (also for saved
+        // configs whose blacklist predates the panel).
+        if (!(screen instanceof AbstractContainerScreen<?> container) || EquipmentView.of(screen) != null) {
             return false;
         }
         ScreenOptions options = ClientConfig.effects().screens();

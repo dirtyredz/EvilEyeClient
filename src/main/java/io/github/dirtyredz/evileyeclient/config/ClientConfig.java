@@ -1,6 +1,8 @@
 package io.github.dirtyredz.evileyeclient.config;
 
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
+import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorSettings;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentSettings;
 import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
 import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetSettings;
@@ -29,6 +31,8 @@ public final class ClientConfig {
     private static final AdvancementsSection ADVANCEMENTS;
     private static final GesturesSection GESTURES;
     private static final MagnetSection MAGNET;
+    private static final EquipmentSection EQUIPMENT;
+    private static final CosmeticArmorSection COSMETIC_ARMOR;
 
     private static volatile WarningSettings warnings = WarningSettings.DEFAULT;
     private static volatile PickupSettings pickup = PickupSettings.DEFAULT;
@@ -41,6 +45,8 @@ public final class ClientConfig {
     private static volatile GestureSettings gestures = GestureSettings.DEFAULT;
     private static volatile SidebarSettings sidebar = SidebarSettings.DEFAULT;
     private static volatile MagnetSettings magnet = MagnetSettings.DEFAULT;
+    private static volatile EquipmentSettings equipment = EquipmentSettings.DEFAULT;
+    private static volatile CosmeticArmorSettings cosmeticArmor = CosmeticArmorSettings.DEFAULT;
     private static volatile int generation;
 
     static {
@@ -52,6 +58,8 @@ public final class ClientConfig {
         ADVANCEMENTS = new AdvancementsSection(builder);
         GESTURES = new GesturesSection(builder);
         MAGNET = new MagnetSection(builder);
+        EQUIPMENT = new EquipmentSection(builder);
+        COSMETIC_ARMOR = new CosmeticArmorSection(builder);
         SPEC = builder.build();
     }
 
@@ -102,6 +110,23 @@ public final class ClientConfig {
         return magnet;
     }
 
+    public static EquipmentSettings equipment() {
+        return equipment;
+    }
+
+    public static CosmeticArmorSettings cosmeticArmor() {
+        return cosmeticArmor;
+    }
+
+    /** Saves the local cosmetic display switch (the equipment panel's Visibility editor) and republishes it. */
+    public static void setShowCosmeticArmor(boolean value) {
+        if (SPEC.isLoaded()) {
+            COSMETIC_ARMOR.setShowCosmetics(value);
+            SPEC.save();
+        }
+        cosmeticArmor = new CosmeticArmorSettings(value);
+    }
+
     /** Increments on every reload. */
     public static int generation() {
         return generation;
@@ -121,6 +146,8 @@ public final class ClientConfig {
             advancements = ADVANCEMENTS.read();
             gestures = GESTURES.read();
             magnet = MAGNET.read();
+            equipment = EQUIPMENT.read();
+            cosmeticArmor = COSMETIC_ARMOR.read();
         }
         generation++;
     }

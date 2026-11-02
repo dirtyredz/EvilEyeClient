@@ -42,6 +42,16 @@ config="${mod_id}.resourcepacks.mixins.json"
 [[mixins]]
 config="${mod_id}.emi.mixins.json"
 
+[[mixins]]
+config="${mod_id}.equipment.mixins.json"
+
+[[mixins]]
+config="${mod_id}.cosmeticarmor.mixins.json"
+
+# Curios targets are @Pseudo: without Curios they are skipped, with it they must apply.
+[[mixins]]
+config="${mod_id}.curios.mixins.json"
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"
@@ -56,10 +66,18 @@ config="${mod_id}.emi.mixins.json"
     ordering="NONE"
     side="BOTH"
 
-# Optional server-side partner (pick-up receipts and food snapshots); used only when present.
+# Optional partner (pick-up receipts, food snapshots, cosmetic armour, the equipment menu); used only when present.
 [[dependencies.${mod_id}]]
     modId="evileye_tweaks"
     type="optional"
     versionRange="[0.5.0,)"
     ordering="NONE"
     side="BOTH"
+
+# Optional: the equipment panel replaces Curios's screen behind its key and button.
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="optional"
+    versionRange="[9.5.1,)"
+    ordering="NONE"
+    side="CLIENT"

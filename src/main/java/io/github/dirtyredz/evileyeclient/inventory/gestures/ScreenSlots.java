@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.gestures;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.mixin.AbstractContainerScreenAccess;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
@@ -30,14 +31,12 @@ final class ScreenSlots implements WheelBoard {
     private final AbstractContainerScreen<?> screen;
     private final AbstractContainerScreenAccess access;
     private final Inventory playerInventory;
-    private final boolean creative;
     private final Slot selected;
 
     ScreenSlots(AbstractContainerScreen<?> screen, Inventory playerInventory, Slot selected) {
         this.screen = screen;
         this.access = (AbstractContainerScreenAccess) screen;
         this.playerInventory = playerInventory;
-        this.creative = screen instanceof CreativeModeInventoryScreen;
         this.selected = selected;
     }
 
@@ -52,14 +51,27 @@ final class ScreenSlots implements WheelBoard {
         return stack.isEmpty() ? null : new StackKey(stack.getItem(), stack.getComponents());
     }
 
+    /**
+     * Whether gestures must leave {@code slot} alone: on creative screens anything outside the player inventory; on the
+     * equipment panel anything input cannot reach (off the viewport, under the editor, a placeholder) and, unless it is
+     * the slot the player targets, any equipment slot (armour, offhand, cosmetic, curio).
+     */
+    static boolean ignored(AbstractContainerScreen<?> screen, Slot slot, Slot targeted, Inventory playerInventory) {
+        if (screen instanceof CreativeModeInventoryScreen) {
+            return slot.container != playerInventory;
+        }
+        EquipmentView view = EquipmentView.of(screen);
+        return view != null && (!view.interactable(slot) || slot != targeted && !view.automaticTarget(slot));
+    }
+
     /** Facts for one slot; {@code selectedStack} is the hovered stack that empty targets are asked to accept. */
-    static SlotFacts facts(Slot slot, ItemStack cursor, ItemStack selectedStack, Inventory playerInventory, boolean creative) {
+    static SlotFacts facts(Slot slot, ItemStack cursor, ItemStack selectedStack, Inventory playerInventory, boolean ignored) {
         ItemStack stack = slot.getItem();
         boolean empty = stack.isEmpty();
         return new SlotFacts(
                 slot.container == playerInventory,
                 slot.y,
-                creative && slot.container != playerInventory,
+                ignored,
                 slot instanceof ResultSlot || slot instanceof FurnaceResultSlot || slot instanceof MerchantResultSlot,
                 keyOf(stack),
                 stack.getCount(),
@@ -76,7 +88,7 @@ final class ScreenSlots implements WheelBoard {
         List<Slot> menuSlots = screen.getMenu().slots;
         List<SlotFacts> facts = new ArrayList<>(menuSlots.size());
         for (Slot slot : menuSlots) {
-            facts.add(facts(slot, cursor, hovered, playerInventory, creative));
+            facts.add(facts(slot, cursor, hovered, playerInventory, ignored(screen, slot, selected, playerInventory)));
         }
         return facts;
     }

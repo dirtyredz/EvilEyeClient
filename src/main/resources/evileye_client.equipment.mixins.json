@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dirtyredz.evileyeclient.inventory.equipment.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SlotPositionAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

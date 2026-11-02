@@ -1,12 +1,12 @@
 package io.github.dirtyredz.evileyeclient.inventory.gestures;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.DragState.Step;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.mixin.AbstractContainerScreenAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -51,8 +51,17 @@ public final class MouseGestures {
         return screen instanceof AbstractContainerScreen<?> container ? container : null;
     }
 
+    /** Drops drag and wheel state; screens call it when their slots move or a modal editor takes input. */
+    public static void resetInput() {
+        DRAG.reset();
+        SCROLL.reset();
+    }
+
+    /** The slot under the mouse, or null when the equipment panel says input may not reach it there. */
     private static Slot slotAt(AbstractContainerScreen<?> screen, double x, double y) {
-        return ((AbstractContainerScreenAccess) screen).evileye$findSlot(x, y);
+        Slot slot = ((AbstractContainerScreenAccess) screen).evileye$findSlot(x, y);
+        EquipmentView view = EquipmentView.of(screen);
+        return slot != null && view != null && !view.interactable(slot) ? null : slot;
     }
 
     private static Inventory inventory() {
@@ -60,7 +69,7 @@ public final class MouseGestures {
     }
 
     private static boolean ignored(AbstractContainerScreen<?> screen, Slot slot) {
-        return screen instanceof CreativeModeInventoryScreen && slot.container != inventory();
+        return ScreenSlots.ignored(screen, slot, slot, inventory());
     }
 
     private static void onPress(ScreenEvent.MouseButtonPressed.Pre event) {
@@ -140,7 +149,7 @@ public final class MouseGestures {
 
     private static SlotFacts facts(AbstractContainerScreen<?> screen, Slot slot) {
         return ScreenSlots.facts(slot, screen.getMenu().getCarried(), ItemStack.EMPTY, inventory(),
-                screen instanceof CreativeModeInventoryScreen);
+                ScreenSlots.ignored(screen, slot, slot, inventory()));
     }
 
     private static Cursor cursor(ItemStack carried) {

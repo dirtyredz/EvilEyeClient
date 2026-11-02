@@ -12,7 +12,10 @@ import io.github.dirtyredz.evileyeclient.hud.health.atlas.TintedHeartSource;
 import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetHud;
 import io.github.dirtyredz.evileyeclient.integration.enderio.EnderScreenDepth;
 import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
+import io.github.dirtyredz.evileyeclient.integration.tweaks.CosmeticArmorTweaksBridge;
+import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridge;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
+import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorState;
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookButton;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
@@ -27,6 +30,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
+import net.neoforged.fml.event.lifecycle.InterModProcessEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ContainerScreenEvent;
@@ -51,6 +55,9 @@ final class ClientBootstrap {
         modBus.addListener(ModConfigEvent.Loading.class, ClientConfig::onConfigEvent);
         modBus.addListener(ModConfigEvent.Reloading.class, ClientConfig::onConfigEvent);
         modBus.addListener(InterModEnqueueEvent.class, TweaksBridge::enqueue);
+        modBus.addListener(InterModEnqueueEvent.class, EquipmentTweaksBridge::enqueue);
+        modBus.addListener(InterModEnqueueEvent.class, CosmeticArmorTweaksBridge::enqueue);
+        modBus.addListener(InterModProcessEvent.class, EquipmentTweaksBridge::process);
         modBus.addListener(RegisterGuiLayersEvent.class, ClientBootstrap::registerLayers);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, TintedHeartSource::register);
         modBus.addListener(RegisterClientReloadListenersEvent.class, EnchantmentDescriptions::registerReloadListener);
@@ -96,6 +103,9 @@ final class ClientBootstrap {
             NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ContainerScreenEvent.Render.Foreground.class, EnderScreenDepth::onForegroundFirst);
             NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ContainerScreenEvent.Render.Foreground.class, EnderScreenDepth::onForegroundLast);
         }
+
+        // Equipment panel and cosmetic armour (the screen opens through Evil Eye Tweaks; rendering is a mixin)
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, CosmeticArmorState::onLoggingOut);
 
         if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {
             ThirstOverlays.init(modBus);
