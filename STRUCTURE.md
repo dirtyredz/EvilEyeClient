@@ -95,12 +95,12 @@ reservations; gestures, effects and the sidebar read `EquipmentView`.
 - The package root holds ten entries; the four HUD features were grouped under `hud/` in 0.2.0 to keep it
   readable. `config/` holds one section class per large feature; short sections share `SmallSections`.
 
-## IPN replacement foundation (unreleased)
+## Inventory policies and geometry
 
-- `inventory/actions/`: pure input eligibility and descriptor/request state; no screen or transport adapter yet.
+- `inventory/actions/`: staged sort input eligibility and descriptor/request state; sorting is not connected.
 - `inventory/transfer/TransferButtonLayout`: pure 10x10 directional geometry and actual exclusion rectangles, including the corrected Dank screen name.
 - `inventory/refill/AutoRefillClientState`: change-only opt-in/suspension preferences and reconnect reset.
-- Mirrored JUnit tests cover these classes. None is registered in ClientBootstrap yet.
+- Mirrored JUnit tests cover these classes. Transfer and refill runtime registrations are described below.
 
 ## Inventory runtime subset (0.5.0)
 
