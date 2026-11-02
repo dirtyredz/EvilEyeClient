@@ -101,3 +101,10 @@ reservations; gestures, effects and the sidebar read `EquipmentView`.
 inventory/sorting/ owns SortOrder (pure facts/comparator), ComponentOrder (supported component values), CreativeOrderCache (search catalog and localized facts) and InventorySortInput (key/mouse dispatch). integration/tweaks/SortTweaksBridge is the JDK/Minecraft-only sort-v1 IMC handoff. The existing gestures accessor is reused without new mixins.
 
 TransferButtons and TransferButtonLayout own widgets and actual viewer exclusions in inventory/transfer/. AutoRefillClient and AutoRefillClientState own negotiated GUI-suspended preferences in inventory/refill/. Their loader-gated IMC callbacks live in integration/tweaks/, and RefillSection/TransferSection own config.
+
+
+## Settings screen (0.6.0)
+
+`screens/settings/` composes the screen and collision-safe pause entry. `catalog/` discovers spec leaves and authored labels; `model/` owns drafts, validation, conflicts and global search; `layout/` owns responsive rectangles and numeric conversion; `widgets/` owns navigation, controls and ordered lists; `render/` owns original panels and descriptions; `local/` batches Client saves. `integration/settings/` exposes only the local CLIENT spec; `integration/tweaks/TweaksSettingsBridge` adapts authoritative remote providers through JDK-only IMC. `hud/pickup/PickupPresentationPolicy` invalidates cached text on config generation changes without resetting lifetimes.
+
+`tools/settings/SettingsPreview.java` renders headless Java2D review PNGs using the shipped SettingsLayout rectangles and row geometry. It is a layout preview, not an in-game capture.

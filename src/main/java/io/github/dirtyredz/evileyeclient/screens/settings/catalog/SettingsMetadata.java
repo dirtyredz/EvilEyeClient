@@ -14,6 +14,9 @@ public final class SettingsMetadata {
     public static String unit(String path){
         return METADATA.has(path)&&METADATA.getAsJsonObject(path).has("unit")?METADATA.getAsJsonObject(path).get("unit").getAsString():"";
     }
+    public static String description(String path){
+        return METADATA.has(path)&&METADATA.getAsJsonObject(path).has("description")?METADATA.getAsJsonObject(path).get("description").getAsString():"";
+    }
     public static String label(String path) {
         if(METADATA.has(path)&&METADATA.getAsJsonObject(path).has("label"))return METADATA.getAsJsonObject(path).get("label").getAsString();
         String value = path.substring(path.lastIndexOf('.') + 1).replaceAll("([a-z0-9])([A-Z])", "$1 $2");

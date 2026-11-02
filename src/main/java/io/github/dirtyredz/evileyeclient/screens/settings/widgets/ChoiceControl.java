@@ -24,5 +24,10 @@ public final class ChoiceControl extends Screen {
         addRenderableWidget(new SettingRow(width/2+22,height-36,88,20,"Cancel",this::onClose));
     }
     @Override public void onClose() { minecraft.setScreen(parent); }
+    @Override public void render(net.minecraft.client.gui.GuiGraphics graphics,int mouseX,int mouseY,float partial){
+        graphics.fill(0,0,width,height,0xee101213);
+        io.github.dirtyredz.evileyeclient.screens.settings.render.SettingsPainter.panel(graphics,8,8,width-16,height-16,0xff1c1e1f);
+        graphics.drawCenteredString(font,title,width/2,18,0xffdfad70);
+        super.render(graphics,mouseX,mouseY,partial);
+    }
 }
-

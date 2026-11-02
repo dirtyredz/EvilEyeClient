@@ -157,3 +157,8 @@ The round-2 fallback permits a shippable subset. Version 0.5.0 wires vanilla-sto
 ## Inventory actions (0.5.1)
 
 The IPN cutover uses client-local ordering and authoritative physical-store commits. Keep complex/virtual storage excluded under the round-2 rescope. Dank is the sole optional storage compile dependency, loader-gated and resolved from CurseMaven; no local jar dependency. Kotlin remains a pack dependency for other consumers.
+
+
+## 2026-11-02 - Owned settings UI and optional common service
+
+Use original vanilla-rendered widgets, not Modern UI lifecycle classes or assets. Wave-6 removal of Modern UI therefore needs no settings rewrite; this change does not remove it. Tweaks owns one optional server service for both COMMON providers; Essentials contributes through allowlisted IMC. Keep COMMON instance scope and per-provider commits, with authoritative revisions rather than a cross-mod transaction. Choice and list editing use focused modal screens so long values remain accessible at compact sizes.

@@ -1,11 +1,35 @@
 {
-  "effects.hud.offsetX": {"label": "Horizontal offset", "unit": "scaled GUI pixels"},
-  "effects.hud.offsetY": {"label": "Vertical offset", "unit": "scaled GUI pixels"},
-  "effects.hud.screenSideRight": {"label": "Grow from right"},
-  "effects.hud.rendererType": {"label": "HUD renderer"},
-  "effects.inventory.screenBorderDistance": {"label": "Inventory edge distance", "unit": "scaled GUI pixels"},
-  "effects.inventory.rendererType": {"label": "Inventory renderer"},
-  "sorting.enabled": {"label": "Inventory sorting"},
-  "transfer.enabled": {"label": "Transfer buttons"},
-  "refill.enabled": {"label": "Automatic hand refill"}
+  "effects.hud.offsetX": {
+    "label": "Horizontal offset",
+    "unit": "scaled GUI pixels"
+  },
+  "effects.hud.offsetY": {
+    "label": "Vertical offset",
+    "unit": "scaled GUI pixels"
+  },
+  "effects.hud.screenSideRight": {
+    "label": "Grow from right"
+  },
+  "effects.hud.rendererType": {
+    "label": "HUD renderer"
+  },
+  "effects.inventory.screenBorderDistance": {
+    "label": "Inventory edge distance",
+    "unit": "scaled GUI pixels"
+  },
+  "effects.inventory.rendererType": {
+    "label": "Inventory renderer"
+  },
+  "sorting.enabled": {
+    "label": "Inventory sorting",
+    "description": "Allow the sorting key and mouse action to arrange supported inventories."
+  },
+  "transfer.enabled": {
+    "label": "Transfer buttons",
+    "description": "Show buttons that move items between your inventory and supported storage."
+  },
+  "refill.enabled": {
+    "label": "Automatic hand refill",
+    "description": "Ask compatible servers to replace consumed hand stacks and nearly broken tools from your main inventory."
+  }
 }

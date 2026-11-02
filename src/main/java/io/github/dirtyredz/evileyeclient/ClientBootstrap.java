@@ -90,6 +90,9 @@ final class ClientBootstrap {
 
         // Screens, inventory input and the recipe-book button (wave 3). Options defaults and resource-pack policy
         // act from their mixins before mods load, so they need no registration.
+        io.github.dirtyredz.evileyeclient.screens.settings.SettingsScreens.register(container);
+        modBus.addListener(InterModEnqueueEvent.class, io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksSettingsBridge::enqueue);
+        modBus.addListener(InterModProcessEvent.class, io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksSettingsBridge::process);
         AdvancementScreens.register();
         ControlsScreens.register();
         MouseGestures.register();

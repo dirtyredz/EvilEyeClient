@@ -21,8 +21,8 @@ public final class DescriptionPane {
     public static void render(GuiGraphics g,Font font,Rect rect,Row row,int offset) {
         if(rect.height()<8)return;
         SettingsPainter.panel(g,rect.x(),rect.y(),rect.width(),rect.height(),0xff252625);
-        if(row==null)return;
-        var lines=font.split(Component.literal(text(row)),rect.width()-16);
+        String content=row==null?"Pack policy (read-only)\n\nResource-pack selection and required-pack rules come from config/evileye_client/resourcepacks.json.\n\nThis screen never writes that file. First-install defaults, servers.dat, homes, kits and other saved state are outside the settings editor.":text(row);
+        var lines=font.split(Component.literal(content),rect.width()-16);
         g.enableScissor(rect.x(),rect.y(),rect.x()+rect.width(),rect.y()+rect.height());
         for(int i=Math.max(0,offset);i<lines.size();i++){
             int y=rect.y()+8+(i-offset)*11;if(y+9>rect.y()+rect.height()-4)break;
@@ -31,4 +31,3 @@ public final class DescriptionPane {
         g.disableScissor();
     }
 }
-

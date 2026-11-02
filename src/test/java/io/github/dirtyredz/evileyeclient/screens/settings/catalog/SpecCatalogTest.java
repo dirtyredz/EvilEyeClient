@@ -26,5 +26,10 @@ class SpecCatalogTest {
         var list=catalog.stream().filter(s->s.type().equals("list")).findFirst().orElseThrow();
         assertTrue(list.validator().test(List.of()));assertFalse(list.validator().test(List.of("bad")));
     }
+    @Test void nonemptyListsCannotBeResetToAnEmptyDraft(){
+        var builder=new ModConfigSpec.Builder();
+        builder.defineList("colors",List.of("#FFFFFF"),()->"#FFFFFF",v->v instanceof String);
+        var setting=SpecCatalog.discover(builder.build()).getFirst();
+        assertFalse(setting.validator().test(List.of()));
+    }
 }
-

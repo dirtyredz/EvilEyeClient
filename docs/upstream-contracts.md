@@ -184,3 +184,8 @@ Historical 0.5.0 subset (superseded by the round-4 section below): the approved 
 ## Inventory actions (0.5.1)
 
 Round-4 sorting follows DEFAULT/SEARCH_TAB: localized custom name (blank last), first item-identity search rank (missing -1), tooltip-ordered enchantments, damage, localized display name, ordered potion effects, then supported component values and stable ties. Inspected IPN 2.2.5 component behavior includes sorted shared keys, map size, typed NBT, text contents/siblings, map/dyed values, projectiles, enchantment score and potion score. No upstream implementation, translations or assets copied. Dank Storage 20 (CurseMaven 335673/7539725) exposes the bulk setItemsDank/setDirty(false) seam.
+
+
+## Settings visual reference (2026-11-02)
+
+ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar declares LGPL-3.0-or-later. The approved reference notes describe rounded panels, an icon rail, tabs and restrained accents. The settings screen is an independent GuiGraphics implementation: no Modern UI code, translations, fonts or assets were copied, and no Modern UI dependency was added. Removing Modern UI in wave 6 does not require this screen to be rewritten.

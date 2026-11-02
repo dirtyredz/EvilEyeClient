@@ -117,5 +117,18 @@
   "evileye_client.configuration.advancements.criteriaRotationSpeed": "Criteria Page Speed",
   "evileye_client.transfer.to_player": "Move container contents to inventory",
   "evileye_client.transfer.to_storage": "Move inventory contents to container",
-  "key.evileye_client.sort": "Sort hovered inventory"
+  "key.evileye_client.sort": "Sort hovered inventory",
+  "evileye_client.settings.apply": "Apply",
+  "evileye_client.settings.undo": "Undo",
+  "evileye_client.settings.done": "Done",
+  "evileye_client.settings.info": "Info",
+  "evileye_client.settings.continue": "Continue",
+  "evileye_client.settings.discard": "Discard",
+  "evileye_client.settings.cancel": "Cancel",
+  "evileye_client.settings.previous": "Previous",
+  "evileye_client.settings.next": "Next",
+  "evileye_client.settings.add": "Add",
+  "evileye_client.settings.save_draft": "Save draft",
+  "evileye_client.settings.on": "ON",
+  "evileye_client.settings.off": "OFF"
 }

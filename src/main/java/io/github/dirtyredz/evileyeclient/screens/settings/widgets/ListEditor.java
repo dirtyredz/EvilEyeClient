@@ -30,6 +30,14 @@ public final class ListEditor extends Screen {
         addRenderableWidget(new SettingRow(width-78,height-32,62,20,"Cancel",this::onClose));
     }
     private void move(int index,int delta) { int next=index+delta;if(next>=0&&next<values.size()){Collections.swap(values,index,next);rebuildWidgets();} }
+    @Override public void render(net.minecraft.client.gui.GuiGraphics graphics,int mouseX,int mouseY,float partial){
+        graphics.fill(0,0,width,height,0xee101213);
+        io.github.dirtyredz.evileyeclient.screens.settings.render.SettingsPainter.panel(graphics,8,8,width-16,height-16,0xff1c1e1f);
+        graphics.drawCenteredString(font,title,width/2,16,0xffdfad70);
+        super.render(graphics,mouseX,mouseY,partial);
+        int count=Math.max(1,(height-100)/26);
+        for(int i=offset;i<Math.min(values.size(),offset+count);i++)
+            io.github.dirtyredz.evileyeclient.screens.settings.render.ColorSwatch.render(graphics,3,37+(i-offset)*26,values.get(i));
+    }
     @Override public void onClose() { minecraft.setScreen(parent); }
 }
-

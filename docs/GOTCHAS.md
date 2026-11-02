@@ -76,3 +76,10 @@
 ## Inventory actions (0.5.1)
 
 Dank slots share a dummy container. Never group by that container or apply repeated setItemDank writes: auto-sort can rearrange later sources. Preserve ghosts, enforce getMaxStackSizeSensitive and LockedSlot restrictions, and retain native extended-count sync. Creative inventory wrappers use inventory-menu indices, not inventory backing indices.
+
+
+## Settings editing
+
+Use ConfigValue.getRaw() only for editable stored values; get() may intentionally retain an effective value until restart. ListValueSpec.test() does not enforce its size range in this NeoForge version: explicitly check getSizeRange() as well. spec.save() fires the reload event; do not fire a duplicate. Heart palettes require resources to reload. GameTests validate common-side loading and save behavior, not rendered widgets or cross-process packet exchange. When a pause menu has no collision-free rectangle, use the mod-list config entry.
+
+If both a settings save and its rollback fail, the editor rereads and validates the owned config file before publishing reconciled snapshots. If disk state cannot be established, editing becomes read-only and the failure is explicit; it never reports a successful commit.

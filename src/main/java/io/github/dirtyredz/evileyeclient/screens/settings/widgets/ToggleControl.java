@@ -7,6 +7,5 @@ public final class ToggleControl extends SettingRow {
         super(x,y,w,20, initial ? "ON" : "OFF", () -> {}); value = initial; this.change = change;
     }
     private final Consumer<Boolean> change;
-    @Override public void onPress() { value = !value; setMessage(Component.literal(value ? "ON" : "OFF")); change.accept(value); }
+    @Override public void onPress() { value = !value; setMessage(buttonText(value ? "ON" : "OFF")); change.accept(value); }
 }
-

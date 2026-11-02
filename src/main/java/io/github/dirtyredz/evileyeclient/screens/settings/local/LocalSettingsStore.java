@@ -14,8 +14,11 @@ public final class LocalSettingsStore implements SettingsProvider {
     private final List<SettingDescriptor> catalog;
     private Map<String, Object> observed = Map.of();
     private long revision;
+    private boolean persistenceUncertain;
+    private boolean registeredFile;
     public LocalSettingsStore(ModConfigSpec spec) {
         this(spec, spec::save);
+        registeredFile=true;
     }
     LocalSettingsStore(ModConfigSpec spec, Runnable save) {
         this.spec = spec; this.save = save; values = SpecCatalog.values(spec); catalog = SpecCatalog.discover(spec);
@@ -29,7 +32,8 @@ public final class LocalSettingsStore implements SettingsProvider {
             effective.put(path, SpecCatalog.portable(spec.isLoaded() ? value.get() : value.getDefault()));
         });
         if (!stored.equals(observed)) { observed = Map.copyOf(stored); revision++; }
-        return new Snapshot(revision, observed, Map.copyOf(effective), spec.isLoaded(), spec.isLoaded() ? "" : "Config not loaded");
+        return new Snapshot(revision, observed, Map.copyOf(effective), spec.isLoaded()&&!persistenceUncertain,
+                persistenceUncertain?"Stored state uncertain after disk failure; reopen after repairing the config":spec.isLoaded()?"":"Config not loaded");
     }
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void set(String path, Object value) {
@@ -52,11 +56,32 @@ public final class LocalSettingsStore implements SettingsProvider {
                 try { patch.forEach(this::set); save.run(); }
                 catch (RuntimeException ex) {
                     patch.keySet().forEach(key -> set(key, before.values().get(key)));
-                    try { save.run(); } catch (RuntimeException rollback) { ex.addSuppressed(rollback); }
+                    try { save.run(); } catch (RuntimeException rollback) { ex.addSuppressed(rollback); reconcileDisk(); }
                     status = "failure"; message = "Save failed: " + ex.getMessage();
                 }
             }
         }
         completion.accept(new Result(status, message, snapshot()));
+    }
+    private void reconcileDisk() {
+        persistenceUncertain=true;
+        if(!registeredFile)return;
+        try {
+            var path=net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("evileye_client-client.toml");
+            if(!java.nio.file.Files.isRegularFile(path))return;
+            try(var disk=com.electronwill.nightconfig.core.file.CommentedFileConfig.of(path)){
+                disk.load();
+                Map<String,Object> actual=new LinkedHashMap<>();
+                values.forEach((key,value)->actual.put(key,SpecCatalog.portable(read(value,disk))));
+                if(catalog.stream().anyMatch(s->!SettingsValidation.error(s,actual.get(s.path())).isEmpty()))return;
+                actual.forEach(this::set);spec.afterReload();
+                if(spec==io.github.dirtyredz.evileyeclient.config.ClientConfig.SPEC)
+                    io.github.dirtyredz.evileyeclient.config.ClientConfig.reload();
+                persistenceUncertain=false;
+            }
+        }catch(RuntimeException ignored){/* Failure remains explicit and read-only. */}
+    }
+    private static <T> T read(ModConfigSpec.ConfigValue<T> value,com.electronwill.nightconfig.core.Config data){
+        return value.getRaw(data,value.getPath(),value::getDefault);
     }
 }

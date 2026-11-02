@@ -147,3 +147,12 @@ The crafting-grid keys and their server protocol were removed in 0.3.2.
 ## Inventory actions (0.5.1)
 
 The server publishes sort-v1 descriptors with separate main/storage index lists, bound to a single-use snapshot token. Sort and transfer submissions consume both local tokens to suppress overlap. Source indices are only ordering hints. Input runs at LOWEST priority without cancelled events and is consumed only on submission. Creative survival wrappers use inventory-menu indices, never catalog indices. Catalog mappings refresh when the search collection or connection changes; names and language collation are read per action.
+
+
+## Owned settings
+
+Every registered Client leaf is discovered recursively through public ModConfigSpec APIs. Defaults and validators stay in the spec; metadata adds names and units. Stored editable values use getRaw(), effective values use get(). Drafts are inert until Apply. Validation precedes every mutation and one spec.save() emits the existing reload event. External updates preserve edited drafts and require explicit conflict resolution.
+
+Tweaks supplies server COMMON catalogs and commits through versioned IMC callbacks using JDK maps. This mod never treats a local sibling TOML as authoritative server data. Each provider has its own revision and outcome; Apply is not a distributed transaction. Disconnect discards remote drafts; pending requests block duplicate submission. A compatible service is optional.
+
+The screen uses GuiGraphics and owned widgets, without Modern UI. Pause placement checks actual widget bounds and rechecks before rendering. If no free rectangle exists, the mod-list config entry remains available. Compact layouts expose a description drawer; the pane scrolls independently. Resource-pack policy and first-install files are outside the editor and are never written.

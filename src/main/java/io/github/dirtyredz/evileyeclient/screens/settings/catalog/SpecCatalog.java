@@ -39,6 +39,7 @@ public final class SpecCatalog {
                 if (comment != null) description.append(comment).append("\n");
             }
             if (rule.getComment() != null) description.append(rule.getComment());
+            if (!SettingsMetadata.description(path).isEmpty()) description.append("\n").append(SettingsMetadata.description(path));
             if (!SettingsMetadata.unit(path).isEmpty()) description.append("\nUnit: ").append(SettingsMetadata.unit(path));
             String activation = rule.restartType() == ModConfigSpec.RestartType.NONE
                     ? SettingsMetadata.activation(path) : "Needs restart: " + rule.restartType();
@@ -51,7 +52,7 @@ public final class SpecCatalog {
                             return rule.test(nativeValue(proposed, def));
                         }
                         catch (RuntimeException ex) { return false; }
-                    }));
+                    }, rule.getTranslationKey()==null?"":rule.getTranslationKey()));
         });
         return List.copyOf(out);
     }

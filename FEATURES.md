@@ -231,3 +231,10 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 One rebindable sort action (middle mouse by default) orders the storage under the cursor. Main-inventory and hotbar hover select only the 27 main slots; hotbar, armour, offhand and crafting remain fixed. Client creative-search rank and localized primary collation produce source indices; Tweaks derives and commits every item. Creative catalog tabs retain clone behavior; survival wrappers map to inventory-menu indices. Supported screens are the known vanilla storage set, player inventory and Dank. Unknown and process menus fail closed. Sorting and transfers have separate client switches; the server denylist narrows both.
 
 Refill is negotiated and suspended while a GUI is open. Native consumption refills the selected hand or offhand from the main inventory, matching full components; nonempty remainders and manual drops do not trigger it. Near-break tools prefer identical matches, then the best tagged same-kind spare; the worn tool is retained.
+
+
+## Evil Eye settings (0.6.0)
+
+Open **Evil Eye** from Pause or the mod-list config entry. Mod buttons and scrolling section tabs cover dynamically discovered settings, including sorting, transfer, refill, magnet and equipment. Collapsible groups and global search include paths and descriptions. Controls edit drafts; Apply saves validated changes, Undo discards drafts, and each row has a keyboard-accessible reset plus right-click reset. Lists preserve order and support adding, editing, removing and moving entries. Numeric typing never silently clamps.
+
+Client settings are local. Updated Tweaks supplies authoritative Tweaks/Essentials COMMON settings: the singleplayer host may edit without cheats; remote operators need level 2. Other players can inspect values with a read-only explanation. Without the service, local settings still work. Server/world restart, resource reload and screen-reopen effects are described explicitly. Heart palette saves offer Reload resources. A dirty close offers Apply, Discard or Continue. Pack-policy files and saved player data are outside scope.
