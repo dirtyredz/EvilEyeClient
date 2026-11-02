@@ -225,15 +225,7 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 - Data comes from Evil Eye Tweaks (negotiated clients only); state is cleared on logout. Nothing is written to the
   entity.
 
-## IPN replacement status (unreleased)
 
-Version 0.5.0 implements negotiated move-all and refill as described below. Sorting remains inactive; the pack still needs IPN for sorting.
+## Inventory actions (0.5.1)
 
-## Move-all and hand refill (0.5.0 subset)
-
-- Two 10x10 directional controls move between validated vanilla storage and the player's 27 main slots. Hotbar, equipment and carried items are excluded. Supports vanilla single/double chests, barrels, ender chests, hoppers, dispensers/droppers and shulkers with known backing containers. Controls hide if they overlap slots or existing widgets; EMI/JEI reserve visible rectangles.
-- Unknown/modded menus (including Dank), virtual storage, process menus and equipment screens have no owned controls. The server rejects unsupported storage even with an empty denylist. Dank geometry is retained but its bulk adapter remains unimplemented.
-- [transfer] enabled = true; deniedScreens accepts exact class names or package prefixes ending in .* . Server settings have a separate menu-id denylist. Cursor stacks and quick-craft suspend controls. Each request consumes its descriptor before sending.
-- [refill] enabled = true: refill consumed selected-hotbar or offhand stacks from the largest exact item/component match in main storage. Nonempty bowls/bottles/buckets remain. Manual emptying never triggers refill.
-- At 10 or fewer durability, swap a held tool for an identical spare (all components except damage), else a tagged same-kind spare by tier attack bonus, remaining durability and inventory order. Preserve the worn tool in the spare's old slot. Exclude Loyalty items and suspend in every GUI.
-- Both features require compatible Tweaks. Sorting remains IPN's responsibility; the pack disables IPN refill and move-all to prevent competition. No new sort key is registered.
+One rebindable sort action (middle mouse by default) orders the storage under the cursor. Main-inventory and hotbar hover select only the 27 main slots; hotbar, armour, offhand and crafting remain fixed. Client creative-search rank and localized primary collation produce source indices; Tweaks derives and commits every item. Creative catalog tabs retain clone behavior; survival wrappers map to inventory-menu indices. Supported screens are the known vanilla storage set, player inventory and Dank. Unknown and process menus fail closed. Sorting and transfers have separate client switches; the server denylist narrows both.

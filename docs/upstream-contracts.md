@@ -179,4 +179,8 @@ Behaviour-only study; no code, text or art copied. Study notes: `artifacts/minec
 
 ## IPN round-2 subset
 
-The approved sorting comparator remains unimplemented; no sorting parity claim is made. Move-all follows merge-first, main-inventory-only behavior and original geometry. Consumption matches all components; identical-tool matching omits damage only. The owner amendment adds offhand and tagged same-kind tools. The pack retains its IPN/libIPN pins for sorting. No upstream implementation, translations or assets were copied.
+Historical 0.5.0 subset (superseded by the round-4 section below): the approved sorting comparator remained unimplemented; no sorting parity claim is made. Move-all follows merge-first, main-inventory-only behavior and original geometry. Consumption matches all components; identical-tool matching omits damage only. The owner amendment adds offhand and tagged same-kind tools. The pack retains its IPN/libIPN pins for sorting. No upstream implementation, translations or assets were copied.
+
+## Inventory actions (0.5.1)
+
+Round-4 sorting follows DEFAULT/SEARCH_TAB: localized custom name (blank last), first item-identity search rank (missing -1), tooltip-ordered enchantments, damage, localized display name, ordered potion effects, then supported component values and stable ties. Inspected IPN 2.2.5 component behavior includes sorted shared keys, map size, typed NBT, text contents/siblings, map/dyed values, projectiles, enchantment score and potion score. No upstream implementation, translations or assets copied. Dank Storage 20 (CurseMaven 335673/7539725) exposes the bulk setItemsDank/setDirty(false) seam.

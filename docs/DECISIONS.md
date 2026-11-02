@@ -153,3 +153,7 @@ Client-side code will only order source indices and present controls; the server
 ## 2026-11-02 - Ship a bounded transfer/refill subset before sorting parity
 
 The round-2 fallback permits a shippable subset. Version 0.5.0 wires vanilla-storage move-all and both-hand refill, retaining IPN sorting in the pack. Server capability is mandatory; denylists can only remove support. Dank geometry cannot authorize its nonstandard storage, so Dank and unknown menus stay inactive until their commit seams are implemented and tested. No unverified comparator is advertised as SEARCH_TAB parity.
+
+## Inventory actions (0.5.1)
+
+The IPN cutover uses client-local ordering and authoritative physical-store commits. Keep complex/virtual storage excluded under the round-2 rescope. Dank is the sole optional storage compile dependency, loader-gated and resolved from CurseMaven; no local jar dependency. Kotlin remains a pack dependency for other consumers.

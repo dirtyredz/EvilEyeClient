@@ -95,16 +95,7 @@ reservations; gestures, effects and the sidebar read `EquipmentView`.
 - The package root holds ten entries; the four HUD features were grouped under `hud/` in 0.2.0 to keep it
   readable. `config/` holds one section class per large feature; short sections share `SmallSections`.
 
-## Inventory policies and geometry
 
-- `inventory/actions/`: staged sort input eligibility and descriptor/request state; sorting is not connected.
-- `inventory/transfer/TransferButtonLayout`: pure 10x10 directional geometry and actual exclusion rectangles, including the corrected Dank screen name.
-- `inventory/refill/AutoRefillClientState`: change-only opt-in/suspension preferences and reconnect reset.
-- Mirrored JUnit tests cover these classes. Transfer and refill runtime registrations are described below.
+## Inventory actions (0.5.1)
 
-## Inventory runtime subset (0.5.0)
-
-- inventory/transfer/TransferButtons: screen lifecycle, collision-safe widgets and viewer exclusions; TransferButtonLayout remains pure geometry.
-- inventory/refill/AutoRefillClient: connection/player/GUI observation over AutoRefillClientState; no stack writes.
-- integration/tweaks/RefillTweaksBridge and TransferTweaksBridge: JDK/Minecraft-only versioned callbacks, dispatched by the existing single IMC consumer.
-- config/RefillSection and TransferSection: feature settings. Sorting foundations remain unregistered.
+inventory/sorting/ owns SortOrder (pure facts/comparator), ComponentOrder (supported component values), CreativeOrderCache (search catalog and localized facts) and InventorySortInput (key/mouse dispatch). integration/tweaks/SortTweaksBridge is the JDK/Minecraft-only sort-v1 IMC handoff. The existing gestures accessor is reused without new mixins.

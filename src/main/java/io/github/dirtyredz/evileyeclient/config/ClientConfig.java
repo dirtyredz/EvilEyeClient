@@ -24,6 +24,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
     private static final RefillSection REFILL;
+    private static final ModConfigSpec.BooleanValue SORTING;
+    private static volatile boolean sorting = true;
+    public static boolean sorting() { return sorting; }
     private static final TransferSection TRANSFER;
     private static volatile boolean transfers = true;
     private static volatile java.util.List<String> deniedTransferScreens = java.util.List.of();
@@ -59,6 +62,9 @@ public final class ClientConfig {
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        builder.push("sorting");
+        SORTING = builder.define("enabled", true);
+        builder.pop();
         REFILL = new RefillSection(builder);
         TRANSFER = new TransferSection(builder);
         SMALL = new SmallSections(builder);
@@ -145,6 +151,7 @@ public final class ClientConfig {
     /** Rebuilds every snapshot from the loaded spec (defaults until the file has loaded). */
     public static void reload() {
         if (SPEC.isLoaded()) {
+            sorting = SORTING.get();
             autoRefill = REFILL.enabled();
             transfers = TRANSFER.enabled();
             deniedTransferScreens = TRANSFER.deniedScreens();

@@ -116,5 +116,6 @@
   "evileye_client.configuration.advancements.colorWholeCriteriaText": "Colour Whole Criterion",
   "evileye_client.configuration.advancements.criteriaRotationSpeed": "Criteria Page Speed",
   "evileye_client.transfer.to_player": "Move container contents to inventory",
-  "evileye_client.transfer.to_storage": "Move inventory contents to container"
+  "evileye_client.transfer.to_storage": "Move inventory contents to container",
+  "key.evileye_client.sort": "Sort hovered inventory"
 }

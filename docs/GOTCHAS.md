@@ -72,4 +72,7 @@
   crafting-grid keys still stands.
 
 - **IMC is a consuming stream.** Extend EquipmentTweaksBridge.process for transfer/refill; do not add another consumer of the same messages.
-- **Client 0.5.0 is a subset.** Disable IPN refill and move-all when enabling owned controls, but retain IPN/libIPN for sorting. Dank buttons remain inactive. No client mixins were added.
+
+## Inventory actions (0.5.1)
+
+Dank slots share a dummy container. Never group by that container or apply repeated setItemDank writes: auto-sort can rearrange later sources. Preserve ghosts, enforce getMaxStackSizeSensitive and LockedSlot restrictions, and retain native extended-count sync. Creative inventory wrappers use inventory-menu indices, not inventory backing indices.

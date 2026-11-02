@@ -143,16 +143,7 @@ The crafting-grid keys and their server protocol were removed in 0.3.2.
 | EMI | `integration/emi/ScreenAreasEmiPlugin` | EMI's `@EmiEntrypoint` scan |
 | Thirst Was Taken | `integration/thirst/*` | `ModList.isLoaded("thirst")` in `ClientBootstrap` |
 
-## Staged inventory action policies (not connected)
 
-InventoryActionPolicy maps hovered hotbar/main storage to main-inventory sorting and refuses modal, carried, quick-craft, hidden, viewer-consumed and creative-catalog input. InventoryActionState owns one pending request for a versioned server descriptor; completion consumes that descriptor, and lifecycle resets discard it. The future bridge must reset before accepting descriptors for another menu or connection.
+## Inventory actions (0.5.1)
 
-TransferButtonLayout returns two actual 10x10 rectangles or nothing when they collide with supplied actionable areas or leave bounds. The future screen adapter must supply all occupied rectangles and authoritative capabilities. Presentation cannot grant server mutation access. AutoRefillClientState sends changed preferences only after negotiation and suspends whenever any GUI is open. There are currently no runtime callers or inventory writes.
-
-## Inventory runtime subset (0.5.0)
-
-Tweaks owns optional refill-v1 and transfer-v1 channels independently of existing protocol 2. Its client bridge offers refill availability/preferences and transfer description/request functions through IMC. The single IMC consumer accepts these only from evileye_tweaks; no competing stream drains the callbacks. A transfer descriptor belongs to the connection and exact local menu object and is consumed before sending. The server owns the fresh slot snapshot, token and every item count.
-
-TransferButtons adds only owned widgets at initialization, tests geometry against slots/widgets and checks capability on render/click. Viewer exclusions report visible rectangles. Refill sends changed preferences, resets on changed player/connection and suspends immediately on screen opening. Server post-tick logic observes both hands; the client never supplies an item.
-
-The older staged-policy section describes the still-inactive sorting path; transfer and refill now use this runtime.
+The server publishes sort-v1 descriptors with separate main/storage index lists, bound to a single-use snapshot token. Sort and transfer submissions consume both local tokens to suppress overlap. Source indices are only ordering hints. Input runs at LOWEST priority without cancelled events and is consumed only on submission. Creative survival wrappers use inventory-menu indices, never catalog indices. Catalog mappings refresh when the search collection or connection changes; names and language collation are read per action.
