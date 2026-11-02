@@ -34,7 +34,7 @@ public final class ScreenAreasJeiPlugin implements IModPlugin {
             public List<Rect2i> getGuiExtraAreas(AbstractContainerScreen<?> screen) {
                 List<Rect2i> areas = new ArrayList<>(ScreenEffects.areas(screen));
                 areas.addAll(InventorySidebar.areas(screen));
-                areas.addAll(io.github.dirtyredz.evileyeclient.inventory.transfer.TransferButtons.areas(screen));
+                areas.addAll(io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.areas(screen));
                 return areas;
             }
         });

@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * Status-effect widget settings. Defaults are the pack's {@code stylisheffects-client.toml}
- * (Stylish Effects 21.1.3): compact widgets on the right of both the HUD and container screens.
+ * (Stylish Effects 21.1.3): compact HUD widgets on the right, container widgets on the left since 0.6.1.
  *
  * @param hud       the in-world widgets
  * @param inventory the widgets beside container screens
@@ -21,7 +21,7 @@ public record EffectSettings(Renderer hud, Renderer inventory, ScreenOptions scr
 
     public static final EffectSettings DEFAULT = new EffectSettings(
             new Renderer(WidgetType.GUI_COMPACT, true, 3, 3, 5, 255, 1, 1, 0.85, 4.0, true, false, false),
-            new Renderer(WidgetType.GUI_COMPACT, true, 3, 0, 5, 255, 1, 1, 1.0, 4.0, false, false, true),
+            new Renderer(WidgetType.GUI_COMPACT, false, 3, 0, 5, 255, 1, 1, 1.0, 4.0, false, false, true),
             new ScreenOptions(true, List.of("curios:curios_container", "tconstruct:*", "mekanism:*"), true, true),
             new WidgetStyle(WHITE, true, false, false, false, AmplifierCorner.TOP_LEFT, true, false, GRAY, false),
             new WidgetStyle(WHITE, true, true, false, false, AmplifierCorner.TOP_LEFT, true, false, GRAY, false));

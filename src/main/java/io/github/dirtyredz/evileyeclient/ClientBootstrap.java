@@ -97,7 +97,7 @@ final class ClientBootstrap {
         ControlsScreens.register();
         MouseGestures.register();
         io.github.dirtyredz.evileyeclient.inventory.sorting.InventorySortInput.register(modBus);
-        io.github.dirtyredz.evileyeclient.inventory.transfer.TransferButtons.register();
+        io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.register();
         io.github.dirtyredz.evileyeclient.inventory.refill.AutoRefillClient.register();
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
 

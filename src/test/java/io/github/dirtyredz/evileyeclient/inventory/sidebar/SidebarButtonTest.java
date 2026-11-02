@@ -41,7 +41,7 @@ class SidebarButtonTest {
     @Test
     void defaultsMatchThePacksFtbLayout() {
         // ftblibrary-client.snbt: gamemode (0,0), day (1,0), night (2,0), rain (3,0), trash can (0,1), top_left.
-        assertEquals(List.of("gamemode", "day", "night", "rain", "trash_can"), SidebarButton.ids(SidebarSettings.DEFAULT.buttons()));
+        assertEquals(List.of("gamemode", "day", "night", "rain"), SidebarButton.ids(SidebarSettings.DEFAULT.buttons()));
         assertEquals(4, SidebarSettings.DEFAULT.columns());
         assertEquals(SidebarLayout.Corner.TOP_LEFT, SidebarSettings.DEFAULT.corner());
     }

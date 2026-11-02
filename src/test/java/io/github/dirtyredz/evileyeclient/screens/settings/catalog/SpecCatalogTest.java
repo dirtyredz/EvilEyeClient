@@ -10,7 +10,18 @@ class SpecCatalogTest {
         var catalog=SpecCatalog.discover(ClientConfig.SPEC);
         assertEquals(SpecCatalog.values(ClientConfig.SPEC).keySet(),new HashSet<>(catalog.stream().map(SettingDescriptor::path).toList()));
         assertEquals(catalog.size(),catalog.stream().map(SettingDescriptor::path).distinct().count());
-        for(String section:List.of("magnet","sorting","transfer","refill"))assertTrue(catalog.stream().anyMatch(s->s.path().startsWith(section+".")),section);
+        for(String section:List.of("magnet","sorting","transfer","refill","actionRail"))assertTrue(catalog.stream().anyMatch(s->s.path().startsWith(section+".")),section);
+    }
+    @Test void railSettingsHaveDescriptionsAndSafeBounds() {
+        var catalog=SpecCatalog.discover(ClientConfig.SPEC);
+        var rail=catalog.stream().filter(s->s.path().startsWith("actionRail.")).toList();
+        assertEquals(4,rail.size());
+        rail.forEach(s->assertFalse(s.description().isBlank()));
+        var side=rail.stream().filter(s->s.path().endsWith(".side")).findFirst().orElseThrow();
+        assertEquals("RIGHT",side.defaultValue());
+        assertEquals(List.of("RIGHT","LEFT"),side.choices());
+        var offset=rail.stream().filter(s->s.path().endsWith(".offsetX")).findFirst().orElseThrow();
+        assertFalse(offset.validator().test(-1));
     }
     @Test void ancestorsDefaultsFilteredChoicesAndListRules(){
         var b=new ModConfigSpec.Builder();b.comment("Parent explanation").push("group");

@@ -41,6 +41,13 @@ public final class InventorySortInput {
         });
     }
     private static boolean sort(Screen current,double x,double y) {
+        return sort(current, x, y, false, true);
+    }
+    /** Same submission as the key action; storage first, otherwise main inventory. */
+    public static boolean railSort(Screen screen, boolean submit) {
+        return sort(screen, 0, 0, true, submit);
+    }
+    private static boolean sort(Screen current,double x,double y, boolean rail, boolean submit) {
         var client=Minecraft.getInstance();
         if (!ClientConfig.sorting() || client.player==null || !(current instanceof AbstractContainerScreen<?> screen)) return false;
         if (ClientConfig.deniedTransferScreens().stream().anyMatch(p -> p.equals(screen.getClass().getName())
@@ -53,15 +60,17 @@ public final class InventorySortInput {
         if(access.evileye$isQuickCrafting()) return false;
         var hover=access.evileye$findSlot(x,y);
         var view=EquipmentView.of(screen);
-        if(hover==null || !hover.isActive() || view!=null && !view.interactable(hover)) return false;
+        if (view != null && view.modal()) return false;
+        if(!rail && (hover==null || !hover.isActive() || view!=null && !view.interactable(hover))) return false;
         CompoundTag description=SortTweaksBridge.describe(menu);
         if(description==null) return false;
         // Vanilla creative survival wrappers use the authoritative inventory-menu index as container slot.
-        int index=creative?hover.getContainerSlot():hover.index;
-        boolean main=creative ? hover.container==client.player.getInventory() && index>=9 && index<=44
+        int index=hover == null ? -1 : creative?hover.getContainerSlot():hover.index;
+        boolean main=rail ? description.getIntArray("Storage").length == 0 : creative ? hover.container==client.player.getInventory() && index>=9 && index<=44
                 : hover.container==client.player.getInventory() && hover.getContainerSlot()>=0 && hover.getContainerSlot()<36;
         int[] indices=description.getIntArray(main?"Main":"Storage");
-        if(indices.length==0 || !main && Arrays.stream(indices).noneMatch(i->i==index)) return false;
+        if(indices.length==0 || !rail && !main && Arrays.stream(indices).noneMatch(i->i==index)) return false;
+        if (!submit) return true;
         CreativeOrderCache.refresh();
         var order=new ArrayList<Integer>(); var facts=new HashMap<Integer,SortOrder.Facts>();
         for(int i:indices) {

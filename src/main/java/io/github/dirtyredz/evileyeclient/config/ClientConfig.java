@@ -23,6 +23,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
+    private static final ActionRailSection ACTION_RAIL;
+    private static volatile io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailSettings actionRail = io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailSettings.DEFAULT;
+    public static io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailSettings actionRail() { return actionRail; }
     private static final RefillSection REFILL;
     private static final ModConfigSpec.BooleanValue SORTING;
     private static volatile boolean sorting = true;
@@ -65,6 +68,7 @@ public final class ClientConfig {
         builder.push("sorting");
         SORTING = builder.define("enabled", true);
         builder.pop();
+        ACTION_RAIL = new ActionRailSection(builder);
         REFILL = new RefillSection(builder);
         TRANSFER = new TransferSection(builder);
         SMALL = new SmallSections(builder);
@@ -151,6 +155,7 @@ public final class ClientConfig {
     /** Rebuilds every snapshot from the loaded spec (defaults until the file has loaded). */
     public static void reload() {
         if (SPEC.isLoaded()) {
+            actionRail = ACTION_RAIL.read();
             sorting = SORTING.get();
             autoRefill = REFILL.enabled();
             transfers = TRANSFER.enabled();

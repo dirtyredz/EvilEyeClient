@@ -16,7 +16,7 @@ class SidebarLayoutTest {
         List<SidebarLayout.Placed> placed = SidebarLayout.place(SidebarSettings.DEFAULT.buttons(), 4, SidebarLayout.Corner.TOP_LEFT, 400, 300);
         assertEquals(new SidebarLayout.Placed(SidebarButton.GAMEMODE, 2, 2), placed.get(0));
         assertEquals(new SidebarLayout.Placed(SidebarButton.RAIN, 2 + 3 * STEP, 2), placed.get(3));
-        assertEquals(new SidebarLayout.Placed(SidebarButton.TRASH_CAN, 2, 2 + STEP), placed.get(4));
+        assertEquals(4, placed.size());
     }
 
     @Test

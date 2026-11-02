@@ -1,4 +1,8 @@
 {
+  "actionRail.enabled": { "label": "Inventory action rail" },
+  "actionRail.side": { "label": "Rail side" },
+  "actionRail.offsetX": { "label": "Outward offset", "unit": "scaled GUI pixels" },
+  "actionRail.offsetY": { "label": "Vertical offset", "unit": "scaled GUI pixels" },
   "effects.hud.offsetX": {
     "label": "Horizontal offset",
     "unit": "scaled GUI pixels"

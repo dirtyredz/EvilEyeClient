@@ -12,7 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** One sidebar button: an item icon or texture on a faint square; clicking sends the button's command as the player. */
-final class SidebarWidget extends AbstractButton {
+public final class SidebarWidget extends AbstractButton {
     private static final int BACKGROUND = 0x40000000;
     private static final int HOVER = 0x60FFFFFF;
 
@@ -20,7 +20,7 @@ final class SidebarWidget extends AbstractButton {
     private final ItemStack icon;
     private final ResourceLocation texture;
 
-    SidebarWidget(SidebarLayout.Placed placed) {
+    public SidebarWidget(SidebarLayout.Placed placed) {
         super(placed.x(), placed.y(), SidebarLayout.SIZE, SidebarLayout.SIZE, Component.translatable(placed.button().translationKey()));
         this.button = placed.button();
         this.icon = button.icon() == null ? ItemStack.EMPTY
@@ -33,7 +33,8 @@ final class SidebarWidget extends AbstractButton {
     public void onPress() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if (player == null || minecraft.level == null) {
+        if (player == null || minecraft.level == null
+                || player.connection.getCommands().getRoot().getChild(button.rootCommand()) == null) {
             return;
         }
         player.connection.sendCommand(button.command(new SidebarButton.World(player.isCreative(), minecraft.level.isRaining())));

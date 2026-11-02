@@ -1,4 +1,5 @@
 {
+  "evileye_client.action_rail.sort": "Sort storage (or main inventory when no storage is available)",
   "evileye_client.enchantments.hold_shift": "Hold Shift for enchantment descriptions.",
   "evileye_client.food.hunger": "Hunger",
   "evileye_client.food.saturation": "Saturation",

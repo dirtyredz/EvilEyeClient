@@ -61,6 +61,7 @@ public final class InventorySidebar {
             return List.of();
         }
         List<SidebarButton> visible = settings.buttons().stream()
+                .filter(button -> button != SidebarButton.TRASH_CAN)
                 .filter(button -> connection.getCommands().getRoot().getChild(button.rootCommand()) != null).toList();
         return SidebarLayout.place(visible, settings.columns(), settings.corner(), width, height);
     }

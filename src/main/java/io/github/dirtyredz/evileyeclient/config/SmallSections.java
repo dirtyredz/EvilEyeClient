@@ -80,8 +80,8 @@ final class SmallSections {
         sidebarEnabled = builder.comment("Show the sidebar.").define("enabled", s.enabled());
         sidebarCorner = builder.comment("Screen corner: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT or BOTTOM_RIGHT.").defineEnum("position", s.corner());
         sidebarColumns = builder.comment("Buttons per row.").defineInRange("columns", s.columns(), 1, 16);
-        sidebarButtons = builder.comment("Buttons in order, row by row: gamemode, day, night, rain (operators) and trash_can (Evil Eye Essentials).")
-                .defineListAllowEmpty("buttons", SidebarButton.ids(s.buttons()), () -> "trash_can",
+        sidebarButtons = builder.comment("Operator buttons in order: gamemode, day, night, rain. Legacy trash_can entries are ignored; trash belongs to actionRail.")
+                .defineListAllowEmpty("buttons", SidebarButton.ids(s.buttons()), () -> "gamemode",
                         value -> value instanceof String id && !SidebarButton.parse(List.of(id)).isEmpty());
         builder.pop();
     }
