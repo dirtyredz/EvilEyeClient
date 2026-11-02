@@ -47,7 +47,9 @@ public final class EquipmentTweaksBridge {
     @SuppressWarnings("unchecked")
     public static void process(InterModProcessEvent event) {
         InterModComms.getMessages(EvilEyeClient.MOD_ID).forEach(message -> {
+            if (!message.senderModId().equals(TweaksBridge.TWEAKS)) return;
             Object value = message.messageSupplier().get();
+            if (RefillTweaksBridge.accept(message.method(), value) || TransferTweaksBridge.accept(message.method(), value)) return;
             boolean accepted = switch (message.method()) {
                 case DESCRIPTION -> value instanceof Function<?, ?> f && set(() -> description = (Function<AbstractContainerMenu, CompoundTag>) f);
                 case OPEN -> value instanceof BooleanSupplier s && set(() -> open = s);

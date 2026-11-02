@@ -23,6 +23,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ClientConfig {
     public static final ModConfigSpec SPEC;
+    private static final RefillSection REFILL;
+    private static final TransferSection TRANSFER;
+    private static volatile boolean transfers = true;
+    private static volatile java.util.List<String> deniedTransferScreens = java.util.List.of();
+    public static boolean transfers() { return transfers; }
+    public static java.util.List<String> deniedTransferScreens() { return deniedTransferScreens; }
+    private static volatile boolean autoRefill = true;
+    public static boolean autoRefill() { return autoRefill; }
 
     private static final SmallSections SMALL;
     private static final PickupSection PICKUP;
@@ -51,6 +59,8 @@ public final class ClientConfig {
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        REFILL = new RefillSection(builder);
+        TRANSFER = new TransferSection(builder);
         SMALL = new SmallSections(builder);
         PICKUP = new PickupSection(builder);
         EFFECTS = new EffectsSection(builder);
@@ -135,6 +145,9 @@ public final class ClientConfig {
     /** Rebuilds every snapshot from the loaded spec (defaults until the file has loaded). */
     public static void reload() {
         if (SPEC.isLoaded()) {
+            autoRefill = REFILL.enabled();
+            transfers = TRANSFER.enabled();
+            deniedTransferScreens = TRANSFER.deniedScreens();
             warnings = SMALL.warnings();
             enchantments = SMALL.enchantments();
             food = SMALL.food();

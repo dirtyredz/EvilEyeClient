@@ -101,3 +101,10 @@ reservations; gestures, effects and the sidebar read `EquipmentView`.
 - `inventory/transfer/TransferButtonLayout`: pure 10x10 directional geometry and actual exclusion rectangles, including the corrected Dank screen name.
 - `inventory/refill/AutoRefillClientState`: change-only opt-in/suspension preferences and reconnect reset.
 - Mirrored JUnit tests cover these classes. None is registered in ClientBootstrap yet.
+
+## Inventory runtime subset (0.5.0)
+
+- inventory/transfer/TransferButtons: screen lifecycle, collision-safe widgets and viewer exclusions; TransferButtonLayout remains pure geometry.
+- inventory/refill/AutoRefillClient: connection/player/GUI observation over AutoRefillClientState; no stack writes.
+- integration/tweaks/RefillTweaksBridge and TransferTweaksBridge: JDK/Minecraft-only versioned callbacks, dispatched by the existing single IMC consumer.
+- config/RefillSection and TransferSection: feature settings. Sorting foundations remain unregistered.

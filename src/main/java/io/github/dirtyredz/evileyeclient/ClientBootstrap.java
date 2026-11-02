@@ -93,6 +93,8 @@ final class ClientBootstrap {
         AdvancementScreens.register();
         ControlsScreens.register();
         MouseGestures.register();
+        io.github.dirtyredz.evileyeclient.inventory.transfer.TransferButtons.register();
+        io.github.dirtyredz.evileyeclient.inventory.refill.AutoRefillClient.register();
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
 
         // Inventory sidebar (wave 5, replaces FTB Library's sidebar buttons)

@@ -176,3 +176,7 @@ Behaviour-only study; no code, text or art copied. Study notes: `artifacts/minec
   (its `PacketDistributor.sendToServer` call is wrapped), and `top.theillusivec4.curios.client.gui.CuriosButton`
   (`lambda$new$0`, the button's press handler, at `HEAD`). The key mapping `key.curios.open.desc` is read to close
   the panel on the same key. No Curios type is referenced in code. Re-check these three names after a Curios bump.
+
+## IPN round-2 subset
+
+The approved sorting comparator remains unimplemented; no sorting parity claim is made. Move-all follows merge-first, main-inventory-only behavior and original geometry. Consumption matches all components; identical-tool matching omits damage only. The owner amendment adds offhand and tagged same-kind tools. The pack retains its IPN/libIPN pins for sorting. No upstream implementation, translations or assets were copied.

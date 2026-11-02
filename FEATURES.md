@@ -1,8 +1,8 @@
 # Features
 
 Everything runs on the client. Settings: `config/evileye_client-client.toml` (defaults are the
-pack's effective upstream settings). Four features use server data from Evil Eye Tweaks when the server has
-it (pick-up receipts and food values fall back to vanilla data; the equipment panel and cosmetic armour display need it). Feature paths are package names (`hud/` groups the in-game displays).
+pack's effective upstream settings). Six features use server data from Evil Eye Tweaks when the server has
+it (pick-up receipts and food values fall back to vanilla data; the equipment panel, cosmetic armour display, move-all and refill need it). Feature paths are package names (`hud/` groups the in-game displays).
 
 ## Experimental-world prompts (`warnings/`, replaces Yeetus Experimentus)
 
@@ -133,7 +133,7 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 - Wheel over a slot moves items one at a time between the slot's inventory and the other one (searching
   last to first, normal direction, amount proportional to the wheel).
 - Every move is an ordinary vanilla click, so the server checks it. Press, drag and release are never
-  cancelled (Inventory Profiles Next and the recipe viewers still see them); the wheel is cancelled only
+  cancelled (the recipe viewers still see them); the wheel is cancelled only
   when it moved something, after EMI and JEI had their turn.
 - Settings in `[gestures]`. Not ported: other mods' opt-out annotations and the debug switch.
 
@@ -227,4 +227,13 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 
 ## IPN replacement status (unreleased)
 
-The input, request-state, transfer geometry and refill-preference policies are staged with JUnit coverage only. No sort key, buttons or refill behavior is enabled yet. The existing release remains 0.4.0 and the pack still needs IPN.
+Version 0.5.0 implements negotiated move-all and refill as described below. Sorting remains inactive; the pack still needs IPN for sorting.
+
+## Move-all and hand refill (0.5.0 subset)
+
+- Two 10x10 directional controls move between validated vanilla storage and the player's 27 main slots. Hotbar, equipment and carried items are excluded. Supports vanilla single/double chests, barrels, ender chests, hoppers, dispensers/droppers and shulkers with known backing containers. Controls hide if they overlap slots or existing widgets; EMI/JEI reserve visible rectangles.
+- Unknown/modded menus (including Dank), virtual storage, process menus and equipment screens have no owned controls. The server rejects unsupported storage even with an empty denylist. Dank geometry is retained but its bulk adapter remains unimplemented.
+- [transfer] enabled = true; deniedScreens accepts exact class names or package prefixes ending in .* . Server settings have a separate menu-id denylist. Cursor stacks and quick-craft suspend controls. Each request consumes its descriptor before sending.
+- [refill] enabled = true: refill consumed selected-hotbar or offhand stacks from the largest exact item/component match in main storage. Nonempty bowls/bottles/buckets remain. Manual emptying never triggers refill.
+- At 10 or fewer durability, swap a held tool for an identical spare (all components except damage), else a tagged same-kind spare by tier attack bonus, remaining durability and inventory order. Preserve the worn tool in the spare's old slot. Exclude Loyalty items and suspend in every GUI.
+- Both features require compatible Tweaks. Sorting remains IPN's responsibility; the pack disables IPN refill and move-all to prevent competition. No new sort key is registered.

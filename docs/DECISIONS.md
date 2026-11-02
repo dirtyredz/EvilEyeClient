@@ -149,3 +149,7 @@ AppleSkin's), so dropping AppleSkin would silently remove them. Uses Thirst's ow
 ## 2026-11-02 - Keep IPN replacement policies inactive until the server contract is proven
 
 Client-side code will only order source indices and present controls; the server must derive every moved stack. The first stage contains pure eligibility, request bookkeeping, directional geometry and refill preferences, without bootstrap registrations. EquipmentView and existing gesture implementations remain the integration seams; neither is changed by this stage.
+
+## 2026-11-02 - Ship a bounded transfer/refill subset before sorting parity
+
+The round-2 fallback permits a shippable subset. Version 0.5.0 wires vanilla-storage move-all and both-hand refill, retaining IPN sorting in the pack. Server capability is mandatory; denylists can only remove support. Dank geometry cannot authorize its nonstandard storage, so Dank and unknown menus stay inactive until their commit seams are implemented and tested. No unverified comparator is advertised as SEARCH_TAB parity.

@@ -70,3 +70,6 @@
   `@Pseudo` also hides a missing Curios target at startup, so the audit is the only place a rename shows.
 - **Not a crafting-grid return.** The panel has a 2x2 grid and no recipe book; the 0.3.2 removal of the
   crafting-grid keys still stands.
+
+- **IMC is a consuming stream.** Extend EquipmentTweaksBridge.process for transfer/refill; do not add another consumer of the same messages.
+- **Client 0.5.0 is a subset.** Disable IPN refill and move-all when enabling owned controls, but retain IPN/libIPN for sorting. Dank buttons remain inactive. No client mixins were added.
