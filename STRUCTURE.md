@@ -18,6 +18,7 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/hud/effects/mixin/` — menu-type accessor; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/hud/health/` — heart palettes, layout and the health layer
 - `src/main/java/io/github/dirtyredz/evileyeclient/hud/health/atlas/` — GUI atlas source deriving tinted hearts; pixel tint math
+- `src/main/java/io/github/dirtyredz/evileyeclient/hud/magnet/` — Electromagnet charge widget: pick and layout (pure), scanner, HUD layer, settings
 - `src/main/java/io/github/dirtyredz/evileyeclient/hud/food/` — food math, held-food query, HUD layers, tooltips, F3 line, server snapshot state
 - `src/main/java/io/github/dirtyredz/evileyeclient/tooltips/enchantments/` — description keys, lookup cache, settings
 - `src/main/java/io/github/dirtyredz/evileyeclient/tooltips/enchantments/mixin/` — tooltip seams; nothing else may live here
@@ -34,7 +35,7 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/` — resource-pack policy (pure parser) and its application
 - `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod hand-off), `jei/`, `emi/` (exclusion areas), `professions/` (JEI villager category), `thirst/` (Thirst Was Taken overlays)
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod hand-off), `jei/`, `emi/` (exclusion areas), `professions/` (JEI villager category), `thirst/` (Thirst Was Taken overlays), `curios/` (Curios slot stacks for the magnet widget)
 - `src/main/resources/` — `META-INF/neoforge.mods.toml`, one mixin config per feature, lang, generated textures, `assets/minecraft/atlases/gui.json`, `assets/appleskin/` (re-skinnable default food sheet)
 - `src/test/java/io/github/dirtyredz/evileyeclient/` — pure JUnit tests mirroring the feature packages
 - `src/gameTest/java/io/github/dirtyredz/evileyeclient/` — dedicated-server GameTests (`GameTestFixtures` at the root, one class per feature); never in the release jar
@@ -56,6 +57,7 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 | Effects UI | `hud/effects/HudEffects`, `ScreenEffects`, `EffectWidgetRenderer` | Replace vanilla HUD and inventory effect drawing, tooltips, viewer areas |
 | Hearts | `hud/health/HeartLayout` (pure), `HeartSprites`, `HealthHud` | Row/colour stacking, palette sprites, the health layer |
 | Heart atlas | `hud/health/atlas/TintedHeartSource`, `HeartTint` (pure) | Tinted variants of the active pack's hearts at resource load |
+| Magnet HUD | `hud/magnet/MagnetPick`, `MagnetLayout` (pure), `MagnetScanner`, `MagnetHud` | Active Ender IO Electromagnet found by id, `enderio:toggled` and the item energy capability; cached widget |
 | Food | `hud/food/FoodMath`, `FlashAlpha` (pure), `HeldFood`, `FoodSnapshotState`, `FoodHud`, `FoodTooltips`, `FoodDebugText` | Estimates, previews, overlays, tooltips, F3 |
 | Enchantments | `tooltips/enchantments/DescriptionKeys` (pure), `EnchantmentDescriptions`, mixins | Key convention, cached lookup, tooltip insertion |
 | Advancements | `screens/advancements/AdvancementScreens`, `BigAdvancementsScreen`, `TabContents`, `EntryWidget`, `EntryTooltip`, painters, `layout/*` (pure) | Swap in the full-size screen; incremental layout on advancement updates |

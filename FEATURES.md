@@ -14,6 +14,16 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
   backup prompt is unaffected.
 - `[warnings] suppressExperimentalWarnings = true`.
 
+## Electromagnet charge (`hud/magnet/`, 0.3.5)
+
+- While an Ender IO Electromagnet is switched on and carried (inventory, hotbar, armour, offhand, or a Curios slot),
+  a small widget shows its icon, a charge bar, the percentage and the amount in `µI` (the amount drops its unit, then
+  itself, when the column is too narrow). Under 15% the bar and percentage turn red. Hidden when no magnet is on, with
+  Ender IO absent, or with the GUI hidden. With several active magnets the one with the least charge is shown.
+- `[magnet]`: `enabled`, `anchor` (`HOTBAR_RIGHT` default, `TOP_LEFT`, `TOP_RIGHT`, `BOTTOM_LEFT`, `BOTTOM_RIGHT`),
+  `offsetX`, `offsetY`, `scale` (0.5 to 3.0). `HOTBAR_RIGHT` also steps clear of the offhand slot (left-handed) and
+  the hotbar attack indicator.
+
 ## Pick-up log (`hud/pickup/`, replaces Pick Up Notifier)
 
 - Bottom-right list of what you picked up: items (with rarity colour), arrows, experience (points

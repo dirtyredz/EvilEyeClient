@@ -40,3 +40,7 @@
 - **Sidebar buttons follow the command tree, not the op list.** The server sends each player only the commands
   they may run, and resends it when their permission level changes; a button appears or disappears the next
   time the inventory opens. On a server without Evil Eye Essentials the trash can never shows.
+- **The magnet widget reads Ender IO by id, never by class.** The item is `enderio:electromagnet`, "on" is the
+  `enderio:toggled` boolean component (default false) and energy is NeoForge's item `EnergyStorage` capability (backed
+  by `enderio:energy`). Re-check those ids after an Ender IO bump. `CuriosStacks` is compile-only (Modrinth `curios`)
+  and must only be reached behind a `ModList` check, like the Thirst adapter.

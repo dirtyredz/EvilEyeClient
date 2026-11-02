@@ -9,6 +9,7 @@ import io.github.dirtyredz.evileyeclient.hud.food.FoodSnapshotState;
 import io.github.dirtyredz.evileyeclient.hud.food.FoodTooltips;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthHud;
 import io.github.dirtyredz.evileyeclient.hud.health.atlas.TintedHeartSource;
+import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetHud;
 import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookButton;
@@ -75,6 +76,10 @@ final class ClientBootstrap {
         NeoForge.EVENT_BUS.addListener(CustomizeGuiOverlayEvent.DebugText.class, FoodDebugText::onDebugText);
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, FoodSnapshotState::onLoggingOut);
 
+        // Electromagnet charge
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, MagnetHud::onClientTick);
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, MagnetHud::onLoggingOut);
+
         // Screens, inventory input and the recipe-book button (wave 3). Options defaults and resource-pack policy
         // act from their mixins before mods load, so they need no registration.
         AdvancementScreens.register();
@@ -93,5 +98,6 @@ final class ClientBootstrap {
     private static void registerLayers(RegisterGuiLayersEvent event) {
         FoodHud.registerLayers(event);
         PickupHud.registerLayer(event);
+        MagnetHud.registerLayer(event);
     }
 }

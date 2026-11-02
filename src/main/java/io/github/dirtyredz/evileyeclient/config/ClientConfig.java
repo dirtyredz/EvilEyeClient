@@ -3,6 +3,7 @@ package io.github.dirtyredz.evileyeclient.config;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
 import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
+import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetSettings;
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookSettings;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.GestureSettings;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarSettings;
@@ -27,6 +28,7 @@ public final class ClientConfig {
     private static final HealthSection HEALTH;
     private static final AdvancementsSection ADVANCEMENTS;
     private static final GesturesSection GESTURES;
+    private static final MagnetSection MAGNET;
 
     private static volatile WarningSettings warnings = WarningSettings.DEFAULT;
     private static volatile PickupSettings pickup = PickupSettings.DEFAULT;
@@ -38,6 +40,7 @@ public final class ClientConfig {
     private static volatile AdvancementSettings advancements = AdvancementSettings.DEFAULT;
     private static volatile GestureSettings gestures = GestureSettings.DEFAULT;
     private static volatile SidebarSettings sidebar = SidebarSettings.DEFAULT;
+    private static volatile MagnetSettings magnet = MagnetSettings.DEFAULT;
     private static volatile int generation;
 
     static {
@@ -48,6 +51,7 @@ public final class ClientConfig {
         HEALTH = new HealthSection(builder);
         ADVANCEMENTS = new AdvancementsSection(builder);
         GESTURES = new GesturesSection(builder);
+        MAGNET = new MagnetSection(builder);
         SPEC = builder.build();
     }
 
@@ -94,6 +98,10 @@ public final class ClientConfig {
         return sidebar;
     }
 
+    public static MagnetSettings magnet() {
+        return magnet;
+    }
+
     /** Increments on every reload. */
     public static int generation() {
         return generation;
@@ -112,6 +120,7 @@ public final class ClientConfig {
             health = HEALTH.read();
             advancements = ADVANCEMENTS.read();
             gestures = GESTURES.read();
+            magnet = MAGNET.read();
         }
         generation++;
     }

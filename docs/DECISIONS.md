@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-11-02 - 0.3.5: Electromagnet charge widget reads Ender IO without a dependency
+
+**Decision.** `hud/magnet/` shows an active `enderio:electromagnet`'s charge. Detection uses the registry id, the
+`enderio:toggled` component and `Capabilities.EnergyStorage.ITEM` on the synced stack, so there is no Ender IO compile
+dependency and no packet; the scan runs every 10 ticks and caches the drawn texts. Curios slots are read through a
+loader-gated compile-only adapter. Config is a top-level `[magnet]` section, matching `[pickup]`/`[effects]`.
+**Rejected:** compiling against Ender IO (breaks hosted CI resolution); per-frame scanning.
+
 ## 2026-11-02 - 0.3.3: one-line food tooltips; smooth thirst droplets ship from the pack
 
 **Decision.** Food and Thirst drink tooltips are one line, icon + signed number + label per stat
