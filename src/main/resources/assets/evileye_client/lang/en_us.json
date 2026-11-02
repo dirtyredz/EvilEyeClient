@@ -1,5 +1,9 @@
 {
   "evileye_client.enchantments.hold_shift": "Hold Shift for enchantment descriptions.",
+  "evileye_client.food.hunger": "Hunger",
+  "evileye_client.food.saturation": "Saturation",
+  "evileye_client.food.thirst": "Thirst",
+  "evileye_client.food.quenched": "Quenched",
   "evileye_client.sidebar.gamemode": "Toggle creative / survival",
   "evileye_client.sidebar.day": "Set time to day",
   "evileye_client.sidebar.night": "Set time to night",

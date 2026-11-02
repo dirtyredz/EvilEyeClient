@@ -78,7 +78,9 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
 - Holding food (main hand, else off hand): flashing preview of the hunger, saturation and health it
   restores. The health preview uses the coloured hearts and is skipped while poisoned, withered,
   regenerating, at 18+ hunger or on peaceful.
-- Food tooltips always show hunger shanks and saturation gems (up to ten, then "x N").
+- Food tooltips are one line: `[icon] +5 Hunger   [icon] +6 Saturation` (nutrition points; saturation points restored,
+  one decimal at most). Zero stats are omitted. Thirst Was Taken drinks get the same shape,
+  `[icon] +4 Thirst   [icon] +2 Quenched`; a food that restores both shows both lines.
 - F3: `hunger: 17, sat: 3.2, exh: 1.25/4`.
 - Saturation and exhaustion come from Evil Eye Tweaks' snapshots. Without it, saturation is vanilla's
   (can lag) and the exhaustion bar and F3 value are hidden.
@@ -86,7 +88,8 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
   `appleskin:tooltip_hunger_outline`) so CozyUI+'s re-skin still applies; the bundled default art is
   original.
 - Thirst Was Taken: its quenched overlay, drink preview, thirst exhaustion bar and drink tooltips
-  (which it only draws when AppleSkin is installed) are drawn here with Thirst's own textures.
+  (which it only draws when AppleSkin is installed) are drawn here with Thirst's own textures (the pack
+  re-skins them smooth to match CozyUI+, see DECISIONS 2026-11-02).
 
 ## Advancements screen (`screens/advancements/`, replaces Better Advancements)
 

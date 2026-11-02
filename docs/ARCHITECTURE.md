@@ -18,7 +18,7 @@ Each feature splits pure decisions from game glue:
 | Effects | `EffectGridLayout`, `EffectWidgetMath` | `EffectArrangement` (cache), `HudEffects`, `ScreenEffects`, `EffectWidgetRenderer` |
 | Hearts | `HeartLayout`, `HeartTint`, `HeartSprites` | `HealthHud`, `TintedHeartSource` |
 | Enchantments | `DescriptionKeys` | `EnchantmentDescriptions`, two mixins |
-| Food | `FoodMath`, `FlashAlpha` | `HeldFood`, `FoodHud`, `FoodTooltips`, `FoodDebugText` |
+| Food | `FoodMath`, `FlashAlpha`, `FoodTooltipLayout` | `HeldFood`, `FoodHud`, `FoodTooltips`, `FoodDebugText` |
 | Advancements | `layout/WindowLayout`, `TabPlacement`, `CriteriaList`, `ConnectionLines`, `ScrollMath` | `BigAdvancementsScreen`, `TabContents`, `EntryWidget`, `EntryTooltip`, painters |
 | Key binds | `KeySearchQuery`, `KeyEntryFilter` | `SearchableKeyBindsScreen`, `KeyIndex`, `FreeKeysList`, accessors |
 | Gestures | `GesturePolicy`, `DragState`, `WheelMover`, `ScrollAccumulator` | `MouseGestures`, `ScreenSlots` |
