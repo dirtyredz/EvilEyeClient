@@ -10,6 +10,7 @@ import io.github.dirtyredz.evileyeclient.hud.food.FoodTooltips;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthHud;
 import io.github.dirtyredz.evileyeclient.hud.health.atlas.TintedHeartSource;
 import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetHud;
+import io.github.dirtyredz.evileyeclient.integration.enderio.EnderScreenDepth;
 import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookButton;
@@ -89,6 +90,12 @@ final class ClientBootstrap {
 
         // Inventory sidebar (wave 5, replaces FTB Library's sidebar buttons)
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, InventorySidebar::onScreenInit);
+
+        // Ender IO machine screens leak a z translation into the Foreground event; keep EMI's item list under its tooltip.
+        if (ModList.get().isLoaded(EnderScreenDepth.MOD_ID)) {
+            NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ContainerScreenEvent.Render.Foreground.class, EnderScreenDepth::onForegroundFirst);
+            NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ContainerScreenEvent.Render.Foreground.class, EnderScreenDepth::onForegroundLast);
+        }
 
         if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {
             ThirstOverlays.init(modBus);

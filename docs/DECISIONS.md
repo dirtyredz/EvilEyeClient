@@ -1,5 +1,19 @@
 # Decisions
 
+## 2026-11-02 - 0.3.6: undo Ender IO's z leak on its screens; fix EMI's JEI-bridge slot lookup
+
+**Decision.** Two compatibility fixes live here rather than in the pack because both causes are Java-side.
+(1) `EnderScreenDepth` is an event pair, not a mixin: a HIGHEST-priority `ContainerScreenEvent.Render.Foreground`
+listener pushes a counter-translation of the leaked z when the screen extends Ender Core's `EnderContainerScreen`,
+a LOWEST-priority one pops it. EMI draws its list in that event but its tooltip in `ScreenEvent.Render.Post` at z 400,
+so the leak put the list above the tooltip. **Why not a mixin on `renderLabels`:** the event pair needs no
+transformer, no audit target and survives an Ender Core update that renames the method; the leak is read from the
+pose matrix, so it stays correct if Ender IO changes the amount. (2) `JemiRecipeHandlerMixin` replaces the
+identity (`==`) slot lookup in EMI's `JemiRecipeHandler.addIngredients` (a `private static`, hence an
+`@Inject` + cancel) with an equality match that gives each widget to one ingredient. It is gated to EMI + JEI by
+`EmiMixinGate`. **Rejected:** shipping a patched EMI (third-party), a KubeJS fix (the highlight is drawn in Java,
+and per-frame KubeJS is out), and the owned Dank Recipe Transfer mod (it only wraps vanilla crafting handlers).
+
 Newest first.
 
 ## 2026-11-02 - 0.3.5: Electromagnet charge widget reads Ender IO without a dependency

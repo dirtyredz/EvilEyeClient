@@ -183,3 +183,9 @@ it and fall back to vanilla data when it does not. Feature paths are package nam
 - After a failed resource reload the defaults are selected again (5 times per session), not nothing.
 - The built-in vanilla pack stays below every other bottom pack.
 - Not ported: `title`, `description` and `hidden` overrides and the pack-screen debug keys (unused).
+
+## Ender IO + EMI fixes (`integration/enderio/`, `integration/emi/mixin/`)
+
+- Ender IO machine screens no longer draw EMI's item-list stacks over EMI's tooltips.
+- EMI's recipe-view missing-ingredient highlights for JEI-provided recipes (Ender IO machines) land on the
+  missing slots instead of the top-left corner. Applied only when EMI and JEI are both installed.

@@ -44,3 +44,11 @@
   `enderio:toggled` boolean component (default false) and energy is NeoForge's item `EnergyStorage` capability (backed
   by `enderio:energy`). Re-check those ids after an Ender IO bump. `CuriosStacks` is compile-only (Modrinth `curios`)
   and must only be reached behind a `ModList` check, like the Thirst adapter.
+- **Ender IO leaks pose z into `ContainerScreenEvent.Render.Foreground`.** `EnderContainerScreen.renderLabels`
+  ends with an unbalanced `pose().translate(0, 0, zOffset)` (200 + 150 per overlay layer). Anything drawn in that
+  event on an Ender IO screen sits that much closer to the camera; EMI's item list did, and covered its own tooltip
+  (drawn later at z 400). `EnderScreenDepth` cancels it for the duration of the event; do not move EMI-facing
+  drawing into that event on Ender IO screens without reading it. If Ender IO balances the pose, the guard sees z = 0 and does nothing.
+- **EMI's JEI bridge (`dev.emi.emi.jemi`) is the target of `JemiRecipeHandlerMixin`.** It is `private static
+  addIngredients` in EMI 1.1.24; re-check the signature and the `==` lookup after an EMI bump (the audit fails loudly
+  because of `defaultRequire: 1`). Drop the mixin when EMI compares by equality upstream.
