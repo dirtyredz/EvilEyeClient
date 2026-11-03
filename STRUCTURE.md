@@ -1,5 +1,15 @@
 # STRUCTURE - Evil Eye Client
 
+## Client 0.9 presentation
+
+- `inventory/equipment/EquipmentTab`, `EquipmentGridLayout`, `EquipmentInfoFormat` own pure tab bounds,
+  growing slot grids, overflow pages and information formatting. `EquipmentInfoPanel` reads the attribute
+  registry and active effects. `EquipmentScreen` keeps the existing menu, IMC, visibility and viewer seams.
+- `screens/settings/widgets/ProviderSidebar`, `CycleControl`, `ResetControl`, `LogoButton` own navigation and
+  compact controls; `layout/SidebarLayout` owns sidebar hit boxes. Search remains in `model/SettingsSearch`.
+- `config/StringChoice` stores enum names as validated strings and supplies choice metadata to `SpecCatalog`.
+  `tools/textures/GenerateTextures.java` generates the shared pause/mod-list eye logo.
+
 <!-- Last full review: never -->
 
 Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

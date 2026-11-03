@@ -1,5 +1,20 @@
 # Architecture
 
+## Client 0.9 presentation
+
+The equipment tab changes only slot coordinates and the `EquipmentView` on-screen mask; menu indices,
+crafting ranges, IMC requests and authoritative visibility remain unchanged. `EquipmentGridLayout` grows
+within GUI bounds and tests reservations before placement. Inactive tab/page slots move off-panel and
+tab/page changes clear drag state. The info adapter uses registered attributes present on the player and
+active `MobEffectInstance`s; server-only values unavailable to the client cannot be inferred.
+
+Settings composition completes `Screen.renderBackground` before drawing panels, text or renderables.
+It must not call `Screen.render` afterward, because that applies blur again. List and choice modals use
+the same order. The sidebar consumes session providers; it does not fabricate remote providers or grant
+editing access. All controls write inert session drafts, and existing per-provider commit/revision and
+operator checks still determine Apply. `StringChoice` separates string storage (Jupiter-compatible) from
+typed feature snapshots; the catalog obtains allowed names from the same declaration.
+
 ## Placement assistance (0.7.0)
 
 PlacementInput owns feature listeners and the application-session toggle. Controllers observe ordinary

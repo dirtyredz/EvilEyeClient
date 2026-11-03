@@ -20,6 +20,7 @@ public final class EvilEyeSettingsScreen extends Screen {
     private SettingsLayout layout;
     private String selectedMod="evileye_client",section="",query="";
     private int offset,tabOffset,descriptionOffset,navigationOffset;
+    private final ProviderSidebar sidebar=new ProviderSidebar();
     private final Set<String> collapsed=new HashSet<>();
     private final Map<SettingsList.Row,Integer> rowY=new LinkedHashMap<>();
     private String focusPath="";
@@ -45,35 +46,15 @@ public final class EvilEyeSettingsScreen extends Screen {
         layout=SettingsLayout.of(width,height);controls.clear();
         if(!opened){opened=true;TweaksSettingsBridge.open();}
         TweaksSettingsBridge.providers().forEach(session::add);
-        search=addRenderableWidget(new TextControl(font,Math.max(120,width-380),16,Math.min(width-136,364),"Search all settings",query,value->{
+        search=addRenderableWidget(new TextControl(font,8,10,width-44,"Search all settings",query,value->{
             if(query.isBlank()&&!value.isBlank())navigationOffset=offset;
             offset=value.isBlank()?navigationOffset:0;query=value;rebuildWidgets();setFocused(search);search.setCursorPosition(query.length());
         }));
         search.setHint(Component.literal("Search all settings…"));
-        int railY=60;
-        for(String id:List.of("evileye_client","evileye_tweaks","evileye_essentials")){
-            String name=id.substring("evileye_".length());
-            SettingRow button=addRenderableWidget(new SettingRow(20,railY,28,28,name.substring(0,1).toUpperCase(Locale.ROOT),()->{
-                selectedMod=id;section="";offset=0;tabOffset=0;query="";rebuildWidgets();
-            }));
-            button.setTooltip(Tooltip.create(Component.literal("Evil Eye "+name)));railY+=36;
-        }
-        var policy=addRenderableWidget(new SettingRow(20,168,28,20,"P",()->{selected=null;drawer=true;descriptionOffset=0;}));
-        policy.setTooltip(Tooltip.create(Component.literal("Pack policy (read-only)")));
-        var tabs=SectionTabs.sections(session.state(selectedMod));
-        int tabCount=layout.tabCapacity();
-        tabOffset=Math.min(tabOffset,Math.max(0,tabs.size()-tabCount));
-        addRenderableWidget(new SettingRow(60,52,20,24,"‹",()->{tabOffset=Math.max(0,tabOffset-1);rebuildWidgets();}));
-        for(int i=tabOffset;i<Math.min(tabs.size(),tabOffset+tabCount);i++){
-            String tab=tabs.get(i);
-            var button=addRenderableWidget(new SettingRow(84+(i-tabOffset)*88,52,84,24,SettingsMetadata.label(tab),()->{
-                section=tab;offset=0;rebuildWidgets();
-            }));
-            button.setTooltip(Tooltip.create(Component.literal(tab)));
-        }
-        addRenderableWidget(new SettingRow(60+layout.tabs().width()-20,52,20,24,"›",()->{
-            tabOffset=Math.min(Math.max(0,tabs.size()-tabCount),tabOffset+1);rebuildWidgets();
-        }));
+        addRenderableWidget(new SettingRow(width-30,10,22,20,"X",this::onClose));
+        sidebar.build(session,layout.rail(),selectedMod,section,(id,chosen)->{
+            selectedMod=id;section=chosen;offset=0;query="";rebuildWidgets();
+        },this::addRenderableWidget);
         buildRows();
         int footer=layout.footer();
         undo=addRenderableWidget(new SettingRow(width-214,footer,62,24,"Undo",()->{session.undo();rebuildWidgets();}));
@@ -81,7 +62,7 @@ public final class EvilEyeSettingsScreen extends Screen {
         addRenderableWidget(new SettingRow(width-78,footer,62,24,"Done",this::onClose));
         addRenderableWidget(new SettingRow(16,footer,36,24,"Info",()->{drawer=!drawer;descriptionOffset=0;}));
         if(resourcePending){
-            var reload=addRenderableWidget(new SettingRow(94,16,20,20,reloading?"...":"R",this::reloadResources));
+            var reload=addRenderableWidget(new SettingRow(54,footer,20,20,reloading?"...":"R",this::reloadResources));
             reload.setTooltip(Tooltip.create(Component.literal("Reload resources")));reload.active=!reloading;
         }
         if(confirmClose)buildClosePrompt();
@@ -90,17 +71,17 @@ public final class EvilEyeSettingsScreen extends Screen {
         var rows=SettingsList.rows(session,selectedMod,section,query);
         int rowHeight=layout.rowHeight(!query.isBlank());
         var items=SettingsList.grouped(rows,collapsed,!query.isBlank());
-        int count=Math.max(1,(layout.list().height()-26)/rowHeight);
+        int count=Math.max(1,layout.list().height()/rowHeight);
         offset=Math.clamp(offset,0,Math.max(0,items.size()-1));
         rowY.clear();List<SettingsList.Row> shown=new ArrayList<>();int cursor=layout.list().y()+8;
         for(int i=offset;i<items.size();i++){
             var item=items.get(i);int itemHeight=item.header()?24:rowHeight;
-            if(cursor+itemHeight>layout.list().y()+layout.list().height()-26)break;
+            if(cursor+itemHeight>layout.list().y()+layout.list().height()-4)break;
             int y=cursor;cursor+=itemHeight;
             if(item.header()){
                 String group=item.group();
                 var header=addRenderableWidget(new SettingRow(layout.list().x()+8,y,layout.list().width()-16,20,
-                    (collapsed.contains(group)&&query.isBlank()?"> ":"v ")+group.replace("evileye_","").replace("/"," / "),()->{
+                    "◆ "+SettingsMetadata.label(group.substring(group.lastIndexOf("/")+1)),()->{
                         if(!collapsed.add(group))collapsed.remove(group);rebuildWidgets();
                     }));
                 header.active=query.isBlank();continue;
@@ -118,16 +99,15 @@ public final class EvilEyeSettingsScreen extends Screen {
             AbstractWidget control;
             java.util.function.Consumer<Object> change=v->{state.edit(s.path(),v);selected=row;};
             if(s.type().equals("boolean"))control=new ToggleControl(controlX,controlY,controlWidth,Boolean.TRUE.equals(value),v->change.accept(v));
-            else if(s.type().equals("enum"))control=new SettingRow(controlX,controlY,controlWidth,20,String.valueOf(value)+" ▾",
-                ()->minecraft.setScreen(new ChoiceControl(this,s.choices(),v->change.accept(v))));
+            else if(s.type().equals("enum"))control=new CycleControl(controlX,controlY,controlWidth,String.valueOf(value),s.choices(),v->change.accept(v));
             else if(s.type().equals("list"))control=new SettingRow(controlX,controlY,controlWidth,20,"Edit list ("+((List<?>)value).size()+")",
                 ()->minecraft.setScreen(new ListEditor(this,(List<?>)value,v->change.accept(v))));
             else {
                 int fieldWidth=controlWidth;
-                boolean numeric=s.min()!=null&&s.max()!=null;
+                boolean numeric=s.min()!=null&&s.max()!=null&&controlWidth>=140;
                 NumberControl[] sliderLink=new NumberControl[1];
                 if(numeric)fieldWidth=Math.min(70,controlWidth/2);
-                TextControl field=new TextControl(font,controlX+controlWidth-fieldWidth,controlY,fieldWidth,s.label(),String.valueOf(value),text->{
+                TextControl field=new NumericTextControl(font,controlX+controlWidth-fieldWidth,controlY,fieldWidth,s.label(),String.valueOf(value),SettingsMetadata.shortUnit(s.path()),text->{
                     Object draft;try{draft=SettingsValidation.parse(s,text);}catch(RuntimeException ex){draft=text;}
                     if(draft instanceof Number number&&sliderLink[0]!=null)sliderLink[0].reflect(number);
                     change.accept(draft);
@@ -141,13 +121,10 @@ public final class EvilEyeSettingsScreen extends Screen {
                 }
             }
             addControl(control,row);
-            addControl(new SettingRow(x+w-26,controlY,26,20,"↺",()->{state.edit(s.path(),s.defaultValue());selected=row;rebuildWidgets();}),row);
+            addControl(new ResetControl(x+w-18,controlY,()->state.draft.containsKey(s.path()),()->{state.edit(s.path(),s.defaultValue());selected=row;rebuildWidgets();}),row);
         }
         visible=List.copyOf(shown);
         if(!drawer&&selected==null&&!visible.isEmpty())selected=visible.getFirst();
-        int y=layout.list().y()+layout.list().height()-24;
-        addRenderableWidget(new SettingRow(layout.list().x()+8,y,48,20,"↑",()->{offset=Math.max(0,offset-count);rebuildWidgets();}));
-        addRenderableWidget(new SettingRow(layout.list().x()+60,y,48,20,"↓",()->{offset=Math.min(Math.max(0,items.size()-1),offset+count);rebuildWidgets();}));
     }
     private void addControl(AbstractWidget widget,SettingsList.Row row){
         widget.active=row.state().baseline.editable()&&!row.state().pending;
@@ -185,16 +162,17 @@ public final class EvilEyeSettingsScreen extends Screen {
         if(changed)rebuildWidgets();
         controls.forEach((widget,row)->widget.active=widget instanceof SettingLabel||row.state().baseline.editable()&&!row.state().pending);
         if(apply!=null)apply.active=!session.pending()&&session.states().stream().anyMatch(s->!s.draft.isEmpty()&&s.valid()&&s.baseline.editable());
-        if(undo!=null)undo.active=!session.pending()&&session.dirtyCount()>0;
+        if(undo!=null){undo.active=!session.pending()&&session.dirtyCount()>0;undo.visible=session.dirtyCount()>0;}
     }
     @Override public void render(GuiGraphics g,int mx,int my,float dt){
         if(mx!=lastMouseX||my!=lastMouseY)keyboardNavigation=false;
         lastMouseX=mx;lastMouseY=my;
-        g.fill(0,0,width,height,0xe5101213);
-        SettingsPainter.panel(g,8,8,width-16,height-16,0xff1c1e1f);
-        g.drawString(font,"Evil Eye",20,24,SettingsPainter.ACCENT,false);
-        SettingsPainter.panel(g,16,52,36,height-100,0xff252625);
-        SettingsPainter.panel(g,layout.list().x(),layout.list().y(),layout.list().width(),layout.list().height(),0xff252625);
+        // Screen.render calls blur; finish background before any owned text or widgets.
+        super.renderBackground(g,mx,my,dt);
+        g.fill(0,0,width,height,0x80101213);
+        SettingsPainter.panel(g,layout.rail().x(),layout.rail().y(),layout.rail().width(),layout.rail().height(),0xc0181b1c);
+        ProviderSidebar.header(g,font,selectedMod,layout.tabs());
+        SettingsPainter.panel(g,layout.list().x(),layout.list().y(),layout.list().width(),layout.list().height(),0xb0181b1c);
         int rowHeight=layout.rowHeight(!query.isBlank());
         for(int i=0;i<visible.size();i++){
             var row=visible.get(i);int y=rowY.get(row);int x=layout.list().x()+8;
@@ -203,13 +181,13 @@ public final class EvilEyeSettingsScreen extends Screen {
             else if(row.setting().activation().contains("restart"))label="[Restart] "+label;
             else if(row.setting().activation().startsWith("Server-only"))label="[Server] "+label;
             if(!row.state().error(row.setting()).isEmpty())label="! "+label;
-            int labelWidth=layout.compact()||!query.isBlank()?layout.list().width()-16:(layout.list().width()-16)/2-8;
+            int labelWidth=layout.row(y,!query.isBlank()).label().width();
             String shown=font.plainSubstrByWidth(label,labelWidth);
             for(var span:SettingsSearch.spans(shown,query))
                 g.fill(x+font.width(shown.substring(0,span.start())),y-1,x+font.width(shown.substring(0,span.end())),y+9,0xff665135);
             g.drawString(font,shown,x,y,SettingsPainter.TEXT,false);
             if(row.setting().type().equals("string"))ColorSwatch.render(g,x-14,y+3,row.state().value(row.setting().path()));
-            if(!query.isBlank())g.drawString(font,font.plainSubstrByWidth(row.state().provider.id().replace("evileye_","")+" / "+row.setting().path(),labelWidth/2-6),
+            if(!query.isBlank())g.drawString(font,font.plainSubstrByWidth(row.state().provider.id().replace("evileye_","")+" / "+row.setting().path(),layout.list().width()-20),
                 x,y+20,SettingsPainter.MUTED,false);
             if(!drawer&&!keyboardNavigation&&mx>=x&&mx<layout.list().x()+layout.list().width()-8&&my>=y&&my<y+rowHeight){if(selected!=row){selected=row;descriptionOffset=0;}}
         }
@@ -222,7 +200,9 @@ public final class EvilEyeSettingsScreen extends Screen {
         String message=session.states().stream().map(s->s.message).filter(s->!s.isEmpty()).reduce((a,b)->a+"; "+b).orElse(TweaksSettingsBridge.status());
         if(!reloadMessage.isEmpty())message=reloadMessage;
         g.drawString(font,font.plainSubstrByWidth(message,width-32),16,height-12,SettingsPainter.MUTED,false);
-        super.render(g,mx,my,dt);
+        for(var widget:renderables)widget.render(g,mx,my,dt);
+        if(layout.description().height()==0 && selected!=null && !drawer && layout.list().contains(mx,my))
+            g.renderTooltip(font,font.split(Component.literal(DescriptionPane.text(selected)),Math.min(240,width-24)),net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner.INSTANCE,mx,my);
         if(drawer){
             var rect=new SettingsLayout.Rect(60,52,width-76,height-100);
             DescriptionPane.render(g,font,rect,selected,descriptionOffset);
@@ -231,6 +211,7 @@ public final class EvilEyeSettingsScreen extends Screen {
         if(confirmClose)g.drawCenteredString(font,"Unsaved changes",width/2,height/2-32,SettingsPainter.ACCENT);
     }
     @Override public boolean mouseScrolled(double x,double y,double dx,double dy){
+        if(layout.rail().contains(x,y)){sidebar.scroll(-(int)dy);rebuildWidgets();return true;}
         if(drawer||layout.description().contains(x,y)){descriptionOffset=Math.max(0,descriptionOffset-(int)dy);return true;}
         if(layout.list().contains(x,y)){offset=Math.max(0,offset-(int)dy);rebuildWidgets();return true;}
         return super.mouseScrolled(x,y,dx,dy);

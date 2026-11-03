@@ -61,20 +61,22 @@
     "label": "Ordinary placement blocks"
   },
   "fps.enabled": {
-    "label": "FPS counter",
+    "label": "Show FPS",
     "description": "Show a small FPS overlay. Hidden with F1 or F3."
   },
   "fps.corner": {
-    "label": "Corner",
+    "label": "Screen corner",
     "description": "Anchor the FPS display to a screen corner."
   },
   "fps.offsetX": {
     "label": "Horizontal inset",
-    "description": "Distance from the side edge in GUI pixels."
+    "description": "Distance from the side edge in GUI pixels.",
+    "unit": "scaled GUI pixels"
   },
   "fps.offsetY": {
     "label": "Vertical inset",
-    "description": "Distance from the top or bottom in GUI pixels."
+    "description": "Distance from the top or bottom in GUI pixels.",
+    "unit": "scaled GUI pixels"
   },
   "fps.showMin": {
     "label": "Minimum FPS",

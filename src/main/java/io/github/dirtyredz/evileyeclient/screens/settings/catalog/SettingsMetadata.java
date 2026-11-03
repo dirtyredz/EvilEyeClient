@@ -14,6 +14,10 @@ public final class SettingsMetadata {
     public static String unit(String path){
         return METADATA.has(path)&&METADATA.getAsJsonObject(path).has("unit")?METADATA.getAsJsonObject(path).get("unit").getAsString():"";
     }
+    public static String shortUnit(String path){
+        String unit=unit(path);
+        return unit.equals("scaled GUI pixels")?"px":unit.length()<=8?unit:"";
+    }
     public static String description(String path){
         return METADATA.has(path)&&METADATA.getAsJsonObject(path).has("description")?METADATA.getAsJsonObject(path).get("description").getAsString():"";
     }

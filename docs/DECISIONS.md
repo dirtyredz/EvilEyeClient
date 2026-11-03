@@ -1,5 +1,28 @@
 # Decisions
 
+## 2026-11-02 - Client 0.9 readable settings and equipment tabs
+
+The owner's Sodium screenshot is the visual reference: wide search, provider/section sidebar, dark flat
+panels, left labels/right values, accent section markers, hover descriptions and bottom Apply/Done.
+[YACL's controller guide](https://docs.isxander.dev/yet-another-config-lib/gui-builder/controllers) was the
+second reference for tickboxes and type-specific controls. We implement original vanilla widgets, retain
+the existing draft/server protocol, and keep units in descriptions where applicable. No upstream art or
+implementation is copied. All owned providers share the generated Evil Eye logo, with installed provider
+names/versions from loader metadata (remote-only providers show their ID and a server-provider label).
+
+Equipment benchmarks: Curios' inspected screen has cosmetic and previous/next page controls; Cosmetic
+Armor Reworked's inspected screen has separate cosmetic slots and skin flags. The existing behaviour
+study is recorded in [upstream contracts](upstream-contracts.md#equipment-panel-040). Choose explicit
+Equipment/Cosmetics tabs over those controls, with a third registry-driven information tab. Preserve the
+single Tweaks menu, cursor and indices. The grid grows from twelve columns/four rows and pages only after
+screen bounds; at 640x360 the maximum is 27 columns by ten rows. Visibility stays in its existing editor,
+available on Cosmetics. Its long control list may still scroll; equipment slots do not.
+
+Pause access follows the owner's final location below Create rather than the earlier above-Create test.
+Zero-size previews reserve the right side of the grid. The new original 16px eye is shared with the
+mod-list icon and diagnostics return to DEBUG. Jupiter only handles scalar/list defaults, so every owned
+enum uses validated string storage with typed snapshots and shared catalog choice metadata.
+
 ## 2026-11-02 - 0.7.1: preserve server slot indices during Dank sync
 
 Keep Dank's native extended-count packets and suppress auto-sort only on the client thread's

@@ -1,5 +1,17 @@
 # Gotchas
 
+## Client 0.9 UI
+
+- NeoForge 1.21.1 `Screen.render` calls `renderBackground`, including blur. Never draw labels and then call
+  `super.render`; explicitly finish background first and render widgets afterward. A source-order guard
+  covers this seam; Modern UI compatibility still requires the owner's in-game acceptance.
+- A visible zero-size widget is not empty space. QuickSkin's PlayerWidget draws a large preview despite
+  reporting 0x0. Pause placement reserves that side, and the eye uses Create's left column, below its button.
+- Jupiter's NightConfig bridge does not create entries for native enum defaults. Declare owned choices
+  with `StringChoice`; saved names remain unchanged and `SpecCatalog` retains the allowed choices.
+- Attribute values here are the client-known values. Spell mechanics which do not expose an active mob
+  effect cannot supply a duration through the vanilla effect registry and are not invented by the panel.
+
 - **Placement toggle state is session-only; its binding is persistent.** KeyDefaults must use the startup
   options snapshot on both loads to preserve legacy modifiers and explicit unbinding. GameTests cover
   obstruction and rejected block use, not client aiming. Audit both delay accessors with the pack's

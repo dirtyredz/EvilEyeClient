@@ -1,5 +1,18 @@
 # Features
 
+## Client 0.9 settings and equipment
+
+The 20px eye logo opens settings beneath Create's pause button, using the next free row in that column
+when occupied. Under-reported previews reserve their side of the menu. The mod-list entry opens the same
+settings screen. FPS and other choices use string-backed config values compatible with Jupiter.
+
+Settings have global search, discovered provider/section navigation, cycling choices, checkboxes, editable
+numbers and lists, hover descriptions, and draft-aware Apply/Undo/Done. Background blur runs before text.
+Equipment has Equipment, Cosmetics and Attributes & Effects tabs. Curios slots grow across a grid, then
+down, with pages only beyond available screen space; at 640x360 up to 270 curios fit on one page before
+sidebar reservations. Cosmetics owns the existing Visibility editor. Information includes client-known
+registered attributes and all active mob effects, including modded effects and their remaining times.
+
 ## Placement assistance (0.7.0, replaces Pro Placer)
 
 Reach-around bridges beyond the block underfoot on a missed ray at 45 degrees downward or steeper,
