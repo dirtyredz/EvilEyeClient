@@ -170,3 +170,15 @@ The screen uses GuiGraphics and owned widgets, without Modern UI. Pause placemen
 ## Action rail (0.6.1)
 
 inventory/actionrail owns the pure column layout, settings snapshot and screen adapter. The adapter refreshes capabilities and collision bounds before rendering and viewer queries. Both ScreenAreas plugins expose the same actual bounding rectangle. InventorySortInput shares its existing sorting submission with the rail; no server protocol changes. The sidebar keeps operator commands and lends its trash widget to the rail. Effects remain independently configured and are collision reservations.
+
+0.7.1 separates menu-lifetime button presence from request readiness. Known sort/transfer controls
+remain visually stable during token consumption; each press still rechecks the live bridge. Settings,
+cursor/drag safety and collision checks still apply. SortRequestState rejects a consumed token with
+no timer-based unlock; a new server snapshot permits another request. Menu or connection replacement
+creates a new guard. Failed local submission releases the reservation.
+
+Dank's incremental packets already carry authoritative extended counts. The optional client mixin
+changes only the auto-sort argument to DankInventory.setDirty on the Minecraft client thread.
+It prevents intermediate client slot writes from moving other slots before their packets arrive.
+The integrated server runs on a different thread and retains native auto-sort. No predicted item
+moves, replacement payloads or synthetic resync clicks are introduced.

@@ -80,6 +80,6 @@ public final class InventorySortInput {
         var comparator=new SortOrder(Locale.forLanguageTag(client.getLanguageManager().getSelected().replace('_','-')),ComponentOrder::compare);
         order.sort((a,b)->comparator.compare(facts.get(a),facts.get(b)));
         CompoundTag action=new CompoundTag(); action.putBoolean("Main",main); action.putIntArray("Order",order);
-        return SortTweaksBridge.send(action);
+        return SortTweaksBridge.send(menu, action);
     }
 }

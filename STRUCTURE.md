@@ -104,6 +104,10 @@ reservations; gestures, effects and the sidebar read `EquipmentView`.
 
 inventory/sorting/ owns SortOrder (pure facts/comparator), ComponentOrder (supported component values), CreativeOrderCache (search catalog and localized facts) and InventorySortInput (key/mouse dispatch). integration/tweaks/SortTweaksBridge is the JDK/Minecraft-only sort-v1 IMC handoff. The existing gestures accessor is reused without new mixins.
 
+`SortRequestState` guards single-use sort tokens by menu/connection session. `ActionRailPresence`
+keeps known controls in place during token renewal. `integration/dank/` owns the client sync policy
+and loader-gated `mixin/DankInventoryMixin`, which prevents client auto-sort during slot writes.
+
 ActionRail and ActionRailLayout own unified action widgets and exact viewer exclusions in inventory/actionrail/. ActionRailSettings and config/ActionRailSection provide placement settings. AutoRefillClient and AutoRefillClientState own negotiated GUI-suspended preferences in inventory/refill/. Their loader-gated IMC callbacks live in integration/tweaks/, and RefillSection/TransferSection own config.
 
 

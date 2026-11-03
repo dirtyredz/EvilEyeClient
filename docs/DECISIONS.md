@@ -1,5 +1,14 @@
 # Decisions
 
+## 2026-11-02 - 0.7.1: preserve server slot indices during Dank sync
+
+Keep Dank's native extended-count packets and suppress auto-sort only on the client thread's
+setDirty calls. Its incremental updates otherwise rearrange a partial snapshot and subsequent
+packets overwrite the moved slots. The server bulk commit is already authoritative. An arbitrary
+cooldown or redundant resync would not fix this receive-side mutation. Sort tokens remain single-use,
+with an explicit client guard; rail presence persists for the screen lifetime independently of token
+readiness, avoiding click-driven disappearance and reflow.
+
 ## 2026-11-02 - Client-only Pro Placer absorption (0.7.0)
 
 Own placement in a feature package and described config section. Ordinary client interactions preserve

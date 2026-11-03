@@ -83,6 +83,15 @@
 
 Dank slots share a dummy container. Never group by that container or apply repeated setItemDank writes: auto-sort can rearrange later sources. Preserve ghosts, enforce getMaxStackSizeSensitive and LockedSlot restrictions, and retain native extended-count sync. Creative inventory wrappers use inventory-menu indices, not inventory backing indices.
 
+Dank 20 also auto-sorts its client dummy inventory: extended slot packets call menu.setItem ->
+DankSlot.set/initialize -> setItemDank -> setDirty(true). The dummy defaults to autoSort=true.
+Suppress that flag on the client thread, including initial sync; otherwise later packets overwrite
+locally rearranged slots. Do not suppress integrated-server sorting. Audit the new Dank mixin against
+the pinned jar before pack deployment; pure tests do not prove transformer application.
+
+A null sort/transfer descriptor can mean a consumed request token, not unsupported storage.
+Never use transient token readiness alone to determine rail presence or its viewer exclusion area.
+
 
 ## Settings editing
 

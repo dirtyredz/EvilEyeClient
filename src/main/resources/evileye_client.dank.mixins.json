@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dirtyredz.evileyeclient.integration.dank.mixin",
+  "plugin": "io.github.dirtyredz.evileyeclient.integration.dank.DankMixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["DankInventoryMixin"],
+  "injectors": {"defaultRequire": 1}
+}

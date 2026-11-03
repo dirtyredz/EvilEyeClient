@@ -27,6 +27,7 @@ public final class ActionRail {
     private static final Map<Screen, State> STATES = new WeakHashMap<>();
     private static final class State {
         final List<AbstractWidget> widgets;
+        final ActionRailPresence presence = new ActionRailPresence();
         Rect bounds;
         State(List<AbstractWidget> widgets) { this.widgets = widgets; }
     }
@@ -83,6 +84,10 @@ public final class ActionRail {
                 || ((AbstractContainerScreenAccess) screen).evileye$isQuickCrafting()) return;
         boolean transfer = transferReady(screen);
         boolean[] applicable = {transfer, transfer, InventorySortInput.railSort(screen, false), trashReady()};
+        // Token consumption is temporary unavailability, not a topology change. Keep the
+        // same visuals and hit boxes; the press handler still checks the live capability.
+        for (int i = 0; i < 3; i++) applicable[i] = state.presence.visible(i,
+                i == 2 ? ClientConfig.sorting() : ClientConfig.transfers(), applicable[i]);
         int count = 0;
         for (boolean present : applicable) if (present) count++;
         var occupied = new ArrayList<Rect>();
