@@ -35,7 +35,7 @@ final class SmallSections {
     private final ModConfigSpec.BooleanValue hideRecipeBookButton;
 
     private final ModConfigSpec.BooleanValue sidebarEnabled;
-    private final ModConfigSpec.EnumValue<SidebarLayout.Corner> sidebarCorner;
+    private final StringChoice<SidebarLayout.Corner> sidebarCorner;
     private final ModConfigSpec.IntValue sidebarColumns;
     private final ModConfigSpec.ConfigValue<List<? extends String>> sidebarButtons;
 
@@ -78,7 +78,7 @@ final class SmallSections {
         SidebarSettings s = SidebarSettings.DEFAULT;
         builder.comment("Buttons beside the inventory (survival and creative). Each shows only while the server offers its command to you.").push("sidebar");
         sidebarEnabled = builder.comment("Show the sidebar.").define("enabled", s.enabled());
-        sidebarCorner = builder.comment("Screen corner: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT or BOTTOM_RIGHT.").defineEnum("position", s.corner());
+        sidebarCorner = StringChoice.define(builder.comment("Screen corner: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT or BOTTOM_RIGHT."),"position", s.corner());
         sidebarColumns = builder.comment("Buttons per row.").defineInRange("columns", s.columns(), 1, 16);
         sidebarButtons = builder.comment("Operator buttons in order: gamemode, day, night, rain. Legacy trash_can entries are ignored; trash belongs to actionRail.")
                 .defineListAllowEmpty("buttons", SidebarButton.ids(s.buttons()), () -> "gamemode",

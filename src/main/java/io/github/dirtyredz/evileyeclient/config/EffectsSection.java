@@ -54,7 +54,7 @@ final class EffectsSection {
     }
 
     private static final class RendererValues {
-        private final ModConfigSpec.EnumValue<WidgetType> type;
+        private final StringChoice<WidgetType> type;
         private final ModConfigSpec.BooleanValue right;
         private final ModConfigSpec.IntValue offsetX;
         private final ModConfigSpec.IntValue offsetY;
@@ -69,7 +69,7 @@ final class EffectsSection {
         private final ModConfigSpec.BooleanValue allowFallback;
 
         RendererValues(ModConfigSpec.Builder builder, Renderer d, boolean hud) {
-            type = builder.comment("NONE, GUI_SMALL or GUI_COMPACT.").defineEnum("rendererType", d.type());
+            type = StringChoice.define(builder.comment("NONE, GUI_SMALL or GUI_COMPACT."),"rendererType", d.type());
             right = builder.comment(hud ? "Widgets grow from the right edge." : "Widgets sit right of the menu (left when false).")
                     .define("screenSideRight", d.right());
             offsetX = hud
@@ -104,7 +104,7 @@ final class EffectsSection {
         private final ModConfigSpec.BooleanValue compactDuration;
         private final ModConfigSpec.BooleanValue qualityBorder;
         private final ModConfigSpec.BooleanValue ambientDuration;
-        private final ModConfigSpec.EnumValue<AmplifierCorner> amplifier;
+        private final StringChoice<AmplifierCorner> amplifier;
         private final ModConfigSpec.BooleanValue ambientBorder;
         private final ModConfigSpec.BooleanValue separateEffects;
         private final ModConfigSpec.ConfigValue<String> durationColor;
@@ -119,7 +119,7 @@ final class EffectsSection {
                     : null;
             qualityBorder = builder.comment("Blue border for beneficial, red for harmful effects.").define("qualityBorder", d.qualityBorder());
             ambientDuration = builder.comment("Show the duration of ambient (beacon) effects.").define("ambientDuration", d.ambientDuration());
-            amplifier = builder.comment("Corner for the amplifier digit: NONE, TOP_LEFT, TOP_RIGHT.").defineEnum("effectAmplifier", d.amplifier());
+            amplifier = StringChoice.define(builder.comment("Corner for the amplifier digit: NONE, TOP_LEFT, TOP_RIGHT."),"effectAmplifier", d.amplifier());
             ambientBorder = builder.comment("Cyan border for ambient effects.").define("ambientBorder", d.ambientBorder());
             separateEffects = builder.comment("Harmful effects start a new row.").define("separateEffects", d.separateEffects());
             durationColor = builder.comment("Duration colour: a Minecraft colour name, #RRGGBB, or EFFECT.")

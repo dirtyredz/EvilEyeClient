@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** {@code [magnet]}: the Ender IO Electromagnet charge widget. */
 final class MagnetSection {
     private final ModConfigSpec.BooleanValue enabled;
-    private final ModConfigSpec.EnumValue<Anchor> anchor;
+    private final StringChoice<Anchor> anchor;
     private final ModConfigSpec.IntValue offsetX;
     private final ModConfigSpec.IntValue offsetY;
     private final ModConfigSpec.DoubleValue scale;
@@ -16,8 +16,8 @@ final class MagnetSection {
         MagnetSettings d = MagnetSettings.DEFAULT;
         builder.comment("Charge of an active Ender IO Electromagnet; hidden when none is switched on.").push("magnet");
         enabled = builder.comment("Show the widget.").define("enabled", d.enabled());
-        anchor = builder.comment("HOTBAR_RIGHT (just right of the hotbar, clear of the offhand slot) or a screen corner.")
-                .defineEnum("anchor", d.anchor());
+        anchor = StringChoice.define(builder.comment("HOTBAR_RIGHT (just right of the hotbar, clear of the offhand slot) or a screen corner."),
+                "anchor", d.anchor());
         offsetX = builder.comment("Corners: distance from the side edge. HOTBAR_RIGHT: extra shift to the right.")
                 .defineInRange("offsetX", d.offsetX(), -512, 512);
         offsetY = builder.comment("Corners: distance from the top or bottom edge. HOTBAR_RIGHT: extra shift upwards.")

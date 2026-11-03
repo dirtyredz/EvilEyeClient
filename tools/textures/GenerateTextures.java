@@ -79,6 +79,7 @@ public class GenerateTextures {
         }
         File root = new File(args[0]);
         List<File> written = new ArrayList<>();
+        written.add(save(root, "assets/evileye_client/textures/gui/logo.png", logo()));
         written.add(save(root, "assets/evileye_client/textures/gui/effect_widgets.png", effectWidgets()));
         written.add(save(root, "assets/evileye_client/textures/gui/tiny_numbers.png", tinyNumbers()));
         written.add(save(root, "assets/appleskin/textures/icons.png", appleskinIcons()));
@@ -96,6 +97,21 @@ public class GenerateTextures {
         ImageIO.write(img, "png", out);
         System.out.println("wrote " + out.getPath());
         return out;
+    }
+
+    static BufferedImage logo() {
+        BufferedImage img = blank(16,16);
+        for (int y=0;y<16;y++) for (int x=0;x<16;x++) {
+            double dx=(x-7.5)/7.5, dy=(y-7.5)/4.5;
+            if (Math.abs(dx)+dy*dy <= 1) {
+                int color=0xffb1eee1;
+                if ((x-7.5)*(x-7.5)+(y-7.5)*(y-7.5)<12) color=0xffae394c;
+                if (Math.abs(x-7.5)<1.5 && Math.abs(y-7.5)<3.5) color=0xff141920;
+                img.setRGB(x,y,color);
+            }
+        }
+        img.setRGB(6,6,0xfff5ffff);
+        return img;
     }
 
     static BufferedImage blank(int w, int h) {

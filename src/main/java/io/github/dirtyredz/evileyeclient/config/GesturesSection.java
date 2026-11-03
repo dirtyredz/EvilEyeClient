@@ -12,9 +12,9 @@ final class GesturesSection {
     private final ModConfigSpec.BooleanValue lmbDragWithItem;
     private final ModConfigSpec.BooleanValue lmbDragWithoutItem;
     private final ModConfigSpec.BooleanValue wheel;
-    private final ModConfigSpec.EnumValue<SearchOrder> wheelSearchOrder;
-    private final ModConfigSpec.EnumValue<ScrollDirection> wheelScrollDirection;
-    private final ModConfigSpec.EnumValue<ItemScaling> wheelItemScaling;
+    private final StringChoice<SearchOrder> wheelSearchOrder;
+    private final StringChoice<ScrollDirection> wheelScrollDirection;
+    private final StringChoice<ItemScaling> wheelItemScaling;
 
     GesturesSection(ModConfigSpec.Builder builder) {
         GestureSettings d = GestureSettings.DEFAULT;
@@ -27,13 +27,13 @@ final class GesturesSection {
                 .define("lmbDragWithoutItem", d.lmbDragWithoutItem());
         wheel = builder.comment("Scroll over a slot to move items between inventories one at a time.")
                 .define("wheel", d.wheel());
-        wheelSearchOrder = builder.comment("Slot order searched for a stack to pull from: FIRST_TO_LAST or LAST_TO_FIRST.")
-                .defineEnum("wheelSearchOrder", d.wheelSearchOrder());
-        wheelScrollDirection = builder.comment("NORMAL: scroll down pushes items away. INVERTED: scroll up pushes. "
-                        + "INVENTORY_POSITION_AWARE: scrolling towards the other inventory pushes. INVENTORY_POSITION_AWARE_INVERTED: the opposite.")
-                .defineEnum("wheelScrollDirection", d.wheelScrollDirection());
-        wheelItemScaling = builder.comment("PROPORTIONAL: the wheel amount decides how many items move. ALWAYS_ONE: one item per step.")
-                .defineEnum("wheelItemScaling", d.wheelItemScaling());
+        wheelSearchOrder = StringChoice.define(builder.comment("Slot order searched for a stack to pull from: FIRST_TO_LAST or LAST_TO_FIRST."),
+                "wheelSearchOrder", d.wheelSearchOrder());
+        wheelScrollDirection = StringChoice.define(builder.comment("NORMAL: scroll down pushes items away. INVERTED: scroll up pushes. "
+                        + "INVENTORY_POSITION_AWARE: scrolling towards the other inventory pushes. INVENTORY_POSITION_AWARE_INVERTED: the opposite."),
+                "wheelScrollDirection", d.wheelScrollDirection());
+        wheelItemScaling = StringChoice.define(builder.comment("PROPORTIONAL: the wheel amount decides how many items move. ALWAYS_ONE: one item per step."),
+                "wheelItemScaling", d.wheelItemScaling());
         builder.pop();
     }
 

@@ -5,7 +5,29 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 class SpecCatalogTest {
+    @Test void fpsIsCompleteAndCornerWorksWithFreshJupiterConfig() {
+        var values=SpecCatalog.values(ClientConfig.SPEC);
+        assertInstanceOf(String.class, values.get("fps.corner").getDefault());
+        var fps=SpecCatalog.discover(ClientConfig.SPEC).stream().filter(d->d.path().startsWith("fps.")).toList();
+        assertEquals(6,fps.size());
+        var corner=fps.stream().filter(d->d.path().equals("fps.corner")).findFirst().orElseThrow();
+        assertEquals("enum",corner.type());
+        assertEquals(List.of("TOP_LEFT","TOP_RIGHT","BOTTOM_LEFT","BOTTOM_RIGHT"),corner.choices());
+        corner.choices().forEach(v->assertTrue(corner.validator().test(v)));
+        assertFalse(corner.validator().test("wrong"));
+    }
     enum Choice { YES, NO }
+    @Test void everyOwnedLeafHasASupportedValidEntry(){
+        for(var value:SpecCatalog.values(ClientConfig.SPEC).values()){
+            Object d=value.getDefault();
+            assertTrue(d instanceof Boolean||d instanceof Integer||d instanceof Long||d instanceof Double||d instanceof String||d instanceof List<?>,String.join(".",value.getPath()));
+        }
+        for(var descriptor:SpecCatalog.discover(ClientConfig.SPEC)){
+            assertTrue(Set.of("boolean","integer","long","double","enum","list","string").contains(descriptor.type()),descriptor.path());
+            assertTrue(descriptor.validator().test(descriptor.defaultValue()),descriptor.path());
+            if(descriptor.type().equals("enum"))assertFalse(descriptor.choices().isEmpty(),descriptor.path());
+        }
+    }
     @Test void allCurrentLeavesAppearExactlyOnceIncludingNewSections(){
         var catalog=SpecCatalog.discover(ClientConfig.SPEC);
         assertEquals(SpecCatalog.values(ClientConfig.SPEC).keySet(),new HashSet<>(catalog.stream().map(SettingDescriptor::path).toList()));

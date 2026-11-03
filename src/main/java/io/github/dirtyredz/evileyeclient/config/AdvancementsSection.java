@@ -16,7 +16,7 @@ final class AdvancementsSection {
     private final ModConfigSpec.BooleanValue showDebugCoordinates;
     private final ModConfigSpec.BooleanValue orderTabsAlphabetically;
     private final ModConfigSpec.IntValue uiScaling;
-    private final ModConfigSpec.EnumValue<CriteriaDetail> criteriaDetail;
+    private final StringChoice<CriteriaDetail> criteriaDetail;
     private final ModConfigSpec.BooleanValue criteriaDetailRequiresShift;
     private final ModConfigSpec.BooleanValue drawDirectLines;
     private final ModConfigSpec.BooleanValue hideLines;
@@ -44,9 +44,9 @@ final class AdvancementsSection {
                 "Sort tabs by title instead of the order the server sends them.", d.orderTabsAlphabetically());
         uiScaling = builder.comment("Percent of the screen the window fills (1 to 100).")
                 .translation(LANG + ".uiScaling").defineInRange("uiScaling", d.uiScaling(), 1, 100);
-        criteriaDetail = builder.comment("Criteria listed in the hover tooltip of a partly finished advancement: "
+        criteriaDetail = StringChoice.define(builder.comment("Criteria listed in the hover tooltip of a partly finished advancement: "
                         + "OFF (vanilla), DEFAULT (the ones obtained), SPOILER (only the missing ones), ALL (both).")
-                .translation(LANG + ".criteriaDetail").defineEnum("criteriaDetail", d.criteriaDetail());
+                .translation(LANG + ".criteriaDetail"),"criteriaDetail", d.criteriaDetail());
         criteriaDetailRequiresShift = bool(builder, "criteriaDetailRequiresShift",
                 "List criteria only while Shift is held.", d.criteriaDetailRequiresShift());
         drawDirectLines = bool(builder, "drawDirectLines",

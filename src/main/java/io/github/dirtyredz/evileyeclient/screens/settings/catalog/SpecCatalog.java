@@ -24,12 +24,20 @@ public final class SpecCatalog {
         values(spec).forEach((path, value) -> {
             var rule = value.getSpec();
             Object def = value.getDefault();
+            if (!(def instanceof Boolean || def instanceof Integer || def instanceof Long || def instanceof Double
+                    || def instanceof Enum<?> || def instanceof List<?> || def instanceof String))
+                throw new IllegalArgumentException("Unsupported setting type at "+path+": "+def.getClass().getName());
             String type = def instanceof Boolean ? "boolean" : def instanceof Integer ? "integer"
                     : def instanceof Long ? "long" : def instanceof Number ? "double"
                     : def instanceof Enum<?> ? "enum" : def instanceof List<?> ? "list" : "string";
             List<String> choices = new ArrayList<>();
             if (def instanceof Enum<?> e) for (Object option : e.getDeclaringClass().getEnumConstants())
                 if (rule.test(option)) choices.add(((Enum<?>) option).name());
+            var stringChoices=io.github.dirtyredz.evileyeclient.config.StringChoice.choices(value);
+            if (!stringChoices.isEmpty()) {
+                type = "enum";
+                choices.addAll(stringChoices);
+            }
             var range = rule.getRange();
             Double min = range != null && range.getMin() instanceof Number n ? n.doubleValue() : null;
             Double max = range != null && range.getMax() instanceof Number n ? n.doubleValue() : null;
