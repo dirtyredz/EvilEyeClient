@@ -4,7 +4,6 @@ import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridg
 import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorState;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout.Rect;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout.Size;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.mixin.SlotPositionAccess;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
@@ -12,7 +11,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
@@ -28,8 +26,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * The equipment panel over Evil Eye Tweaks' equipment menu: equipped curios, real armour, the player, cosmetic armour
- * and cosmetic curios in one row, crafting and inventory below. Every slot is the menu's own and every click is an
+ * Tabbed equipment presentation over Evil Eye Tweaks' menu, with crafting and inventory below.
+ * Every slot is the menu's own and every click is an
  * ordinary container click; this class only places slots, draws the panel and routes input. It names neither Tweaks
  * nor Curios: what it knows about curio slots comes from the menu description.
  */
@@ -38,10 +36,12 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     private static final String CURIOS_KEY = "key.curios.open.desc";
 
     private final EquipmentView view = new EquipmentView();
-    private final EquipmentControls controls = new EquipmentControls();
+    private EquipmentTab tab=EquipmentTab.EQUIPMENT;
+    private EquipmentGridLayout grid;
+    private int page;
+    private final EquipmentInfoPanel info=new EquipmentInfoPanel();
     private EquipmentDescription description;
-    private List<EquipmentViewport.Cell> cells = List.of();
-    private Size size = Size.DEFAULT;
+    private List<EquipmentDescription.Curio> shownCurios=List.of();
     private EquipmentVisibilityEditor editor;
     private boolean tooSmall;
     private int ticks;
@@ -49,7 +49,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     private EquipmentScreen(AbstractContainerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = EquipmentLayout.WIDTH;
-        imageHeight = Size.DEFAULT.height();
+        imageHeight = 236;
     }
 
     /** The screen factory handed to Evil Eye Tweaks. */
@@ -75,23 +75,30 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     protected void init() {
         description = Optional.ofNullable(EquipmentDescription.read(EquipmentTweaksBridge.describe(menu)))
                 .orElse(new EquipmentDescription(EquipmentDescription.PROTOCOL, 0, menu.containerId, List.of()));
-        Optional<EquipmentLayout.Placement> placement = EquipmentLayout.place(width, height, reservations(width, height));
-        tooSmall = placement.isEmpty();
-        size = placement.map(EquipmentLayout.Placement::size).orElse(Size.COMPACT);
-        imageWidth = EquipmentLayout.WIDTH;
-        imageHeight = size.height();
+        int count=(int)description.curios().stream().filter(c->!c.placeholder() && c.cosmetic()==(tab==EquipmentTab.COSMETICS)).count();
+        grid=EquipmentGridLayout.of(width,height,count);
+        var placement=grid.place(width,height,reservations(width,height));
+        tooSmall=placement.isEmpty();
+        imageWidth=grid.width();imageHeight=grid.height();
         super.init();
-        if (placement.isPresent()) {
-            leftPos = placement.get().left();
-            topPos = placement.get().top();
+        if(placement.isPresent()){leftPos=placement.get().x();topPos=placement.get().y();}
+        shownCurios=description.curios().stream().filter(c->!c.placeholder() && c.cosmetic()==(tab==EquipmentTab.COSMETICS)).toList();
+        info.refresh(minecraft.player);
+        page=Math.clamp(page,0,pageCount()-1);
+        for(var choice:EquipmentTab.values()){
+            Rect r=choice.bounds(imageWidth);
+            var button=Button.builder(Component.literal(choice.label),b->{tab=choice;page=0;closeEditor();rebuildWidgets();})
+                .bounds(leftPos+r.x(),topPos+r.y(),r.width(),r.height()).build();
+            button.active=tab!=choice;addRenderableWidget(button);
         }
-        cells = EquipmentViewport.arrange(EquipmentViewport.pair(description.entries()), EquipmentLayout.COLUMNS);
-        controls.setRows(EquipmentViewport.rows(cells));
-        Rect button = EquipmentLayout.VISIBILITY_BUTTON;
-        addRenderableWidget(Button.builder(Component.translatable("evileye_client.equipment.visibility"), b -> openEditor())
-                .bounds(leftPos + button.x(), topPos + button.y(), button.width(), button.height())
-                .tooltip(Tooltip.create(Component.translatable("evileye_client.equipment.visibility.tooltip")))
-                .build());
+        if(tab==EquipmentTab.COSMETICS)addRenderableWidget(Button.builder(Component.literal("Visibility"),b->openEditor())
+            .bounds(leftPos+8,topPos+32,84,18).build());
+        if(pageCount()>1){
+            addRenderableWidget(Button.builder(Component.literal("<"),b->{page=Math.max(0,page-1);relocate();})
+                .bounds(leftPos+imageWidth-94,topPos+32,20,18).build());
+            addRenderableWidget(Button.builder(Component.literal(">"),b->{page=Math.min(pageCount()-1,page+1);relocate();})
+                .bounds(leftPos+imageWidth-28,topPos+32,20,18).build());
+        }
         if (editor != null) {
             openEditor();
         }
@@ -118,14 +125,8 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
                 kinds[curio.menuIndex()] = curio.placeholder() ? Kind.PLACEHOLDER : curio.cosmetic() ? Kind.COSMETIC_CURIO : Kind.CURIO;
             }
         }
-        int scroll = controls.scroll();
-        for (EquipmentViewport.Cell cell : cells) {
-            if (!EquipmentViewport.visible(cell, scroll, EquipmentLayout.ROWS)) {
-                continue;
-            }
-            int row = cell.row() - scroll;
-            place(slots, onScreen, cell.pair().functional(), EquipmentLayout.functionalCurio(cell.column(), row, size));
-            place(slots, onScreen, cell.pair().cosmetic(), EquipmentLayout.cosmeticCurio(cell.column(), row, size));
+        if(tab!=EquipmentTab.INFO)for(int i=page*grid.capacity();i<Math.min(shownCurios.size(),(page+1)*grid.capacity());i++){
+            place(slots,onScreen,shownCurios.get(i).menuIndex(),grid.cell(i-page*grid.capacity()));
         }
         view.update(new Rect2i(leftPos, topPos, imageWidth, imageHeight), kinds, onScreen, editor != null);
         resetInput();
@@ -138,30 +139,8 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         }
     }
 
-    private Rect fixedRect(int i) {
-        if (i == 0) {
-            return EquipmentLayout.craftingResult(size);
-        }
-        if (i < 5) {
-            return EquipmentLayout.craftingInput(i - 1, size);
-        }
-        if (i < 9) {
-            return EquipmentLayout.armor(i - 5, size);
-        }
-        if (i < 36) {
-            return EquipmentLayout.inventory(i - 9, size);
-        }
-        if (i < 45) {
-            return EquipmentLayout.hotbar(i - 36, size);
-        }
-        if (i == 45) {
-            return EquipmentLayout.offhand(size);
-        }
-        if (i < 50) {
-            return EquipmentLayout.cosmeticArmor(i - 46, size);
-        }
-        return null;
-    }
+    private int pageCount(){return tab==EquipmentTab.INFO?info.pages(imageHeight):grid.pages(shownCurios.size());}
+    private Rect fixedRect(int i){return grid.fixed(i,tab);}
 
     private static void move(Slot slot, Rect frame) {
         ((SlotPositionAccess) slot).evileye$setX(frame.x() + 1);
@@ -181,7 +160,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     }
 
     private void openEditor() {
-        Rect area = new Rect(leftPos + 4, topPos + 22, imageWidth - 8, imageHeight - 26);
+        Rect area = new Rect(leftPos + 4, topPos + 32, imageWidth - 8, imageHeight - 36);
         editor = new EquipmentVisibilityEditor(font, area, description, currentSkinMask(), this::sendVisibility);
         view.setModal(true);
         resetInput();
@@ -217,9 +196,14 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             return;
         }
         if (++ticks % 10 == 0) {
+            int previousPages=pageCount();
+            info.refresh(minecraft.player);
+            page=Math.min(page,pageCount()-1);
+            if(previousPages!=pageCount())rebuildWidgets();
             EquipmentDescription next = EquipmentDescription.read(EquipmentTweaksBridge.describe(menu));
             if (next != null) {
                 description = next;
+                shownCurios=next.curios().stream().filter(c->!c.placeholder() && c.cosmetic()==(tab==EquipmentTab.COSMETICS)).toList();
                 if (editor != null) {
                     editor.refresh(next);
                 }
@@ -235,6 +219,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             return;
         }
         renderTooltip(g, mouseX, mouseY);
+        if(tab==EquipmentTab.INFO)info.tooltip(g,font,leftPos,topPos,imageWidth,imageHeight,page,mouseX,mouseY);
         if (menu.getCarried().isEmpty() && hoveredSlot != null && !hoveredSlot.hasItem()) {
             EquipmentDescription.Curio curio = description.curio(hoveredSlot.index);
             if (curio != null) {
@@ -243,63 +228,24 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
                         mouseX, mouseY);
             }
         }
-        headingTooltip(g, mouseX - leftPos, mouseY - topPos, mouseX, mouseY);
     }
 
-    private void headingTooltip(GuiGraphics g, int px, int py, int mouseX, int mouseY) {
-        int y = EquipmentLayout.upperHeadingY(size);
-        if (py < y - 1 || py > y + 9) {
-            return;
+    @Override protected void renderBg(GuiGraphics g,float partialTick,int mouseX,int mouseY){
+        g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xf01b2428);
+        g.renderOutline(leftPos,topPos,imageWidth,imageHeight,0xff8bc7bd);
+        for(int i=0;i<Math.min(50,menu.slots.size());i++){
+            Rect r=fixedRect(i);if(r!=null)EquipmentPainter.slot(g,leftPos,topPos,r);
         }
-        String key = null;
-        if (px >= 8 && px < 76) {
-            key = "curios";
-        } else if (px >= 92 && px < 140) {
-            key = "worn";
-        } else if (px >= 160 && px < 214) {
-            key = "cosmetic_armor";
-        } else if (px >= 224 && px < 296) {
-            key = "cosmetics";
+        if(tab==EquipmentTab.INFO)info.render(g,font,leftPos,topPos,imageWidth,imageHeight,page);
+        else {
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g,
+                leftPos+32,topPos+54,leftPos+96,topPos+126,30,0.0625F,mouseX,mouseY,minecraft.player);
+            for(int i=page*grid.capacity();i<Math.min(shownCurios.size(),(page+1)*grid.capacity());i++)
+                frame(g,shownCurios.get(i).menuIndex(),grid.cell(i-page*grid.capacity()));
+            g.drawString(font,tab==EquipmentTab.COSMETICS?"Cosmetic curios":"Equipped curios",leftPos+104,topPos+38,0xffb1eee1,false);
         }
-        if (key != null) {
-            g.renderTooltip(font, Component.translatable("evileye_client.equipment.heading." + key + ".tooltip"), mouseX, mouseY);
-        }
-    }
-
-    @Override
-    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        int left = leftPos;
-        int top = topPos;
-        EquipmentPainter.panel(g, left, top, size);
-        EquipmentPainter.heading(g, font, title, left + EquipmentLayout.TITLE_X, top + EquipmentLayout.TITLE_Y);
-        int headingY = top + EquipmentLayout.upperHeadingY(size);
-        EquipmentPainter.heading(g, font, Component.translatable("evileye_client.equipment.heading.curios"), left + 8, headingY);
-        EquipmentPainter.heading(g, font, Component.translatable("evileye_client.equipment.heading.worn"), left + 92, headingY);
-        Component cosmeticArmor = Component.translatable("evileye_client.equipment.heading.cosmetic_armor");
-        EquipmentPainter.heading(g, font, cosmeticArmor, left + 212 - font.width(cosmeticArmor), headingY);
-        EquipmentPainter.heading(g, font, Component.translatable("evileye_client.equipment.heading.cosmetics"), left + 224, headingY);
-        EquipmentPainter.heading(g, font, Component.translatable("evileye_client.equipment.heading.crafting"), left + 8, top + size.height() - 84);
-        EquipmentPainter.heading(g, font, Component.translatable("evileye_client.equipment.heading.inventory"), left + 71, top + size.height() - 92);
-        EquipmentPainter.heading(g, font, Component.translatable("evileye_client.equipment.heading.offhand"), left + 8, top + size.height() - 34);
-
-        for (int i = 0; i < Math.min(50, menu.slots.size()); i++) {
-            Rect r = fixedRect(i);
-            if (r != null) {
-                EquipmentPainter.slot(g, left, top, r);
-            }
-        }
-        int scroll = controls.scroll();
-        for (EquipmentViewport.Cell cell : cells) {
-            if (!EquipmentViewport.visible(cell, scroll, EquipmentLayout.ROWS)) {
-                continue;
-            }
-            int row = cell.row() - scroll;
-            frame(g, cell.pair().functional(), EquipmentLayout.functionalCurio(cell.column(), row, size));
-            frame(g, cell.pair().cosmetic(), EquipmentLayout.cosmeticCurio(cell.column(), row, size));
-        }
-        EquipmentPainter.player(g, left, top, size, mouseX, mouseY, minecraft.player);
-        EquipmentPainter.scrollbar(g, left, top, EquipmentLayout.leftGutter(size), scroll, controls.scrollable() ? EquipmentViewport.rows(cells) : 0, EquipmentLayout.ROWS);
-        EquipmentPainter.scrollbar(g, left, top, EquipmentLayout.rightGutter(size), scroll, controls.scrollable() ? EquipmentViewport.rows(cells) : 0, EquipmentLayout.ROWS);
+        if(pageCount()>1)g.drawCenteredString(font,(page+1)+" / "+pageCount(),leftPos+imageWidth-51,topPos+37,0xffffffff);
+        g.drawString(font,"Inventory",leftPos+112,topPos+imageHeight-94,0xffb1eee1,false);
     }
 
     private void frame(GuiGraphics g, int menuIndex, Rect r) {
@@ -327,10 +273,6 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             }
             return true;
         }
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && controls.press(size, mouseX - leftPos, mouseY - topPos)) {
-            relocate();
-            return true;
-        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
@@ -339,16 +281,12 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         if (editor != null) {
             return true;
         }
-        if (controls.drag(size, mouseY - topPos)) {
-            relocate();
-            return true;
-        }
         return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (editor != null || controls.release()) {
+        if (editor != null) {
             return true;
         }
         return super.mouseReleased(mouseX, mouseY, button);
@@ -358,12 +296,6 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (editor != null) {
             editor.mouseScrolled(scrollY);
-            return true;
-        }
-        if (EquipmentControls.overAccessories(size, mouseX - leftPos, mouseY - topPos)) {
-            if (controls.wheel(scrollY)) {
-                relocate();
-            }
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

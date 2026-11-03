@@ -7,6 +7,6 @@ public final class EquipmentEntry {
 
     /** Whether the panel can be placed on a GUI-scaled screen of this size, clear of the sidebar. */
     public static boolean fits(int width, int height) {
-        return EquipmentLayout.place(width, height, EquipmentScreen.reservations(width, height)).isPresent();
+        return EquipmentGridLayout.of(width,height,0).place(width,height,EquipmentScreen.reservations(width,height)).isPresent();
     }
 }
