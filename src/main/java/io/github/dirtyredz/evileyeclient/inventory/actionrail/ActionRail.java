@@ -54,7 +54,7 @@ public final class ActionRail {
             refresh(current);
             if (!button.visible || !button.active || !(current instanceof AbstractContainerScreen<?> screen)) return;
             if (action == 2) InventorySortInput.railSort(screen, true);
-            else if (transferReady(screen)) TransferTweaksBridge.send(action == 0);
+            else if (transferReady(screen)) TransferTweaksBridge.send(action == 0, TransferClick.matching(Screen.hasShiftDown()));
             refresh(current);
         }).bounds(0, 0, ActionRailLayout.SIZE, ActionRailLayout.SIZE)
                 .tooltip(Tooltip.create(Component.translatable(key)))

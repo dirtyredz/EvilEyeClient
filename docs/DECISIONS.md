@@ -215,3 +215,10 @@ Use one incoming IMC dispatcher to preserve independent contracts. The optional 
 returns no orientation for entity-less cameras; no upstream pin is changed. FPS defaults off and uses vanilla
 FPS samples, with explicit optional minimum/average fields. Pause fallback searches all compact positions
 rather than covering vanilla widgets; a fully occupied GUI retains an inert entry and diagnostics.
+
+## 2026-11-03 - Move matching on click, all on Shift-click
+
+Both directional move buttons follow the owner's explicit input rule. Keep mode mapping pure and
+carry direction plus Matching through a versioned JDK/CompoundTag IMC function; Tweaks still owns
+all storage decisions. If v2 is unavailable, refuse matching instead of silently moving everything;
+Shift-click may retain the legacy ALL path. Keep Client version 0.9.0 for the final candidate audit.

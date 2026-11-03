@@ -19,6 +19,7 @@ class ImcQueueTest {
         values.put("sort_description_v1",(Function<Object,Object>)v->null);
         values.put("sort_request_v1",(Function<Object,Boolean>)v->true);
         values.put("transfer_description_v1",(Function<Object,Object>)v->null);
+        values.put("transfer_request_v2",(Function<Object,Boolean>)v->true);
         values.put("transfer_request_v1",(Function<Object,Boolean>)v->true);
         values.put("refill_available_v1",(BooleanSupplier)()->true);
         values.put("refill_preferences_v1",(BiConsumer<Object,Object>)(a,b)->{});
@@ -33,6 +34,7 @@ class ImcQueueTest {
             {"equipment_visibility_v1","EquipmentTweaksBridge","visibility"},{"settings_send_v1","TweaksSettingsBridge","send"},
             {"sort_description_v1","SortTweaksBridge","describe"},{"sort_request_v1","SortTweaksBridge","request"},
             {"transfer_description_v1","TransferTweaksBridge","describe"},{"transfer_request_v1","TransferTweaksBridge","request"},
+            {"transfer_request_v2","TransferTweaksBridge","requestV2"},
             {"refill_available_v1","RefillTweaksBridge","available"},{"refill_preferences_v1","RefillTweaksBridge","preferences"}};
         for(var target:targets){var f=Class.forName(getClass().getPackageName()+"."+target[1]).getDeclaredField(target[2]);f.setAccessible(true);assertSame(values.get(target[0]),f.get(null),target[0]);}
         EquipmentTweaksBridge.process(null);assertEquals(values.size(),supplied.get());

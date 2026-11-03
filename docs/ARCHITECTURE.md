@@ -211,3 +211,10 @@ Pseudo mixin cancels only `orientation(Entity,float)` for a null entity, returni
 Pause layout tries normal candidates then every compact position. The entry is always registered at init,
 but inert if no rectangle fits. Bounds changes retry placement. A GUI with no free 20x20 region cannot
 safely show another button without moving or covering someone else's controls; it remains logged/inert.
+
+## Transfer click modes
+
+Both transfer buttons pass direction and TransferClick.matching(Screen.hasShiftDown()) to the bridge.
+The transfer_request_v2 IMC callback accepts a CompoundTag containing ToPlayer and Matching booleans;
+Tweaks owns channel negotiation, tokens and the wire payload. A plain click never falls back to ALL.
+Shift-click can use the legacy v1 callback when v2 is unavailable. No inventory mutation is predicted.

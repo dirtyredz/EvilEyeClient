@@ -129,3 +129,7 @@ If both a settings save and its rollback fail, the editor rereads and validates 
   never disable ship tilt globally. Audit the exact descriptor after upstream updates.
 - Pause render checks must retain an entry after an initially crowded init. Never log or exhaustively search
   unchanged fully occupied layouts every frame. No physical placement exists in a fully covered GUI.
+
+- **A missing v2 transfer capability cannot mean ALL for a plain click.** Matching requests fail closed
+  against older Tweaks; Shift-click retains legacy ALL. Shift state must be sampled on activation,
+  not during screen initialization. Matching needs Tweaks 0.11.0 on both sides.

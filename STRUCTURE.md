@@ -135,3 +135,9 @@ ActionRail and ActionRailLayout own unified action widgets and exact viewer excl
 - `integration/interstellaris/` owns the loader gate and null-camera policy; its exclusive `mixin/` package guards ShipGravity orientation.
 - `integration/tweaks/EquipmentTweaksBridge` is the sole incoming IMC lifecycle consumer, including remote settings.
 - `screens/settings/SettingsScreens` records pause diagnostics and keeps an inert entry registered until collision-free placement is possible.
+
+## Transfer click modes (0.9.0)
+
+inventory/actionrail/TransferClick owns the pure Shift-to-mode rule. ActionRail samples Shift at
+activation; integration/tweaks/TransferTweaksBridge serializes direction and mode through the optional
+v2 IMC callback. TransferClickTest and TransferTweaksBridgeTest cover the mapping and payload.

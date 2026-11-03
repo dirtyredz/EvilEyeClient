@@ -293,3 +293,10 @@ Stable compatibility: incoming remote settings now share the equipment IMC dispa
 null-entity scene cameras return no custom ship orientation, preserving normal entity camera tilt.
 Pause init logs its class, GUI size/scale, widgets, candidate rejection reasons and placement. A compact
 exhaustive fallback finds any available 20x20 gap and a registered inert entry can appear when space frees.
+
+## Transfer click modes (0.9.0)
+
+Click either move arrow to move matching items; Shift-click to move all. Matching includes every item
+component and uses the destination's existing types, topping up before filling empty slots. Requires
+Tweaks 0.11.0 for matching; older Tweaks still supports Shift-click ALL. Direction and storage eligibility
+are unchanged.
