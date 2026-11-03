@@ -92,6 +92,14 @@ the pinned jar before pack deployment; pure tests do not prove transformer appli
 A null sort/transfer descriptor can mean a consumed request token, not unsupported storage.
 Never use transient token readiness alone to determine rail presence or its viewer exclusion area.
 
+Iron Chests 16.0.7 needs a Tweaks storage-classification change, not a Client screen whitelist.
+Tweaks 0.9.0 accepts exact vanilla menu/backing classes and at most 54 storage slots; its sort
+request/state index codec also caps lists at 81 (diamond/crystal/obsidian have 108). Update both
+ends of that codec before enabling those menus. The Client already consumes generic descriptors
+and uses the screen's actual panel dimensions. Dirt Chest uses a restricted custom slot and is
+not plain storage. Trash permission is independent of storage negotiation; if trash alone is
+missing, check the command tree, saved rail/effects settings and available screen space.
+
 
 ## Settings editing
 

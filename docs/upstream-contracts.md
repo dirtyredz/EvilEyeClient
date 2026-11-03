@@ -1,5 +1,21 @@
 # Upstream contracts
 
+## Iron Chests 16.0.7 (0.7.1 investigation)
+
+Read-only bytecode inspection of Stable's `ironchest-1.21-neoforge-16.0.7.jar`, SHA-256
+`dae66a38a33c2adac6ca0b7a4fbf4b365ba37a6a1f7a10961028617965c1fcaf`.
+No implementation or assets copied. `IronChestScreen` extends `AbstractContainerScreen` and sets
+its actual image dimensions. `IronChestMenu` extends `AbstractContainerMenu` directly. Plain tiers
+use exact vanilla `Slot`s over one backing container, followed by player slots 9-35 and 0-8:
+copper 45 (184x204), iron 54 (184x222), gold 81 (184x276), diamond/crystal/obsidian 108 (238x276).
+Their storage slots start at (12,18), spaced by 18, with 9 or 12 columns. Dirt uses `DirtChestSlot`
+and must not enter a plain-slot fallback.
+
+Stable's Tweaks 0.9.0 bytecode confirms three barriers: exact vanilla menu classes, exact backing
+classes with a 54-slot maximum, and an 81-index bound shared by sort request/state codecs.
+The Client rail and bridge have no corresponding menu-class or size restriction. Server support
+must change in Tweaks; enabling a Client button cannot authorize a storage transaction.
+
 ## Pro Placer 21.1.1 (0.7.0)
 
 Behavior-only inspection of the pinned MPL-2.0 jar `ProPlacer-v21.1.1-1.21.1-NeoForge.jar`, SHA-256

@@ -23,6 +23,24 @@ class ActionRailLayoutTest {
             assertEquals(10, p.bounds().y());
         }
     }
+    @Test void ironChestsRailFitsBesideEveryPlainStorageTier() {
+        // Iron Chests 16.0.7: copper, iron, gold, diamond/crystal/obsidian.
+        // Negotiation belongs to Tweaks; this guards the Client geometry once authorized.
+        for (int[] tier : new int[][]{{45,9,184,204}, {54,9,184,222},
+                {81,9,184,276}, {108,12,238,276}}) {
+            var panel = new Rect(80, 10, tier[2], tier[3]);
+            var occupied = new java.util.ArrayList<Rect>();
+            for (int i = 0; i < tier[0]; i++)
+                occupied.add(new Rect(panel.x() + 11 + i % tier[1] * 18,
+                        panel.y() + 17 + i / tier[1] * 18, 18, 18));
+            var rail = ActionRailLayout.place(panel, SCREEN, 4,
+                    ActionRailSettings.DEFAULT, occupied).orElseThrow();
+            assertEquals(panel.x() + panel.width() + 2, rail.bounds().x());
+            assertEquals(4, rail.buttons().size());
+            occupied.forEach(slot -> assertFalse(slot.overlaps(rail.bounds())));
+            assertTrue(SCREEN.contains(rail.bounds()));
+        }
+    }
     @Test void hidesWhenClippedOccupiedDisabledOrEmpty() {
         assertTrue(ActionRailLayout.place(PANEL, new Rect(0,0,295,300), 4, ActionRailSettings.DEFAULT, List.of()).isEmpty());
         assertTrue(ActionRailLayout.place(PANEL, new Rect(0,0,400,127), 4, ActionRailSettings.DEFAULT, List.of()).isEmpty());

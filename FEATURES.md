@@ -251,6 +251,10 @@ In 0.7.1, action buttons retain their positions and appearance while waiting for
 extra clicks cannot reuse a submitted sort token. Dank applies server slot updates without locally
 auto-sorting a partially received inventory, retaining native extended stack counts.
 
+The rail accepts generic server-described storage, including panels larger than vanilla chests.
+Iron Chests is currently blocked by Tweaks 0.9.0's server classifier and sort codec limits;
+Client alone cannot enable its sort/transfer actions. Trash remains command-permission gated.
+
 Refill is negotiated and suspended while a GUI is open. Native consumption refills the selected hand or offhand from the main inventory, matching full components; nonempty remainders and manual drops do not trigger it. Near-break tools prefer identical matches, then the best tagged same-kind spare; the worn tool is retained.
 
 
