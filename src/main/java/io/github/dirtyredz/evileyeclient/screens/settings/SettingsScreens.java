@@ -1,7 +1,6 @@
 package io.github.dirtyredz.evileyeclient.screens.settings;
 import io.github.dirtyredz.evileyeclient.screens.settings.layout.PauseButtonLayout;
 import io.github.dirtyredz.evileyeclient.screens.settings.layout.SettingsLayout.Rect;
-import io.github.dirtyredz.evileyeclient.screens.settings.widgets.SettingRow;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.*;
@@ -17,7 +16,7 @@ import java.util.*;
 
 public final class SettingsScreens {
     private static final Logger LOG=LoggerFactory.getLogger("evileye_client");
-    private static final Map<Screen,SettingRow> buttons=new WeakHashMap<>();
+    private static final Map<Screen,Button> buttons=new WeakHashMap<>();
     private static final Map<Screen,List<Rect>> lastOccupied=new WeakHashMap<>();
     private SettingsScreens(){}
     public static void register(ModContainer container){
@@ -29,7 +28,7 @@ public final class SettingsScreens {
         return screen.children().stream().filter(c->c instanceof AbstractWidget&&c!=own)
             .map(c->(AbstractWidget)c).filter(w->w.visible).map(w->new Rect(w.getX(),w.getY(),w.getClass().getName().endsWith(".PlayerWidget")?0:w.getWidth(),w.getHeight())).toList();
     }
-    private static SettingRow create(Screen screen,Rect r){
+    private static Button create(Screen screen,Rect r){
         var button=new io.github.dirtyredz.evileyeclient.screens.settings.widgets.LogoButton(r.x(),r.y(),()->Minecraft.getInstance().setScreen(new EvilEyeSettingsScreen(screen)));
         button.setTooltip(Tooltip.create(Component.literal("Evil Eye settings")));
         buttons.put(screen,button);
