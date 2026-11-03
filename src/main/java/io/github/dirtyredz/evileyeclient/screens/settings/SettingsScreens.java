@@ -51,7 +51,10 @@ public final class SettingsScreens {
         button.visible=placement.isPresent();button.active=button.visible;event.addListener(button);
     }
     private static Optional<Rect> diagnose(Screen screen,List<Rect> occupied){
-        var result=PauseButtonLayout.place(screen.width,screen.height,occupied);
+        Rect create=screen.children().stream().filter(c->c instanceof AbstractWidget)
+            .map(c->(AbstractWidget)c).filter(w->w.visible&&w.getClass().getName().equals("com.simibubi.create.infrastructure.gui.OpenCreateMenuButton"))
+            .map(w->new Rect(w.getX(),w.getY(),w.getWidth(),w.getHeight())).findFirst().orElse(null);
+        var result=PauseButtonLayout.place(screen.width,screen.height,occupied,create);
         LOG.debug("PauseButtonLayout result={} (below Create column, then compact fallback; previews reserved); {}",result,
             result.isPresent()?"collision-free placement":"no 20x20 area within GUI; retry on widget changes");
         return result;
@@ -62,7 +65,7 @@ public final class SettingsScreens {
         if(button==null)return;
         var occupied=occupied(screen,button);
         if(!button.visible && occupied.equals(lastOccupied.get(screen)))return;
-        if(!PauseButtonLayout.safe(new Rect(button.getX(),button.getY(),button.getWidth(),20),screen.width,screen.height,occupied)){
+        if(!occupied.equals(lastOccupied.get(screen)) || !PauseButtonLayout.safe(new Rect(button.getX(),button.getY(),button.getWidth(),20),screen.width,screen.height,occupied)){
             var placement=diagnose(screen,occupied);
             lastOccupied.put(screen,occupied);
             button.visible=placement.isPresent();button.active=button.visible;

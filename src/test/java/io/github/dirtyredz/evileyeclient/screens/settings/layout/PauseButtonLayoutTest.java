@@ -3,6 +3,13 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 class PauseButtonLayoutTest {
+    @Test void identifiedCreateAnchorWinsOverOtherButtonsInItsColumn(){
+        var create=new SettingsLayout.Rect(194,140,20,20);
+        var occupied=List.of(new SettingsLayout.Rect(194,188,20,20),create);
+        assertEquals(new SettingsLayout.Rect(194,164,20,20),PauseButtonLayout.place(640,360,occupied,create).orElseThrow());
+        var shifted=new SettingsLayout.Rect(160,120,20,20);
+        assertEquals(new SettingsLayout.Rect(160,144,20,20),PauseButtonLayout.place(640,360,List.of(shifted),shifted).orElseThrow());
+    }
     @Test void stableFeedbackPreviewUsesLeftCompactColumn() {
         var r = new java.util.ArrayList<SettingsLayout.Rect>();
         r.add(new SettingsLayout.Rect(218,92,204,20));

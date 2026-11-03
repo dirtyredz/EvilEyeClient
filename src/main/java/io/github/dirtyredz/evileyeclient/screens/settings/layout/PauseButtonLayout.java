@@ -4,6 +4,13 @@ import io.github.dirtyredz.evileyeclient.screens.settings.layout.SettingsLayout.
 
 public final class PauseButtonLayout {
     private PauseButtonLayout() {}
+    public static Optional<Rect> place(int width,int height,List<Rect> occupied,Rect createButton){
+        if(createButton!=null)for(int y=createButton.y()+24;y<=height-24;y+=24){
+            Rect candidate=new Rect(createButton.x(),y,20,20);
+            if(safe(candidate,width,height,occupied))return Optional.of(candidate);
+        }
+        return place(width,height,occupied);
+    }
     public static Optional<Rect> place(int width, int height, List<Rect> occupied) {
         // Create's compact button sits one slot left of the vanilla 204px grid.
         int column = width / 2 - 126;
