@@ -2,6 +2,9 @@
 
 ## Client 0.9 settings and equipment
 
+Equipment slot backgrounds follow the active vanilla inventory texture (0.10.1); CozyUI supplies flat
+shading and subtle separators across every real slot, with the existing layout and interactions.
+
 The 20px eye logo opens settings beneath Create's pause button, using the next free row in that column
 when occupied. Under-reported previews reserve their side of the menu. The mod-list entry opens the same
 settings screen. FPS and other choices use string-backed config values compatible with Jupiter.

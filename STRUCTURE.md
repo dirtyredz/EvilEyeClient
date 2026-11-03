@@ -2,6 +2,8 @@
 
 ## Client 0.10 presentation
 
+- `inventory/equipment/EquipmentPainter.slot` is the shared background path for fixed and curio slots;
+  it samples the active vanilla inventory texture, without bundling a slot asset.
 - `inventory/equipment/EquipmentTab`, `EquipmentGridLayout`, `EquipmentInfoLayout`, `EquipmentInfoFormat`
   own pure tab bounds, growing slot grids, information columns/pages/hit testing and formatting.
   `EquipmentTabButton` draws attached tabs in the panel's style. `EquipmentInfoPanel` reads attributes and

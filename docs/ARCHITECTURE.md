@@ -2,6 +2,9 @@
 
 ## Client 0.10 presentation
 
+All real slot backgrounds share `EquipmentPainter.slot`, which blits an interior cell from the active
+vanilla inventory texture. The painter owns the UV choice; layout and input do not depend on the theme.
+
 The equipment tab changes only slot coordinates and the `EquipmentView` on-screen mask; menu indices,
 crafting ranges, IMC requests and authoritative visibility remain unchanged. `EquipmentGridLayout` grows
 within GUI bounds and tests reservations before placement. Inactive tab/page slots move off-panel and

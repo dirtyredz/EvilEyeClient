@@ -1,5 +1,15 @@
 # Upstream contracts
 
+## CozyUI+ v1.11 slot backgrounds (0.10.1)
+
+Read-only inspection of Stable's resource pack `CozyUI+_v1.11_no-fonts.zip` (not a mod jar), SHA-256
+`502059e2ab4e9e8ca594e3de0cd69bb54f658b57f10d3dd93640e06f3b2a31b9`.
+Its `assets/minecraft/textures/gui/container/inventory.png` is 1024x1024, retaining vanilla's 256x256
+logical layout. Slots are baked into this image: rounded group boundaries, alternating shaded columns,
+subtle row separators. `assets/minecraft/textures/gui/sprites/container/slot.png` is 18x18 with all
+324 pixels transparent. The equipment painter therefore samples a single interior inventory cell
+through the game's resource lookup rather than using that sprite or copying pack assets.
+
 ## Iron Chests 16.0.7 (0.7.1 investigation)
 
 Read-only bytecode inspection of Stable's `ironchest-1.21-neoforge-16.0.7.jar`, SHA-256

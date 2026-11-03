@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-11-03 - Client 0.10.1 themed equipment slots
+
+Draw every real equipment-panel slot through the existing shared painter using the interior 18x18
+cell at (25,101) of the active vanilla inventory background (256x256 logical UVs). CozyUI bakes visible
+slots into that background and leaves its standalone slot sprite transparent. Sampling an interior cell
+removes our fixed dark/white bevels without repeating CozyUI's rounded grid perimeter. The single cell
+does not reproduce the full background's alternating columns or outer frame, but inherits its shading
+and separator from the active pack, with vanilla fallback. No assets are copied or generated; layout,
+hit-testing, placeholders and inactive overlays stay unchanged.
+
 ## 2026-11-03 - Client 0.10 owner play-test polish
 
 Use vanilla `Button` rendering beneath the pause eye so CozyUI and other active themes provide its frame,

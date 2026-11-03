@@ -6,10 +6,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * Draws the panel: original procedural framing in the vanilla palette (no copied textures), slot frames, inert
+ * Draws the panel: original procedural framing, resource-pack-backed slot backgrounds, inert
  * placeholders for cosmetic counterparts a type does not have, headings and the player model. Slot items and their
  * empty-slot icons are drawn by the container screen itself.
  */
@@ -18,8 +19,8 @@ final class EquipmentPainter {
     private static final int LIGHT = 0xFFFFFFFF;
     private static final int SHADOW = 0xFF555555;
     private static final int OUTLINE = 0xFF000000;
-    private static final int SLOT_FILL = 0xFF8B8B8B;
-    private static final int SLOT_DARK = 0xFF373737;
+    private static final ResourceLocation INVENTORY_TEXTURE =
+            ResourceLocation.withDefaultNamespace("textures/gui/container/inventory.png");
     private static final int PLACEHOLDER_FILL = 0xFFA9A9A9;
     private static final int PLACEHOLDER_EDGE = 0xFF8F8F8F;
     private static final int INACTIVE = 0x80202020;
@@ -43,15 +44,14 @@ final class EquipmentPainter {
         g.fill(left + 1, top + 1, left + 2, top + 2, PANEL);
     }
 
-    /** A sunken slot frame at panel-relative {@code r}. */
+    /** A themed inventory cell at panel-relative {@code r}, without a baked-in grid perimeter. */
     static void slot(GuiGraphics g, int left, int top, Rect r) {
         int x = left + r.x();
         int y = top + r.y();
-        g.fill(x, y, x + EquipmentLayout.SLOT, y + EquipmentLayout.SLOT, SLOT_FILL);
-        g.fill(x, y, x + EquipmentLayout.SLOT - 1, y + 1, SLOT_DARK);
-        g.fill(x, y, x + 1, y + EquipmentLayout.SLOT - 1, SLOT_DARK);
-        g.fill(x + 1, y + EquipmentLayout.SLOT - 1, x + EquipmentLayout.SLOT, y + EquipmentLayout.SLOT, LIGHT);
-        g.fill(x + EquipmentLayout.SLOT - 1, y + 1, x + EquipmentLayout.SLOT, y + EquipmentLayout.SLOT, LIGHT);
+        // Row 2, column 2 avoids CozyUI's rounded outer grid border. Its standalone slot sprite
+        // is transparent. Logical 256px UVs also support higher-resolution inventory replacements.
+        g.blit(INVENTORY_TEXTURE, x, y, 25, 101,
+                EquipmentLayout.SLOT, EquipmentLayout.SLOT, 256, 256);
     }
 
     /** A flat, raised-looking frame that reads as "no slot here". */

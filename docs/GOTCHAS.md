@@ -2,6 +2,9 @@
 
 ## Client 0.10 UI
 
+- CozyUI+ v1.11's `container/slot` sprite is entirely transparent. Sample an interior cell at (25,101)
+  in `textures/gui/container/inventory.png` using 256x256 logical UV dimensions, even for its 1024px
+  replacement. The first cell includes the grid's rounded outer border; do not repeat that border.
 - The pause logo must call vanilla `Button.renderWidget` and suppress only its text; a custom flat fill
   bypasses the active pack's button sprites. The shared logo texture and settings controls are unchanged.
 - Equipment's outer rectangle includes tabs. The box starts at `EquipmentTab.FRAME_TOP`; reserve the
