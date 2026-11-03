@@ -87,3 +87,6 @@ config="${mod_id}.curios.mixins.json"
 
 [[mixins]]
     config="evileye_client.dank.mixins.json"
+
+[[mixins]]
+config="evileye_client.interstellaris.mixins.json"

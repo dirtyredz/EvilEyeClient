@@ -24,9 +24,10 @@ public final class TweaksSettingsBridge {
             InterModComms.sendTo("evileye_tweaks","settings_sink_v1",()->(Consumer<Map<String,Object>>)TweaksSettingsBridge::accept);
     }
     @SuppressWarnings("unchecked")
-    public static void process(InterModProcessEvent event){
-        event.getIMCStream().filter(m->m.senderModId().equals("evileye_tweaks")&&m.method().equals("settings_send_v1"))
-            .forEach(m->{if(m.messageSupplier().get() instanceof Function<?,?> f)send=(Function<Map<String,Object>,Boolean>)f;});
+    public static boolean accept(String method, Object value){
+        if (!method.equals("settings_send_v1") || !(value instanceof Function<?,?> f)) return false;
+        send=(Function<Map<String,Object>,Boolean>)f;
+        return true;
     }
     public static void open(){
         if(!send.apply(Map.of("kind","catalog","request",++nextRequest)))status="Server settings unavailable: compatible Tweaks service required";

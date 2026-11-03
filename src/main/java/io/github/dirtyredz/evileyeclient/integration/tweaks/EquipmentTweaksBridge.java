@@ -49,7 +49,7 @@ public final class EquipmentTweaksBridge {
         InterModComms.getMessages(EvilEyeClient.MOD_ID).forEach(message -> {
             if (!message.senderModId().equals(TweaksBridge.TWEAKS)) return;
             Object value = message.messageSupplier().get();
-            if (RefillTweaksBridge.accept(message.method(), value) || TransferTweaksBridge.accept(message.method(), value) || SortTweaksBridge.accept(message.method(), value)) return;
+            if (TweaksSettingsBridge.accept(message.method(), value) || RefillTweaksBridge.accept(message.method(), value) || TransferTweaksBridge.accept(message.method(), value) || SortTweaksBridge.accept(message.method(), value)) return;
             boolean accepted = switch (message.method()) {
                 case DESCRIPTION -> value instanceof Function<?, ?> f && set(() -> description = (Function<AbstractContainerMenu, CompoundTag>) f);
                 case OPEN -> value instanceof BooleanSupplier s && set(() -> open = s);

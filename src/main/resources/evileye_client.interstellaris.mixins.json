@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dirtyredz.evileyeclient.integration.interstellaris.mixin",
+  "plugin": "io.github.dirtyredz.evileyeclient.integration.interstellaris.InterstellarisMixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ShipGravityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

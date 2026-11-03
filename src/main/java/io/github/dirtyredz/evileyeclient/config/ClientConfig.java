@@ -48,6 +48,9 @@ public final class ClientConfig {
     private static final AdvancementsSection ADVANCEMENTS;
     private static final GesturesSection GESTURES;
     private static final MagnetSection MAGNET;
+    private static final FpsSection FPS;
+    private static volatile io.github.dirtyredz.evileyeclient.hud.fps.FpsSettings fps=io.github.dirtyredz.evileyeclient.hud.fps.FpsSettings.DEFAULT;
+    public static io.github.dirtyredz.evileyeclient.hud.fps.FpsSettings fps(){return fps;}
     private static final EquipmentSection EQUIPMENT;
     private static final CosmeticArmorSection COSMETIC_ARMOR;
 
@@ -82,6 +85,7 @@ public final class ClientConfig {
         ADVANCEMENTS = new AdvancementsSection(builder);
         GESTURES = new GesturesSection(builder);
         MAGNET = new MagnetSection(builder);
+        FPS = new FpsSection(builder);
         EQUIPMENT = new EquipmentSection(builder);
         COSMETIC_ARMOR = new CosmeticArmorSection(builder);
         SPEC = builder.build();
@@ -176,6 +180,7 @@ public final class ClientConfig {
             advancements = ADVANCEMENTS.read();
             gestures = GESTURES.read();
             magnet = MAGNET.read();
+            fps = FPS.read();
             equipment = EQUIPMENT.read();
             cosmeticArmor = COSMETIC_ARMOR.read();
         }

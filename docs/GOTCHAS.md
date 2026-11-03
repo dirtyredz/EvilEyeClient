@@ -108,3 +108,12 @@ Use ConfigValue.getRaw() only for editable stored values; get() may intentionall
 If both a settings save and its rollback fail, the editor rereads and validates the owned config file before publishing reconciled snapshots. If disk state cannot be established, editing becomes read-only and the failure is explicit; it never reports a successful commit.
 
 - **Saved effects settings are preserved.** 0.6.1 changes the inventory-effect default to left, not an existing screenSideRight value. A saved right-side widget overlapping the rail hides the rail; change effects.inventory.screenSideRight to false in settings. Rail fallback is hide, never overlap or automatic side switching.
+
+## Stable feedback
+
+- IMC streams consume rejected messages too: keep exactly one incoming dispatcher. A downstream Stream.filter
+  is not a queue filter. Mixed-queue tests exercise FML's consuming queue, not only accept functions.
+- Interstellaris 0.6.1 orientation dereferences a null Ponder scene-camera entity. Guard orientation at HEAD,
+  never disable ship tilt globally. Audit the exact descriptor after upstream updates.
+- Pause render checks must retain an entry after an initially crowded init. Never log or exhaustively search
+  unchanged fully occupied layouts every frame. No physical placement exists in a fully covered GUI.

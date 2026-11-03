@@ -182,3 +182,17 @@ changes only the auto-sort argument to DankInventory.setDirty on the Minecraft c
 It prevents intermediate client slot writes from moving other slots before their packets arrive.
 The integrated server runs on a different thread and retains native auto-sort. No predicted item
 moves, replacement payloads or synthetic resync clicks are introduced.
+
+## Stable feedback integration
+
+One `InterModProcessEvent` listener drains Client IMC: EquipmentTweaksBridge validates the Tweaks sender,
+evaluates each supplier once, then dispatches equipment, refill, transfer, sort and `settings_send_v1`.
+TweaksSettingsBridge remains an enqueue producer of `settings_sink_v1`, and an accept-style recipient.
+
+FPS is a self-contained HUD layer with a bounded 60-sample window and pure formatting/position/visibility
+policy. Settings use the ordinary discovered local spec and Apply flow. The Interstellaris client-only
+Pseudo mixin cancels only `orientation(Entity,float)` for a null entity, returning its existing null sentinel.
+
+Pause layout tries normal candidates then every compact position. The entry is always registered at init,
+but inert if no rectangle fits. Bounds changes retry placement. A GUI with no free 20x20 region cannot
+safely show another button without moving or covering someone else's controls; it remains logged/inert.

@@ -118,3 +118,10 @@ ActionRail and ActionRailLayout own unified action widgets and exact viewer excl
 `tools/settings/SettingsPreview.java` renders headless Java2D review PNGs using the shipped SettingsLayout rectangles and row geometry. It is a layout preview, not an in-game capture.
 
 `tools/actionrail/ActionRailPreview.java` renders a headless chest illustration using the shipped rail geometry; it is not an in-game capture.
+
+## Stable feedback (0.8.0)
+
+- `hud/fps/` owns the optional FPS layer, immutable settings and bounded sample/format/position math; `config/FpsSection` feeds the discovered settings catalog.
+- `integration/interstellaris/` owns the loader gate and null-camera policy; its exclusive `mixin/` package guards ShipGravity orientation.
+- `integration/tweaks/EquipmentTweaksBridge` is the sole incoming IMC lifecycle consumer, including remote settings.
+- `screens/settings/SettingsScreens` records pause diagnostics and keeps an inert entry registered until collision-free placement is possible.

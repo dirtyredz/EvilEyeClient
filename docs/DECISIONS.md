@@ -185,3 +185,10 @@ Use original vanilla-rendered widgets, not Modern UI lifecycle classes or assets
 ## 2026-11-02 - One inventory action rail (0.6.1)
 
 Owner decision: move-all, sort and trash share one outside-panel column; operator actions remain in the sidebar. Remove Dank-specific offsets entirely. Use a configurable side with a hide fallback when there is insufficient room or a collision, avoiding an unexpected jump onto left-side effects. Defaults move inventory effects left without rewriting saved configs. Sort targets described storage first, then main inventory; the existing middle-click target behavior is unchanged. Trash availability follows the command tree, independently of sidebar configuration.
+
+## 2026-11-02 - Stable feedback batch (0.8.0)
+
+Use one incoming IMC dispatcher to preserve independent contracts. The optional Interstellaris guard only
+returns no orientation for entity-less cameras; no upstream pin is changed. FPS defaults off and uses vanilla
+FPS samples, with explicit optional minimum/average fields. Pause fallback searches all compact positions
+rather than covering vanilla widgets; a fully occupied GUI retains an inert entry and diagnostics.

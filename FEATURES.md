@@ -269,3 +269,14 @@ Client settings are local. Updated Tweaks supplies authoritative Tweaks/Essentia
 One column outside the panel, with 18-pixel buttons and 2-pixel gaps: move-all to player, move-all to storage, sort, trash. Unsupported actions close up. Sort uses the owned key action's ordering and submission, targeting storage when described, otherwise main inventory. Transfer and sort retain their separate switches, denylist and server capability gates. Trash follows the server command tree independently of the operator sidebar. Creative catalog tabs have no rail. Carried stacks, quick-crafting and equipment modals hide it.
 
 [actionRail] provides enabled, side (RIGHT default or LEFT), offsetX (extra outward distance) and offsetY (downward from panel top); all are in the settings catalog with descriptions. The rail hides as a whole if clipped or overlapping active slots, visible widgets, effects or sidebar reservations. No automatic side switching, no per-screen offsets and no edits to other mods' buttons. EMI/JEI receive its exact bounding rectangle, including gaps. Inventory effects default left; saved settings are preserved.
+
+## FPS display (0.8.0)
+
+The optional FPS HUD defaults off. The FPS settings tab provides enabled, corner, horizontal/vertical inset,
+minimum and average. Min/average use up to 60 one-second FPS samples while visible; this is not a frame-time
+percentile. F1, F3 and absence of a player suppress drawing. Samples reset on world changes.
+
+Stable compatibility: incoming remote settings now share the equipment IMC dispatcher. Interstellaris's
+null-entity scene cameras return no custom ship orientation, preserving normal entity camera tilt.
+Pause init logs its class, GUI size/scale, widgets, candidate rejection reasons and placement. A compact
+exhaustive fallback finds any available 20x20 gap and a registered inert entry can appear when space frees.

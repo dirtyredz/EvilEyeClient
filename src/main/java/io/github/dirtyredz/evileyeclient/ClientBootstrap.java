@@ -92,7 +92,6 @@ final class ClientBootstrap {
         // act from their mixins before mods load, so they need no registration.
         io.github.dirtyredz.evileyeclient.screens.settings.SettingsScreens.register(container);
         modBus.addListener(InterModEnqueueEvent.class, io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksSettingsBridge::enqueue);
-        modBus.addListener(InterModProcessEvent.class, io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksSettingsBridge::process);
         AdvancementScreens.register();
         ControlsScreens.register();
         MouseGestures.register();
@@ -123,5 +122,6 @@ final class ClientBootstrap {
         FoodHud.registerLayers(event);
         PickupHud.registerLayer(event);
         MagnetHud.registerLayer(event);
+        io.github.dirtyredz.evileyeclient.hud.fps.FpsHud.registerLayer(event);
     }
 }
