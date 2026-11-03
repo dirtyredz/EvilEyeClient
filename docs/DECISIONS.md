@@ -1,5 +1,16 @@
 # Decisions
 
+## 2026-11-03 - Client 0.10 owner play-test polish
+
+Use vanilla `Button` rendering beneath the pause eye so CozyUI and other active themes provide its frame,
+hover and focus states. Keep its position and the settings screen unchanged. Equipment tabs instead use
+the existing panel colors with an open selected join, occupying the existing top strip so outer reservations
+remain stable. Hide every menu slot on Attributes & Effects and dedicate the body to two paged columns.
+Every active MobEffect is listed, including Iron's Spells buffs and effects hidden from HUD widgets; use
+the game's MobEffect atlas manager for icons. Remaining time is minutes/seconds even past an hour, with
+infinity reserved for an infinite effect. Attributes remain client-known values. No optional API or Tweaks
+contract change is needed. Owner acceptance is visual in-game; the agent runs the headless fast gate.
+
 ## 2026-11-02 - Client 0.9 readable settings and equipment tabs
 
 The owner's Sodium screenshot is the visual reference: wide search, provider/section sidebar, dark flat

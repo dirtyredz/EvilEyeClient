@@ -8,10 +8,15 @@ settings screen. FPS and other choices use string-backed config values compatibl
 
 Settings have global search, discovered provider/section navigation, cycling choices, checkboxes, editable
 numbers and lists, hover descriptions, and draft-aware Apply/Undo/Done. Background blur runs before text.
-Equipment has Equipment, Cosmetics and Attributes & Effects tabs. Curios slots grow across a grid, then
+Equipment has Equipment, Cosmetics and Attributes & Effects tabs attached above the frame (0.10.0).
+The selected tab joins the box; other tabs sit lower. Curios slots grow across a grid, then
 down, with pages only beyond available screen space; at 640x360 up to 270 curios fit on one page before
 sidebar reservations. Cosmetics owns the existing Visibility editor. Information includes client-known
-registered attributes and all active mob effects, including modded effects and their remaining times.
+registered attributes and all active mob effects in separate columns. The information tab hides every menu
+slot and uses the former inventory area for content. Effects include modded buffs and effects hidden from
+the HUD, with their MobEffect atlas icons, localized names, numeric levels and live `mm:ss` timers (`∞`
+only for infinite effects). Overflow uses page buttons; a shorter column stays on its last page.
+Hover reveals full names/values. The pause eye uses the same themed vanilla button frame as pause controls.
 
 ## Placement assistance (0.7.0, replaces Pro Placer)
 
@@ -222,25 +227,23 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 
 ## Equipment panel (`inventory/equipment/`, replaces Curios's screen and Cosmetic Armor Reworked's menu)
 
-- The Curios key (G, unchanged binding) and the inventory's Curios button open one panel instead of Curios's screen:
-  equipped curios left, real armour beside the player model, four cosmetic armour slots on the right, curio
-  cosmetics beyond them, a 2x2 crafting grid, inventory, hotbar and offhand below. E still opens the vanilla
-  inventory (survival and creative) with its sidebar. Both curio layers and both armour columns are live at once;
-  there is no editing-layer switch.
+- The Curios key (G, unchanged binding) and the inventory's Curios button open one tabbed panel instead of
+  Curios's screen. Equipment shows real armour and curios; Cosmetics shows cosmetic armour and curios with
+  the Visibility editor. Both retain the player preview, 2x2 crafting grid, inventory, hotbar and offhand.
+  Attributes & Effects hides all menu slots. E still opens the vanilla inventory with its sidebar.
 - Needs Evil Eye Tweaks 0.7.0+ on the server and the client; `[equipment] enabled` (default true). Without them, with
   a window too small for the panel (a chat line explains the GUI scale once) or with the setting off, Curios
   opens its own screen as before.
-- Sizes: 304x224, or 304x196 compact when the window is short; at 320x240 with a configured two-row sidebar the
-  compact panel sits at (8,42). It keeps clear of the sidebar buttons.
-- Curios are grouped by their real identifier, one group per row start, in Curios's own order. The 4-row viewport
-  scrolls with the wheel over a grid or gutter, or by clicking and dragging the gutter. Wheel over a slot still
+- The panel starts at 340x236 including the top tabs and grows with the curio count within screen bounds,
+  keeping clear of sidebar reservations. At 320x240 it falls back to Curios. Curios follow the described
+  order across growing columns/rows and use page buttons for overflow. Wheel over a visible slot still
   moves items (gestures).
 - Visibility... button opens an in-panel editor: per armour position Show equipment / Show skin (skin hides
   both real and cosmetic), the local choice "This client shows Cosmetics / Real equipment", and per curio type
   Shown / Hidden / Mixed (expandable to single slots; "Always shown" where Curios forbids toggling). It sends the
   full desired state once; the server validates it.
 - Sidebar buttons stay visible; the status-effect HUD widgets stay on the HUD while the panel is open. Quick-move,
-  drag and wheel gestures work on the panel; slots scrolled out of view never receive input, and equipment slots are
+  drag and wheel gestures work on the panel; slots on inactive tabs/pages never receive input, and equipment slots are
   never automatic targets unless hovered.
 - EMI's "+" fills the 2x2 grid from the inventory and hotbar and refuses larger recipes. Known gap: JEI recipe
   transfer is not implemented for the panel (EMI is the pack's viewer).

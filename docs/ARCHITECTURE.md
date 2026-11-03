@@ -1,12 +1,20 @@
 # Architecture
 
-## Client 0.9 presentation
+## Client 0.10 presentation
 
 The equipment tab changes only slot coordinates and the `EquipmentView` on-screen mask; menu indices,
 crafting ranges, IMC requests and authoritative visibility remain unchanged. `EquipmentGridLayout` grows
 within GUI bounds and tests reservations before placement. Inactive tab/page slots move off-panel and
 tab/page changes clear drag state. The info adapter uses registered attributes present on the player and
 active `MobEffectInstance`s; server-only values unavailable to the client cannot be inferred.
+
+The existing outer bounds include a 24-pixel top tab strip; the frame begins beneath it with an open join
+under the selected tab. Placement, viewer exclusions and click-outside bounds continue to include tabs.
+Information has no visible menu slots: `EquipmentGridLayout.fixed` returns null and relocation moves all
+slots off-panel. `EquipmentInfoLayout` divides the usable height between separate attribute/effect columns,
+reserving a footer for page controls. A shared page selects each column's page, clamped independently when
+one is shorter. The screen refreshes information each client tick; effect instances supply live durations
+and `MobEffectTextureManager` supplies icons without optional-mod dependencies or HUD filtering.
 
 Settings composition completes `Screen.renderBackground` before drawing panels, text or renderables.
 It must not call `Screen.render` afterward, because that applies blur again. List and choice modals use
@@ -107,11 +115,10 @@ accepts; this mod owns only how it looks and where input goes. The server menu h
 armour, 50+ curio pairs), so `EquipmentScreen` is an `AbstractContainerScreen` that, from the menu
 description Tweaks supplies (`EquipmentDescription`: ordered curio ids, names, render-toggle capability), moves
 each slot to its panel position through `SlotPositionAccess`. All clicks are ordinary container clicks. Curio
-slots outside the 4-row viewport are moved off the panel (`EquipmentViewport` decides pairing, grouping and
-scroll), which is why hidden slots receive no input. `EquipmentView` publishes bounds, per-index kinds and
-modal state so the sidebar, gestures and effects can step aside. `EquipmentLayout` is the only geometry
-(304x224, or 304x196 compact when the window is short; it keeps clear of the sidebar's `reservations`
-and when nothing fits, Curios's own screen opens instead). The Visibility editor
+slots on inactive tabs/pages are moved off the panel, which is why hidden slots receive no input.
+`EquipmentView` publishes bounds, per-index kinds and modal state so the sidebar, gestures and effects can
+step aside. `EquipmentGridLayout` owns the growing slot grid (minimum 340x236 including tabs); it keeps
+clear of the sidebar's reservations and falls back to Curios when nothing fits. The Visibility editor
 is an in-panel modal; it builds the full desired state (armour Show equipment / Show skin, the client-local
 "Cosmetics / Real equipment" choice, per-curio-type render flags) and sends it once through the visibility
 callback, never slot by slot.

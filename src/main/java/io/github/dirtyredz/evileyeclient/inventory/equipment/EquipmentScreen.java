@@ -86,18 +86,17 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         info.refresh(minecraft.player);
         page=Math.clamp(page,0,pageCount()-1);
         for(var choice:EquipmentTab.values()){
-            Rect r=choice.bounds(imageWidth);
-            var button=Button.builder(Component.literal(choice.label),b->{tab=choice;page=0;closeEditor();rebuildWidgets();})
-                .bounds(leftPos+r.x(),topPos+r.y(),r.width(),r.height()).build();
-            button.active=tab!=choice;addRenderableWidget(button);
+            addRenderableWidget(new EquipmentTabButton(leftPos,topPos,imageWidth,choice,tab==choice,()->{
+                if(tab!=choice){tab=choice;page=0;closeEditor();rebuildWidgets();}
+            }));
         }
         if(tab==EquipmentTab.COSMETICS)addRenderableWidget(Button.builder(Component.literal("Visibility"),b->openEditor())
             .bounds(leftPos+8,topPos+32,84,18).build());
         if(pageCount()>1){
             addRenderableWidget(Button.builder(Component.literal("<"),b->{page=Math.max(0,page-1);relocate();})
-                .bounds(leftPos+imageWidth-94,topPos+32,20,18).build());
+                .bounds(leftPos+imageWidth-94,topPos+pageControlY(),20,18).build());
             addRenderableWidget(Button.builder(Component.literal(">"),b->{page=Math.min(pageCount()-1,page+1);relocate();})
-                .bounds(leftPos+imageWidth-28,topPos+32,20,18).build());
+                .bounds(leftPos+imageWidth-28,topPos+pageControlY(),20,18).build());
         }
         if (editor != null) {
             openEditor();
@@ -140,6 +139,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     }
 
     private int pageCount(){return tab==EquipmentTab.INFO?info.pages(imageHeight):grid.pages(shownCurios.size());}
+    private int pageControlY(){return tab==EquipmentTab.INFO?imageHeight-24:32;}
     private Rect fixedRect(int i){return grid.fixed(i,tab);}
 
     private static void move(Slot slot, Rect frame) {
@@ -195,11 +195,13 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             }
             return;
         }
-        if (++ticks % 10 == 0) {
+        if (tab==EquipmentTab.INFO) {
             int previousPages=pageCount();
             info.refresh(minecraft.player);
             page=Math.min(page,pageCount()-1);
             if(previousPages!=pageCount())rebuildWidgets();
+        }
+        if (++ticks % 10 == 0) {
             EquipmentDescription next = EquipmentDescription.read(EquipmentTweaksBridge.describe(menu));
             if (next != null) {
                 description = next;
@@ -231,8 +233,15 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     }
 
     @Override protected void renderBg(GuiGraphics g,float partialTick,int mouseX,int mouseY){
-        g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xf01b2428);
-        g.renderOutline(leftPos,topPos,imageWidth,imageHeight,0xff8bc7bd);
+        int frameTop=topPos+EquipmentTab.FRAME_TOP;
+        g.fill(leftPos,frameTop,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.PANEL);
+        // Leave the selected tab's join open; the rest of the top edge remains visible.
+        Rect selected=tab.bounds(imageWidth);
+        g.fill(leftPos,frameTop,leftPos+selected.x()+1,frameTop+1,EquipmentTabButton.BORDER);
+        g.fill(leftPos+selected.right()-1,frameTop,leftPos+imageWidth,frameTop+1,EquipmentTabButton.BORDER);
+        g.fill(leftPos,frameTop,leftPos+1,topPos+imageHeight,EquipmentTabButton.BORDER);
+        g.fill(leftPos+imageWidth-1,frameTop,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.BORDER);
+        g.fill(leftPos,topPos+imageHeight-1,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.BORDER);
         for(int i=0;i<Math.min(50,menu.slots.size());i++){
             Rect r=fixedRect(i);if(r!=null)EquipmentPainter.slot(g,leftPos,topPos,r);
         }
@@ -244,8 +253,8 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
                 frame(g,shownCurios.get(i).menuIndex(),grid.cell(i-page*grid.capacity()));
             g.drawString(font,tab==EquipmentTab.COSMETICS?"Cosmetic curios":"Equipped curios",leftPos+104,topPos+38,0xffb1eee1,false);
         }
-        if(pageCount()>1)g.drawCenteredString(font,(page+1)+" / "+pageCount(),leftPos+imageWidth-51,topPos+37,0xffffffff);
-        g.drawString(font,"Inventory",leftPos+112,topPos+imageHeight-94,0xffb1eee1,false);
+        if(pageCount()>1)g.drawCenteredString(font,(page+1)+" / "+pageCount(),leftPos+imageWidth-51,topPos+pageControlY()+5,0xffffffff);
+        if(tab!=EquipmentTab.INFO)g.drawString(font,"Inventory",leftPos+112,topPos+imageHeight-94,0xffb1eee1,false);
     }
 
     private void frame(GuiGraphics g, int menuIndex, Rect r) {

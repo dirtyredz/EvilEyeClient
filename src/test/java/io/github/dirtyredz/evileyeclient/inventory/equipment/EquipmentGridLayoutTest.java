@@ -37,8 +37,15 @@ class EquipmentGridLayoutTest {
     @Test void valuesAndEffectDurationsRemainReadable(){
         assertEquals("20",EquipmentInfoFormat.attribute(20));assertEquals("0.1",EquipmentInfoFormat.attribute(.1));
         assertEquals("-1.125",EquipmentInfoFormat.attribute(-1.125));
-        assertEquals("∞",EquipmentInfoFormat.duration(-1));assertEquals("0:01",EquipmentInfoFormat.duration(1));
-        assertEquals("1:00:00",EquipmentInfoFormat.duration(72000));
-        assertEquals("Spell 3 · 1:00",EquipmentInfoFormat.effect("Spell",2,1200));
+        assertEquals("∞",EquipmentInfoFormat.duration(-1));assertEquals("00:01",EquipmentInfoFormat.duration(1));
+        assertEquals("60:00",EquipmentInfoFormat.duration(72000));
+        assertEquals("00:00",EquipmentInfoFormat.duration(0));
+        assertEquals("01:00",EquipmentInfoFormat.duration(1200));
+        assertEquals("1789569:43",EquipmentInfoFormat.duration(Integer.MAX_VALUE));
+        assertEquals("Spell 3 · 01:00",EquipmentInfoFormat.effect("Spell",2,1200));
+    }
+    @Test void informationTabHidesEveryMenuSlot(){
+        var g=EquipmentGridLayout.of(640,360,40);
+        for(int i=0;i<100;i++)assertNull(g.fixed(i,EquipmentTab.INFO),"slot "+i);
     }
 }

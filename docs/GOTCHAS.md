@@ -1,5 +1,16 @@
 # Gotchas
 
+## Client 0.10 UI
+
+- The pause logo must call vanilla `Button.renderWidget` and suppress only its text; a custom flat fill
+  bypasses the active pack's button sprites. The shared logo texture and settings controls are unchanged.
+- Equipment's outer rectangle includes tabs. The box starts at `EquipmentTab.FRAME_TOP`; reserve the
+  complete rectangle for sidebars/viewers and click-outside handling. Do not move only the drawn tabs
+  outside the interaction bounds (a carried-stack click could otherwise drop an item).
+- Attributes & Effects hides all slots through the existing off-panel/view-mask path. Its MobEffect list
+  deliberately does not apply HUD icon/visibility filters. Effects refresh each client tick, while the
+  remaining duration is read from the live instance. Non-MobEffect spell mechanics remain unavailable.
+
 ## Client 0.9 UI
 
 - NeoForge 1.21.1 `Screen.render` calls `renderBackground`, including blur. Never draw labels and then call

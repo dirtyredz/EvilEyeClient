@@ -17,6 +17,7 @@ public record EquipmentGridLayout(int width,int height,int columns,int rows) {
     public int pages(int count){return Math.max(1,(count+capacity()-1)/capacity());}
     public Rect cell(int index){return new Rect(104+(index%columns)*18,54+(index/columns)*18,18,18);}
     public Rect fixed(int index,EquipmentTab tab){
+        if(tab==EquipmentTab.INFO)return null;
         if(index==0)return new Rect(50,height-65,18,18);
         if(index<5)return new Rect(8+(index-1)%2*18,height-74+(index-1)/2*18,18,18);
         if(index<9)return tab==EquipmentTab.EQUIPMENT?new Rect(8,54+(index-5)*18,18,18):null;
