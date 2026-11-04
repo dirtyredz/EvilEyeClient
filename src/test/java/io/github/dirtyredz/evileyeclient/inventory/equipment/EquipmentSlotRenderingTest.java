@@ -1,5 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPainter;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;

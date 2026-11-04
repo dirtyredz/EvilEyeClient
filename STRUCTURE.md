@@ -1,73 +1,81 @@
 # STRUCTURE - Evil Eye Client
 
-## Client 0.10 presentation
-
-- `inventory/equipment/EquipmentPainter.slot` is the shared background path for fixed and curio slots;
-  it samples the active vanilla inventory texture, without bundling a slot asset.
-- `inventory/equipment/slotgrid/SlotGroup` (pure cell parity, outline rects, curio split), `SlotGroupArt` + `Blit` + `PixelMask`
-  (pure texture-source decisions) and `SlotGroupPainter` (issues the blits) draw every slot group; `EquipmentGridLayout.fixedGroups/curioGroups` choose the groups.
-- `inventory/equipment/EquipmentTab`, `EquipmentGridLayout`, `EquipmentInfoLayout`, `EquipmentInfoFormat`
-  own pure tab bounds, growing slot grids, information columns/pages/hit testing and formatting.
-  `EquipmentTabButton` draws attached tabs in the panel's style. `EquipmentInfoPanel` reads attributes and
-  live effects and draws their MobEffect atlas sprites. `EquipmentScreen` keeps the existing menu, IMC,
-  visibility and viewer seams, hiding every menu slot on the information tab.
-- `screens/settings/widgets/ProviderSidebar`, `CycleControl`, `ResetControl`, `LogoButton` own navigation and
-  compact controls; `layout/SidebarLayout` owns sidebar hit boxes. Search remains in `model/SettingsSearch`.
-- `config/StringChoice` stores enum names as validated strings and supplies choice metadata to `SpecCatalog`.
-  `tools/textures/GenerateTextures.java` generates the shared pause/mod-list eye logo.
-  The pause-only `LogoButton` extends vanilla `Button` so its frame follows the active resource pack.
+Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 <!-- Last full review: never -->
 
-Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
 ## Layout
 
-- `src/main/java/io/github/dirtyredz/evileyeclient/placement/` — pure settings, target geometry and sequence policy; common read-only PlacementRay; client reach-around, placement/breaking controllers and input lifetime
-- `src/main/java/io/github/dirtyredz/evileyeclient/placement/mixin/` — two client-only repeat-delay accessors
-- `src/main/java/io/github/dirtyredz/evileyeclient/config/PlacementSection.java` — four described placement settings; matching pure and GameTests under the test source sets' `placement/`
+Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` below).
 
-- `src/main/java/io/github/dirtyredz/evileyeclient/` — mod entry (`EvilEyeClient`) and client registration (`ClientBootstrap`); no feature logic
-- `src/main/java/io/github/dirtyredz/evileyeclient/config/` — the client config spec, one section class per feature, colour parsing
-- `src/main/java/io/github/dirtyredz/evileyeclient/warnings/` — experimental-warning settings
-- `src/main/java/io/github/dirtyredz/evileyeclient/warnings/mixin/` — create-world and open-world prompt seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/` — grouping parent for the in-game status displays below; no code of its own
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/pickup/` — pick-up log model, layout, sources, text and HUD layer
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/pickup/render/` — entry sprites and the fade buffer
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/pickup/mixin/` — take-packet seam; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/effects/` — effect widget settings, grid layout, arrangement cache, renderer, HUD and screen handlers
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/effects/mixin/` — menu-type accessor; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/health/` — heart palettes, layout and the health layer
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/health/atlas/` — GUI atlas source deriving tinted hearts; pixel tint math
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/magnet/` — Electromagnet charge widget: pick and layout (pure), scanner, HUD layer, settings
-- `src/main/java/io/github/dirtyredz/evileyeclient/hud/food/` — food math, held-food query, HUD layers, tooltips, F3 line, server snapshot state
-- `src/main/java/io/github/dirtyredz/evileyeclient/tooltips/enchantments/` — description keys, lookup cache, settings
-- `src/main/java/io/github/dirtyredz/evileyeclient/tooltips/enchantments/mixin/` — tooltip seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/screens/advancements/` — full-size advancements screen, tabs, widgets, tooltip, painters, settings
-- `src/main/java/io/github/dirtyredz/evileyeclient/screens/advancements/layout/` — pure window, tab, criteria, line and scroll math
-- `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/` — searchable Key Binds screen, binding index, query and filter (pure), free-keys list
-- `src/main/java/io/github/dirtyredz/evileyeclient/screens/controls/mixin/` — Key Binds screen and entry accessors; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/` — equipment panel: screen over Tweaks' menu, view, pure layout/viewport/interaction policy, painter, scroll controls, Visibility editor, menu description, EMI transfer layout
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/mixin/` — slot position accessor; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/cosmeticarmor/` — cosmetic armour display: per-player state, render policy (pure), render scope, glue, settings
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/cosmeticarmor/mixin/` — player renderer wraps; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/` — mouse drag and wheel gestures: pure policy, drag and wheel planning, the screen adapter
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/recipebook/` — recipe-book button hiding and its setting
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/inventory/sidebar/` — inventory sidebar buttons: button commands and grid placement (pure), settings, widget, screen adapter
-- `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/` — first-install key, options and server-list defaults (pure key rules plus the applier)
-- `src/main/java/io/github/dirtyredz/evileyeclient/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/` — resource-pack policy (pure parser) and its application
-- `src/main/java/io/github/dirtyredz/evileyeclient/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
-- `src/main/java/io/github/dirtyredz/evileyeclient/integration/` — loader-gated adapters: `tweaks/` (inter-mod hand-off: pick-up, food, equipment, cosmetic armour), `jei/`, `emi/` (exclusion areas, equipment recipe fill; `emi/mixin/` JEI-bridge slot lookup), `enderio/` (Ender IO screen z-leak guard), `professions/` (JEI villager category), `thirst/` (Thirst Was Taken overlays), `curios/` (Curios slot stacks for the magnet widget; equipment-panel entry routing, below)
-- `src/main/java/io/github/dirtyredz/evileyeclient/integration/curios/` — entry routing from Curios's key and inventory button to the equipment panel; names no Curios type
-- `src/main/java/io/github/dirtyredz/evileyeclient/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
+- `…/` — mod entry (`EvilEyeClient`) and client registration (`ClientBootstrap`); no feature logic
+- `…/config/` — the client config spec (`ClientConfig`), colour parsing, `StringChoice` (enum names stored as validated strings, choice metadata for the settings catalog) and `SmallSections`
+- `…/config/sections/` — one `*Section` class per large feature, each building its spec leaves and reading an immutable settings snapshot
+- `…/warnings/` — experimental-warning settings
+- `…/warnings/mixin/` — create-world and open-world prompt seams; nothing else may live here
+- `…/placement/` — pure settings, target geometry and sequence policy; common read-only PlacementRay; client reach-around, placement/breaking controllers and input lifetime
+- `…/placement/mixin/` — two client-only repeat-delay accessors
+- `…/hud/` — in-game status displays; its only code is the shared `ScreenCorner` (corner-to-edge math for every overlay that grows from a screen corner)
+- `…/hud/pickup/` — pick-up log model, layout, sources, text, presentation policy and HUD layer
+- `…/hud/pickup/render/` — entry sprites and the fade buffer
+- `…/hud/pickup/mixin/` — take-packet seam; nothing else may live here
+- `…/hud/effects/` — effect widget settings, grid layout, arrangement cache, renderer, HUD and screen handlers
+- `…/hud/effects/mixin/` — menu-type accessor; nothing else may live here
+- `…/hud/health/` — heart palettes, layout and the health layer
+- `…/hud/health/atlas/` — GUI atlas source deriving tinted hearts; pixel tint math
+- `…/hud/magnet/` — Electromagnet charge widget: pick and layout (pure), scanner, HUD layer, settings
+- `…/hud/food/` — food math, held-food query, HUD layers, tooltips, F3 line, server snapshot state
+- `…/hud/fps/` — optional FPS layer, immutable settings, bounded sample/format/position math
+- `…/tooltips/enchantments/` — description keys, lookup cache, settings
+- `…/tooltips/enchantments/mixin/` — tooltip seams; nothing else may live here
+- `…/screens/advancements/` — full-size advancements screen, tabs, widgets, tooltip, painters, settings
+- `…/screens/advancements/layout/` — pure window, tab, criteria, line and scroll math
+- `…/screens/controls/` — searchable Key Binds screen, binding index, query and filter (pure), free-keys list
+- `…/screens/controls/mixin/` — Key Binds screen and entry accessors; nothing else may live here
+- `…/screens/settings/` — the settings screen composition and the collision-safe pause entry (`SettingsScreens` records diagnostics and keeps an inert entry until placement is collision-free)
+- `…/screens/settings/catalog/` — discovers spec leaves and authored labels
+- `…/screens/settings/layout/` — responsive rectangles, sidebar hit boxes, pause-button placement, numeric conversion (pure)
+- `…/screens/settings/local/` — batched saves of the local Client config
+- `…/screens/settings/model/` — drafts, validation, conflicts and global search
+- `…/screens/settings/render/` — original panels, colour swatches and descriptions
+- `…/screens/settings/widgets/` — navigation, compact controls, ordered lists, the pause-only `LogoButton`
+- `…/inventory/equipment/` — equipment panel: `EquipmentScreen` over Tweaks' menu, `EquipmentView` (what other features may read about the open panel), `EquipmentEntry`, `EquipmentSettings`
+- `…/inventory/equipment/info/` — attributes and effects tab: panel (reads attributes and live effects), column/page layout and formatting
+- `…/inventory/equipment/layout/` — pure panel geometry: layout, growing slot grid, tabs, curio viewport and scroll controls, EMI recipe-transfer layout
+- `…/inventory/equipment/menu/` — everything about Tweaks' menu: description, slot placement, interaction policy (pure), visibility editor
+- `…/inventory/equipment/paint/` — panel frame and labels, placeholder and inactive-slot painting, attached tab buttons
+- `…/inventory/equipment/slotgrid/` — slot group art: cell parity, outline rects, curio split (pure) and the blits that draw them
+- `…/inventory/equipment/mixin/` — slot position accessor; nothing else may live here
+- `…/inventory/cosmeticarmor/` — cosmetic armour display: per-player state, render policy (pure), render scope, glue, settings
+- `…/inventory/cosmeticarmor/mixin/` — player renderer wraps; nothing else may live here
+- `…/inventory/gestures/` — mouse drag and wheel gestures: pure policy, drag and wheel planning, the screen adapter
+- `…/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
+- `…/inventory/recipebook/` — recipe-book button hiding and its setting
+- `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
+- `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
+- `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
+- `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
+- `…/inventory/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
+- `…/inventory/sorting/` — `SortOrder` (pure facts and comparator), `ComponentOrder`, `CreativeOrderCache`, `InventorySortInput` (key/mouse dispatch), `SortRequestState` (single-use token guard)
+- `…/options/defaults/` — first-install key, options and server-list defaults (pure key rules plus the applier)
+- `…/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
+- `…/options/resourcepacks/` — resource-pack policy (pure parser) and its application
+- `…/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
+- `…/integration/` — loader-gated adapters, one folder per mod below; `tweaks/` is the inter-mod hand-off to Evil Eye Tweaks (pick-up, food, equipment, cosmetic armour, sort, transfer, refill, settings); `emi/` (exclusion areas, equipment recipe fill; `emi/mixin/` JEI-bridge slot lookup), `jei/`, `enderio/` (screen z-leak guard), `professions/` (JEI villager category) and `thirst/` (Thirst Was Taken overlays) hold the rest
+- `…/integration/curios/` — Curios slot stacks for the magnet widget; entry routing from Curios's key and inventory button to the equipment panel (names no Curios type)
+- `…/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
+- `…/integration/dank/` — client sync policy and mixin gate for Dank storage
+- `…/integration/dank/mixin/` — `DankInventoryMixin`, preventing client auto-sort during slot writes; nothing else may live here
+- `…/integration/interstellaris/` — loader gate and null-camera policy
+- `…/integration/interstellaris/mixin/` — ShipGravity orientation guard; nothing else may live here
+- `…/integration/settings/` — exposes only the local CLIENT spec to the settings screen (`OwnedConfigDiscovery`); remote providers arrive through `tweaks/TweaksSettingsBridge`
 - `src/main/resources/` — `META-INF/neoforge.mods.toml`, one mixin config per feature, lang, generated textures, `assets/minecraft/atlases/gui.json`, `assets/appleskin/` (re-skinnable default food sheet)
 - `src/test/java/io/github/dirtyredz/evileyeclient/` — pure JUnit tests mirroring the feature packages
 - `src/gameTest/java/io/github/dirtyredz/evileyeclient/` — dedicated-server GameTests (`GameTestFixtures` at the root, one class per feature); never in the release jar
 - `src/gameTest/resources/` — the `empty` GameTest structure
-- `tools/textures/` — the texture generator (run by hand; output is committed)
+- `tools/textures/` — the texture generator (run by hand; output is committed), including the shared pause/mod-list eye logo
+- `tools/settings/` — `SettingsPreview`: headless Java2D review PNGs using the shipped settings layout rectangles (a layout preview, not an in-game capture)
+- `tools/actionrail/` — `ActionRailPreview`: headless chest illustration using the shipped rail geometry (not an in-game capture)
 - `docs/` — architecture, decisions, gotchas, upstream contracts, release notes
 - `.github/`, `.ci/`, `gradle/`, `gradlew*`, `.gitattributes`, `.gitignore`, `tools/test-world/datapack/` — synced workspace tooling; edit `tools/mod-template/` in the workspace and sync
 
@@ -76,7 +84,8 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 | Component | Files | Responsibility |
 |---|---|---|
 | Bootstrap | `EvilEyeClient`, `ClientBootstrap` | Client-only registration of config, listeners, layers and keys |
-| Config | `config/ClientConfig`, `*Section`, `SmallSections`, `ConfigColors` | Spec, reload, immutable snapshots, generation counter |
+| Config | `config/ClientConfig`, `config/sections/*Section`, `SmallSections`, `ConfigColors`, `StringChoice` | Spec, reload, immutable snapshots, generation counter |
+| Screen corner | `hud/ScreenCorner` (pure) | One corner enum (`TOP_LEFT`… names are config values) with `right()`, `bottom()` and `anchorX/Y`; used by FPS, pick-up log, sidebar and the four magnet corners |
 | Warnings | `warnings/mixin/*` | Skip experimental prompts without touching world data |
 | Pick-up log | `hud/pickup/PickupLog`, `PickupEntry`, `PickupMergeKeys`, `PickupLayout` (pure) | Bounded indexed aggregation and geometry |
 | Pick-up I/O | `hud/pickup/PickupSources`, `mixin/*`, `PickupHud`, `PickupText`, `render/*` | Take packet and receipts in, cached text and faded sprites out |
@@ -85,66 +94,41 @@ Code map. Behaviour: [FEATURES.md](FEATURES.md). Design: [docs/ARCHITECTURE.md](
 | Hearts | `hud/health/HeartLayout` (pure), `HeartSprites`, `HealthHud` | Row/colour stacking, palette sprites, the health layer |
 | Heart atlas | `hud/health/atlas/TintedHeartSource`, `HeartTint` (pure) | Tinted variants of the active pack's hearts at resource load |
 | Magnet HUD | `hud/magnet/MagnetPick`, `MagnetLayout` (pure), `MagnetScanner`, `MagnetHud` | Active Ender IO Electromagnet found by id, `enderio:toggled` and the item energy capability; cached widget |
+| FPS | `hud/fps/FpsMath` (pure), `FpsSettings`, FPS layer | Last 60 one-second samples, formatting and corner position |
 | Food | `hud/food/FoodMath`, `FlashAlpha` (pure), `HeldFood`, `FoodSnapshotState`, `FoodHud`, `FoodTooltips`, `FoodDebugText` | Estimates, previews, overlays, tooltips, F3 |
 | Enchantments | `tooltips/enchantments/DescriptionKeys` (pure), `EnchantmentDescriptions`, mixins | Key convention, cached lookup, tooltip insertion |
 | Advancements | `screens/advancements/AdvancementScreens`, `BigAdvancementsScreen`, `TabContents`, `EntryWidget`, `EntryTooltip`, painters, `layout/*` (pure) | Swap in the full-size screen; incremental layout on advancement updates |
 | Key binds | `screens/controls/ControlsScreens`, `SearchableKeyBindsScreen`, `KeyIndex`, `KeySearchQuery`, `KeyEntryFilter` (pure), `FreeKeysList` | Search, filters, sort, free keys, reset all over vanilla's own entries |
+| Settings screen | `screens/settings/*` (see Layout) | One screen over the local spec and Tweaks' remote providers |
 | Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
 | Recipe-book button | `inventory/recipebook/RecipeBookButton`, `RecipeBookSettings` | Hides the vanilla button on crafting screens (EMI and JEI replace it) |
 | Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
+| Action rail | `inventory/actionrail/*`, `inventory/actions/*`, `inventory/refill/*`, `inventory/sorting/*` | Unified sort/transfer/refill widgets, single-use sort tokens, client sync policy |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
-| Equipment panel | `inventory/equipment/EquipmentScreen`, `EquipmentView`, `EquipmentPainter`, `EquipmentControls`, `EquipmentVisibilityEditor`, `EquipmentDescription`, `EquipmentEntry`, `EquipmentLayout`, `EquipmentViewport`, `EquipmentInteractionPolicy`, `EquipmentRecipeTransferLayout` (pure), `EquipmentSettings` | Presentation over Tweaks' equipment menu: places its slots, draws the panel, routes input, edits visibility |
+| Equipment panel | `inventory/equipment/EquipmentScreen`, `EquipmentView`, `menu/*`, `layout/*`, `info/*`, `paint/*`, `slotgrid/*` | Presentation over Tweaks' equipment menu: `menu/EquipmentSlotPlacer` places its slots, `paint/EquipmentPanelPainter` draws the chrome, the screen routes input |
 | Cosmetic armour display | `inventory/cosmeticarmor/CosmeticArmorState`, `CosmeticArmorRenderPolicy` (pure), `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `CosmeticArmorSettings`, `mixin/PlayerRendererMixin` | Draws own and other players' cosmetic armour by swapping the armour list around the player render |
 | Curios entry | `integration/curios/CuriosEquipmentIntegration`, `mixin/CuriosClientEventHandlerMixin`, `mixin/CuriosButtonMixin` | Replace only Curios's opening request with the panel's, when available |
-| Integrations | `integration/tweaks/TweaksBridge`, `EquipmentTweaksBridge`, `CosmeticArmorTweaksBridge`, `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*` | Optional mods, each loaded only when present |
+| Tweaks hand-off | `integration/tweaks/TweaksBridge` (enqueue and the one receive loop), `EquipmentTweaksBridge`, `CosmeticArmorTweaksBridge`, `SortTweaksBridge`, `TransferTweaksBridge`, `RefillTweaksBridge`, `TweaksSettingsBridge` | Each bridge owns its feature's messages; `TweaksBridge.process` checks the sender, offers each message to every bridge's `accept` and warns on unknown ones |
+| Other integrations | `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*`, `dank/*`, `interstellaris/*` | Optional mods, each loaded only when present |
 
 ## Dependency direction
 
 `mixin` -> feature handlers -> pure layout/math classes -> settings records. Feature packages read
 `config/ClientConfig` snapshots. `hud/food/FoodHud` uses `hud/health/HealthHud` for the coloured health
-preview (one direction only). `integration/*` depends on features, never the
-reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods to Evil Eye Tweaks; `EquipmentTweaksBridge`
-hands it the panel's screen factory and receives its menu description, open request and visibility sender;
-`CosmeticArmorTweaksBridge` hands it the `CosmeticArmorState` sink. The panel reuses `inventory/sidebar`
-reservations; gestures, effects and the sidebar read `EquipmentView`.
+preview (one direction only). `hud/ScreenCorner` is a leaf every overlay package may use. `integration/*`
+depends on features, never the reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods
+to Evil Eye Tweaks; `EquipmentTweaksBridge` hands it the panel's screen factory and receives its menu
+description, open request and visibility sender; `CosmeticArmorTweaksBridge` hands it the `CosmeticArmorState`
+sink. The panel reuses `inventory/sidebar` reservations; gestures, effects and the sidebar read `EquipmentView`.
+Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layout/` depends on nothing in the panel.
 
 ## Structural notes
 
-- `inventory/` holds five features (gestures, recipebook, sidebar, equipment, cosmeticarmor); the equipment
-  panel is the largest package and keeps geometry, viewport and interaction rules in pure classes.
-- The package root holds ten entries; the four HUD features were grouped under `hud/` in 0.2.0 to keep it
-  readable. `config/` holds one section class per large feature; short sections share `SmallSections`.
-
-
-## Inventory actions (0.5.1)
-
-inventory/sorting/ owns SortOrder (pure facts/comparator), ComponentOrder (supported component values), CreativeOrderCache (search catalog and localized facts) and InventorySortInput (key/mouse dispatch). integration/tweaks/SortTweaksBridge is the JDK/Minecraft-only sort-v1 IMC handoff. The existing gestures accessor is reused without new mixins.
-
-`SortRequestState` guards single-use sort tokens by menu/connection session. `ActionRailPresence`
-keeps known controls in place during token renewal. `integration/dank/` owns the client sync policy
-and loader-gated `mixin/DankInventoryMixin`, which prevents client auto-sort during slot writes.
-
-ActionRail and ActionRailLayout own unified action widgets and exact viewer exclusions in inventory/actionrail/. ActionRailSettings and config/ActionRailSection provide placement settings. AutoRefillClient and AutoRefillClientState own negotiated GUI-suspended preferences in inventory/refill/. Their loader-gated IMC callbacks live in integration/tweaks/, and RefillSection/TransferSection own config.
-
-
-## Settings screen (0.6.0)
-
-`screens/settings/` composes the screen and collision-safe pause entry. `catalog/` discovers spec leaves and authored labels; `model/` owns drafts, validation, conflicts and global search; `layout/` owns responsive rectangles and numeric conversion; `widgets/` owns navigation, controls and ordered lists; `render/` owns original panels and descriptions; `local/` batches Client saves. `integration/settings/` exposes only the local CLIENT spec; `integration/tweaks/TweaksSettingsBridge` adapts authoritative remote providers through JDK-only IMC. `hud/pickup/PickupPresentationPolicy` invalidates cached text on config generation changes without resetting lifetimes.
-
-`tools/settings/SettingsPreview.java` renders headless Java2D review PNGs using the shipped SettingsLayout rectangles and row geometry. It is a layout preview, not an in-game capture.
-
-`tools/actionrail/ActionRailPreview.java` renders a headless chest illustration using the shipped rail geometry; it is not an in-game capture.
-
-## Stable feedback (0.8.0)
-
-- `hud/fps/` owns the optional FPS layer, immutable settings and bounded sample/format/position math; `config/FpsSection` feeds the discovered settings catalog.
-- `integration/interstellaris/` owns the loader gate and null-camera policy; its exclusive `mixin/` package guards ShipGravity orientation.
-- `integration/tweaks/EquipmentTweaksBridge` is the sole incoming IMC lifecycle consumer, including remote settings.
-- `screens/settings/SettingsScreens` records pause diagnostics and keeps an inert entry registered until collision-free placement is possible.
-
-## Transfer click modes (0.9.0)
-
-inventory/actionrail/TransferClick owns the pure Shift-to-mode rule. ActionRail samples Shift at
-activation; integration/tweaks/TransferTweaksBridge serializes direction and mode through the optional
-v2 IMC callback. TransferClickTest and TransferTweaksBridgeTest cover the mapping and payload.
+- The package root holds eleven entries (nine feature folders plus `EvilEyeClient` and `ClientBootstrap`); the
+  four HUD features were grouped under `hud/` in 0.2.0. A further grouping parent is still open.
+- `config/sections/` holds thirteen section classes (one per large feature); short sections share `SmallSections`.
+- `inventory/equipment/` is down to four loose files and six subfolders.
+- The pick-up log, FPS layer and sidebar grow from a `ScreenCorner`; `MagnetSettings.Anchor` keeps its
+  `HOTBAR_RIGHT` special case and delegates the four corners (`Anchor.corner()`).
+- `tools/settings/SettingsPreview` and `tools/actionrail/ActionRailPreview` are layout previews, not in-game captures.

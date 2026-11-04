@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.sidebar;
 
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -43,7 +44,7 @@ class SidebarButtonTest {
         // ftblibrary-client.snbt: gamemode (0,0), day (1,0), night (2,0), rain (3,0), trash can (0,1), top_left.
         assertEquals(List.of("gamemode", "day", "night", "rain"), SidebarButton.ids(SidebarSettings.DEFAULT.buttons()));
         assertEquals(4, SidebarSettings.DEFAULT.columns());
-        assertEquals(SidebarLayout.Corner.TOP_LEFT, SidebarSettings.DEFAULT.corner());
+        assertEquals(ScreenCorner.TOP_LEFT, SidebarSettings.DEFAULT.corner());
     }
 
     @Test

@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.hud.pickup;
 
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import net.minecraft.ChatFormatting;
 
 /**
@@ -65,26 +66,5 @@ public record PickupSettings(boolean includeItems, boolean includeExperience, bo
     /** Backdrop behind an entry. */
     public enum EntryBackground {
         NONE, CHAT, TOOLTIP
-    }
-
-    /** Screen corner the log grows from. */
-    public enum ScreenCorner {
-        TOP_LEFT(false, false), TOP_RIGHT(true, false), BOTTOM_LEFT(false, true), BOTTOM_RIGHT(true, true);
-
-        private final boolean right;
-        private final boolean bottom;
-
-        ScreenCorner(boolean right, boolean bottom) {
-            this.right = right;
-            this.bottom = bottom;
-        }
-
-        public boolean right() {
-            return right;
-        }
-
-        public boolean bottom() {
-            return bottom;
-        }
     }
 }

@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.hud.pickup;
 
 import io.github.dirtyredz.evileyeclient.hud.pickup.PickupLayout.Placement;
-import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings.ScreenCorner;
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

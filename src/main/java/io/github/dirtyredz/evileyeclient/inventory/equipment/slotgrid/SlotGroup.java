@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 
 import java.util.ArrayList;
 import java.util.List;

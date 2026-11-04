@@ -1,6 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentInteractionPolicy.Kind;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;

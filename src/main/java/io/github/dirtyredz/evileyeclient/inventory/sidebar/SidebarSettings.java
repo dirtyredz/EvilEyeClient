@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.sidebar;
 
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import java.util.List;
 
 /**
@@ -11,8 +12,8 @@ import java.util.List;
  * @param columns buttons per row
  * @param buttons buttons in order, row by row; hidden ones close up
  */
-public record SidebarSettings(boolean enabled, SidebarLayout.Corner corner, int columns, List<SidebarButton> buttons) {
-    public static final SidebarSettings DEFAULT = new SidebarSettings(true, SidebarLayout.Corner.TOP_LEFT, 4,
+public record SidebarSettings(boolean enabled, ScreenCorner corner, int columns, List<SidebarButton> buttons) {
+    public static final SidebarSettings DEFAULT = new SidebarSettings(true, ScreenCorner.TOP_LEFT, 4,
             List.of(SidebarButton.GAMEMODE, SidebarButton.DAY, SidebarButton.NIGHT, SidebarButton.RAIN));
 
     public SidebarSettings {

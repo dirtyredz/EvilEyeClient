@@ -1,10 +1,19 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.info.EquipmentInfoPanel;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentGridLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentDescription;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPainter;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentTabButton;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorState;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentInteractionPolicy.Kind;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout.Rect;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.mixin.SlotPositionAccess;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentSlotPlacer;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentVisibilityEditor;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroupPainter;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
@@ -20,7 +29,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.Slot;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -34,7 +42,6 @@ import java.util.Optional;
  * nor Curios: what it knows about curio slots comes from the menu description.
  */
 public final class EquipmentScreen extends AbstractContainerScreen<AbstractContainerMenu> {
-    private static final int OFF_PANEL = -10000;
     private static final String CURIOS_KEY = "key.curios.open.desc";
 
     private final EquipmentView view = new EquipmentView();
@@ -77,14 +84,13 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     protected void init() {
         description = Optional.ofNullable(EquipmentDescription.read(EquipmentTweaksBridge.describe(menu)))
                 .orElse(new EquipmentDescription(EquipmentDescription.PROTOCOL, 0, menu.containerId, List.of()));
-        int count=(int)description.curios().stream().filter(c->!c.placeholder() && c.cosmetic()==(tab==EquipmentTab.COSMETICS)).count();
-        grid=EquipmentGridLayout.of(width,height,count);
+        shownCurios=description.shownOn(tab);
+        grid=EquipmentGridLayout.of(width,height,shownCurios.size());
         var placement=grid.place(width,height,reservations(width,height));
         tooSmall=placement.isEmpty();
         imageWidth=grid.width();imageHeight=grid.height();
         super.init();
         if(placement.isPresent()){leftPos=placement.get().x();topPos=placement.get().y();}
-        shownCurios=description.curios().stream().filter(c->!c.placeholder() && c.cosmetic()==(tab==EquipmentTab.COSMETICS)).toList();
         info.refresh(minecraft.player);
         page=Math.clamp(page,0,pageCount()-1);
         for(var choice:EquipmentTab.values()){
@@ -108,51 +114,14 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
 
     /** Puts every menu slot where the panel draws it; curio slots outside the viewport leave the panel entirely. */
     private void relocate() {
-        List<Slot> slots = menu.slots;
-        Kind[] kinds = new Kind[slots.size()];
-        boolean[] onScreen = new boolean[slots.size()];
-        for (int i = 0; i < slots.size(); i++) {
-            kinds[i] = EquipmentInteractionPolicy.fixedKind(i);
-            Rect r = fixedRect(i);
-            if (r != null) {
-                move(slots.get(i), r);
-                onScreen[i] = true;
-            } else {
-                moveOff(slots.get(i));
-            }
-        }
-        for (EquipmentDescription.Curio curio : description.curios()) {
-            if (curio.menuIndex() < kinds.length) {
-                kinds[curio.menuIndex()] = curio.placeholder() ? Kind.PLACEHOLDER : curio.cosmetic() ? Kind.COSMETIC_CURIO : Kind.CURIO;
-            }
-        }
-        if(tab!=EquipmentTab.INFO)for(int i=page*grid.capacity();i<Math.min(shownCurios.size(),(page+1)*grid.capacity());i++){
-            place(slots,onScreen,shownCurios.get(i).menuIndex(),grid.cell(i-page*grid.capacity()));
-        }
-        view.update(new Rect2i(leftPos, topPos, imageWidth, imageHeight), kinds, onScreen, editor != null);
+        EquipmentSlotPlacer.Placement placed = EquipmentSlotPlacer.relocate(menu.slots, grid, tab, page, description, shownCurios);
+        view.update(new Rect2i(leftPos, topPos, imageWidth, imageHeight), placed.kinds(), placed.onScreen(), editor != null);
         resetInput();
-    }
-
-    private void place(List<Slot> slots, boolean[] onScreen, int menuIndex, Rect r) {
-        if (menuIndex >= 0 && menuIndex < slots.size()) {
-            move(slots.get(menuIndex), r);
-            onScreen[menuIndex] = true;
-        }
     }
 
     private int pageCount(){return tab==EquipmentTab.INFO?info.pages(imageHeight):grid.pages(shownCurios.size());}
     private int pageControlY(){return tab==EquipmentTab.INFO?imageHeight-24:32;}
     private Rect fixedRect(int i){return grid.fixed(i,tab);}
-
-    private static void move(Slot slot, Rect frame) {
-        ((SlotPositionAccess) slot).evileye$setX(frame.x() + 1);
-        ((SlotPositionAccess) slot).evileye$setY(frame.y() + 1);
-    }
-
-    private static void moveOff(Slot slot) {
-        ((SlotPositionAccess) slot).evileye$setX(OFF_PANEL);
-        ((SlotPositionAccess) slot).evileye$setY(OFF_PANEL);
-    }
 
     /** Drops gesture and vanilla drag state that may point at slots that just moved or went under the editor. */
     private void resetInput() {
@@ -207,7 +176,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             EquipmentDescription next = EquipmentDescription.read(EquipmentTweaksBridge.describe(menu));
             if (next != null) {
                 description = next;
-                shownCurios=next.curios().stream().filter(c->!c.placeholder() && c.cosmetic()==(tab==EquipmentTab.COSMETICS)).toList();
+                shownCurios=next.shownOn(tab);
                 if (editor != null) {
                     editor.refresh(next);
                 }
@@ -235,15 +204,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     }
 
     @Override protected void renderBg(GuiGraphics g,float partialTick,int mouseX,int mouseY){
-        int frameTop=topPos+EquipmentTab.FRAME_TOP;
-        g.fill(leftPos,frameTop,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.PANEL);
-        // Leave the selected tab's join open; the rest of the top edge remains visible.
-        Rect selected=tab.bounds(imageWidth);
-        g.fill(leftPos,frameTop,leftPos+selected.x()+1,frameTop+1,EquipmentTabButton.BORDER);
-        g.fill(leftPos+selected.right()-1,frameTop,leftPos+imageWidth,frameTop+1,EquipmentTabButton.BORDER);
-        g.fill(leftPos,frameTop,leftPos+1,topPos+imageHeight,EquipmentTabButton.BORDER);
-        g.fill(leftPos+imageWidth-1,frameTop,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.BORDER);
-        g.fill(leftPos,topPos+imageHeight-1,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.BORDER);
+        EquipmentPanelPainter.frame(g,leftPos,topPos,imageWidth,imageHeight,tab);
         List<SlotGroup> groups=new ArrayList<>(grid.fixedGroups(tab));
         for(SlotGroup group:groups)SlotGroupPainter.cells(g,leftPos,topPos,group);
         Rect result=fixedRect(0);
@@ -258,11 +219,10 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             for(SlotGroup group:curioGroups)SlotGroupPainter.cells(g,leftPos,topPos,group);
             for(int i=0;i<shown;i++)
                 frame(g,shownCurios.get(page*grid.capacity()+i).menuIndex(),grid.cell(i));
-            g.drawString(font,tab==EquipmentTab.COSMETICS?"Cosmetic curios":"Equipped curios",leftPos+104,topPos+38,0xffb1eee1,false);
+            EquipmentPanelPainter.curioHeading(g,font,leftPos,topPos,tab);
         }
         for(SlotGroup group:groups)SlotGroupPainter.outline(g,leftPos,topPos,group);
-        if(pageCount()>1)g.drawCenteredString(font,(page+1)+" / "+pageCount(),leftPos+imageWidth-51,topPos+pageControlY()+5,0xffffffff);
-        if(tab!=EquipmentTab.INFO)g.drawString(font,"Inventory",leftPos+112,topPos+imageHeight-94,0xffb1eee1,false);
+        EquipmentPanelPainter.footer(g,font,leftPos,topPos,imageWidth,imageHeight,tab,page,pageCount(),pageControlY());
     }
 
     private void frame(GuiGraphics g, int menuIndex, Rect r) {
@@ -294,18 +254,12 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        if (editor != null) {
-            return true;
-        }
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return editor != null || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (editor != null) {
-            return true;
-        }
-        return super.mouseReleased(mouseX, mouseY, button);
+        return editor != null || super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override

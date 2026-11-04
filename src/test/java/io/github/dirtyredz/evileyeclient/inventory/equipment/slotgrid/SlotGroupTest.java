@@ -1,8 +1,8 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentGridLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout.Rect;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentGridLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup.Corner;
 import org.junit.jupiter.api.Test;
 

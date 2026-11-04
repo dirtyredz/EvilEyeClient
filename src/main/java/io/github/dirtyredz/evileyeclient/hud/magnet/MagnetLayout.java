@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.hud.magnet;
 
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetSettings.Anchor;
 
 import java.util.Locale;
@@ -33,27 +34,13 @@ public final class MagnetLayout {
         int h = (int) Math.ceil(HEIGHT * scale);
         int x;
         int y;
-        switch (anchor) {
-            case TOP_LEFT -> {
-                x = offsetX;
-                y = offsetY;
-            }
-            case TOP_RIGHT -> {
-                x = guiWidth - offsetX - w;
-                y = offsetY;
-            }
-            case BOTTOM_LEFT -> {
-                x = offsetX;
-                y = guiHeight - offsetY - h;
-            }
-            case BOTTOM_RIGHT -> {
-                x = guiWidth - offsetX - w;
-                y = guiHeight - offsetY - h;
-            }
-            default -> {
-                x = guiWidth / 2 + HOTBAR_HALF + HOTBAR_GAP + hotbarReserve + offsetX;
-                y = guiHeight - HOTBAR_HEIGHT + (HOTBAR_HEIGHT - h) / 2 - offsetY;
-            }
+        ScreenCorner corner = anchor.corner();
+        if (corner != null) {
+            x = corner.anchorX(guiWidth, w, offsetX);
+            y = corner.anchorY(guiHeight, h, offsetY);
+        } else {
+            x = guiWidth / 2 + HOTBAR_HALF + HOTBAR_GAP + hotbarReserve + offsetX;
+            y = guiHeight - HOTBAR_HEIGHT + (HOTBAR_HEIGHT - h) / 2 - offsetY;
         }
         return new int[] {Math.max(0, Math.min(x, guiWidth - w)), Math.max(0, Math.min(y, guiHeight - h))};
     }

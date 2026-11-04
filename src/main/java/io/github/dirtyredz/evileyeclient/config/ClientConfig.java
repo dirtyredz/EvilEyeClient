@@ -1,5 +1,18 @@
 package io.github.dirtyredz.evileyeclient.config;
 
+import io.github.dirtyredz.evileyeclient.config.sections.ActionRailSection;
+import io.github.dirtyredz.evileyeclient.config.sections.AdvancementsSection;
+import io.github.dirtyredz.evileyeclient.config.sections.CosmeticArmorSection;
+import io.github.dirtyredz.evileyeclient.config.sections.EffectsSection;
+import io.github.dirtyredz.evileyeclient.config.sections.EquipmentSection;
+import io.github.dirtyredz.evileyeclient.config.sections.FpsSection;
+import io.github.dirtyredz.evileyeclient.config.sections.GesturesSection;
+import io.github.dirtyredz.evileyeclient.config.sections.HealthSection;
+import io.github.dirtyredz.evileyeclient.config.sections.MagnetSection;
+import io.github.dirtyredz.evileyeclient.config.sections.PickupSection;
+import io.github.dirtyredz.evileyeclient.config.sections.PlacementSection;
+import io.github.dirtyredz.evileyeclient.config.sections.RefillSection;
+import io.github.dirtyredz.evileyeclient.config.sections.TransferSection;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
 import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorSettings;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentSettings;

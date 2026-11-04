@@ -9,9 +9,7 @@ public final class FpsMath {
     public int average(){long sum=0;for(int i=0;i<size;i++)sum+=samples[i];return size==0?0:(int)Math.round((double)sum/size);}
     public String format(int fps,FpsSettings settings){return Math.max(0,fps)+" FPS"+(settings.showMin()?" | min "+minimum():"")+(settings.showAverage()?" | avg "+average():"");}
     public static int[] position(FpsSettings s,int width,int height,int textWidth,int textHeight){
-        boolean right=s.corner()==FpsSettings.Corner.TOP_RIGHT||s.corner()==FpsSettings.Corner.BOTTOM_RIGHT;
-        boolean bottom=s.corner()==FpsSettings.Corner.BOTTOM_LEFT||s.corner()==FpsSettings.Corner.BOTTOM_RIGHT;
-        return new int[]{Math.clamp(right?width-textWidth-s.offsetX():s.offsetX(),0,Math.max(0,width-textWidth)),
-            Math.clamp(bottom?height-textHeight-s.offsetY():s.offsetY(),0,Math.max(0,height-textHeight))};
+        return new int[]{Math.clamp(s.corner().anchorX(width,textWidth,s.offsetX()),0,Math.max(0,width-textWidth)),
+            Math.clamp(s.corner().anchorY(height,textHeight,s.offsetY()),0,Math.max(0,height-textHeight))};
     }
 }

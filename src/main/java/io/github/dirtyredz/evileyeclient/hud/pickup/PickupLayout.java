@@ -1,6 +1,6 @@
 package io.github.dirtyredz.evileyeclient.hud.pickup;
 
-import io.github.dirtyredz.evileyeclient.hud.pickup.PickupSettings.ScreenCorner;
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,5 +1,18 @@
 # Decisions
 
+## 2026-11-04 - One shared `hud/ScreenCorner`
+
+`FpsSettings.Corner`, `SidebarLayout.Corner`, `PickupSettings.ScreenCorner` and the four corners of
+`MagnetSettings.Anchor` were the same four-corner idea, and the corner-to-edge arithmetic was repeated in four
+layout classes. They now share `hud/ScreenCorner` (`right()`, `bottom()`, `anchorX/anchorY(size, extent, offset)`).
+FPS, pick-up and the inventory sidebar use it directly; `Anchor` keeps its `HOTBAR_RIGHT` special case and maps the
+other four names through `Anchor.corner()`. Constant names are unchanged because `StringChoice` stores them as the
+config strings. `SlotGroup.Corner` is a different concept (a slot-group outline corner) and stays. The sidebar
+(an `inventory/` feature) importing from `hud/` is accepted: the type is a leaf with no dependencies.
+Same pass: the Tweaks inter-mod receive loop moved from `EquipmentTweaksBridge` to `TweaksBridge.process`, the
+`*Section` config classes to `config/sections/`, and `inventory/equipment/` was split into `info/`, `layout/`,
+`menu/` and `paint/` (see STRUCTURE.md).
+
 ## 2026-11-04 - Client 0.10.3 clean cells, transparent corners and arrow
 
 0.10.2 sampled opaque art as rectangles, so the 5px corner squares and the 12x10 arrow carried CozyUI panel-colour

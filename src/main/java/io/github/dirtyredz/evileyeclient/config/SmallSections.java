@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.config;
 
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookSettings;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.SidebarButton;
@@ -35,7 +36,7 @@ final class SmallSections {
     private final ModConfigSpec.BooleanValue hideRecipeBookButton;
 
     private final ModConfigSpec.BooleanValue sidebarEnabled;
-    private final StringChoice<SidebarLayout.Corner> sidebarCorner;
+    private final StringChoice<ScreenCorner> sidebarCorner;
     private final ModConfigSpec.IntValue sidebarColumns;
     private final ModConfigSpec.ConfigValue<List<? extends String>> sidebarButtons;
 

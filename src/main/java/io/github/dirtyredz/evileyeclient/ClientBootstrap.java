@@ -57,7 +57,7 @@ final class ClientBootstrap {
         modBus.addListener(InterModEnqueueEvent.class, TweaksBridge::enqueue);
         modBus.addListener(InterModEnqueueEvent.class, EquipmentTweaksBridge::enqueue);
         modBus.addListener(InterModEnqueueEvent.class, CosmeticArmorTweaksBridge::enqueue);
-        modBus.addListener(InterModProcessEvent.class, EquipmentTweaksBridge::process);
+        modBus.addListener(InterModProcessEvent.class, TweaksBridge::process);
         modBus.addListener(RegisterGuiLayersEvent.class, ClientBootstrap::registerLayers);
         modBus.addListener(RegisterSpriteSourceTypesEvent.class, TintedHeartSource::register);
         modBus.addListener(RegisterClientReloadListenersEvent.class, EnchantmentDescriptions::registerReloadListener);

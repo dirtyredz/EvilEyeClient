@@ -1,5 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentGridLayout;
+
 /** Pre-opening checks shared by every entry point into the equipment panel. */
 public final class EquipmentEntry {
     private EquipmentEntry() {

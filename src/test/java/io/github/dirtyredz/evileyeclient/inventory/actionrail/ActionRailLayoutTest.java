@@ -1,4 +1,5 @@
 package io.github.dirtyredz.evileyeclient.inventory.actionrail;
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailLayout.Rect;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.*;
@@ -57,7 +58,7 @@ class ActionRailLayoutTest {
     }
     @Test void defaultEffectsAndOperatorSidebarStayClearAndReservationsHideConflicts() {
         assertFalse(EffectSettings.DEFAULT.inventory().right());
-        var sidebar = SidebarLayout.place(List.of(SidebarButton.GAMEMODE,SidebarButton.DAY,SidebarButton.NIGHT,SidebarButton.RAIN),4,SidebarLayout.Corner.TOP_LEFT,400,300);
+        var sidebar = SidebarLayout.place(List.of(SidebarButton.GAMEMODE,SidebarButton.DAY,SidebarButton.NIGHT,SidebarButton.RAIN),4,ScreenCorner.TOP_LEFT,400,300);
         var occupied = new java.util.ArrayList<Rect>();
         sidebar.forEach(p -> occupied.add(new Rect(p.x(),p.y(),18,18)));
         var effects = io.github.dirtyredz.evileyeclient.hud.effects.EffectGridLayout.layout(

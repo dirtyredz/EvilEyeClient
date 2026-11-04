@@ -27,7 +27,7 @@ class ImcQueueTest {
         queue.add(new InterModComms.IMCMessage("untrusted","evileye_client","settings_send_v1",()->{fail("untrusted supplier evaluated");return null;}));
         queue.add(new InterModComms.IMCMessage("evileye_tweaks","evileye_client","settings_send_v1",()->42));
         values.forEach((method,value)->queue.add(new InterModComms.IMCMessage("evileye_tweaks","evileye_client",method,()->{supplied.incrementAndGet();return value;})));
-        EquipmentTweaksBridge.process(null);
+        TweaksBridge.process(null);
         assertEquals(values.size(),supplied.get());assertTrue(queue.isEmpty());
         assertTrue(EquipmentTweaksBridge.requestOpen());
         String[][] targets={{"equipment_menu_description_v1","EquipmentTweaksBridge","description"},{"equipment_open_v1","EquipmentTweaksBridge","open"},
@@ -37,7 +37,7 @@ class ImcQueueTest {
             {"transfer_request_v2","TransferTweaksBridge","requestV2"},
             {"refill_available_v1","RefillTweaksBridge","available"},{"refill_preferences_v1","RefillTweaksBridge","preferences"}};
         for(var target:targets){var f=Class.forName(getClass().getPackageName()+"."+target[1]).getDeclaredField(target[2]);f.setAccessible(true);assertSame(values.get(target[0]),f.get(null),target[0]);}
-        EquipmentTweaksBridge.process(null);assertEquals(values.size(),supplied.get());
+        TweaksBridge.process(null);assertEquals(values.size(),supplied.get());
         queues.remove("evileye_client");
     }
     @Test void onlyOneLifecycleConsumerIsRegistered() throws Exception {

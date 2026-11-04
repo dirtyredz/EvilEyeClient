@@ -1,9 +1,10 @@
 package io.github.dirtyredz.evileyeclient.hud.fps;
+import io.github.dirtyredz.evileyeclient.hud.ScreenCorner;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 class FpsMathTest {
     @Test void formattingAndBoundedWindow(){
-        var h=new FpsMath();var s=new FpsSettings(true,FpsSettings.Corner.TOP_LEFT,4,4,true,true);
+        var h=new FpsMath();var s=new FpsSettings(true,ScreenCorner.TOP_LEFT,4,4,true,true);
         assertEquals("0 FPS | min 0 | avg 0",h.format(-1,s));
         h.add(30);h.add(61);assertEquals("61 FPS | min 30 | avg 46",h.format(61,s));
         assertEquals("61 FPS",h.format(61,FpsSettings.DEFAULT));
@@ -12,7 +13,7 @@ class FpsMathTest {
     }
     @Test void settingsVisibilityAndCorners(){
         assertFalse(FpsSettings.DEFAULT.enabled());
-        for(var corner:FpsSettings.Corner.values()){
+        for(var corner:ScreenCorner.values()){
             var s=new FpsSettings(true,corner,4,6,false,false);
             assertTrue(s.visible(false,false,true));assertFalse(s.visible(true,false,true));
             assertFalse(s.visible(false,true,true));assertFalse(s.visible(false,false,false));

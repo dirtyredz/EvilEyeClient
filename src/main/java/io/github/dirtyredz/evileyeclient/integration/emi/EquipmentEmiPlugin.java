@@ -7,7 +7,7 @@ import dev.emi.emi.api.recipe.EmiCraftingRecipe;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.recipe.handler.StandardRecipeHandler;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentRecipeTransferLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentRecipeTransferLayout;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.AbstractContainerMenu;
