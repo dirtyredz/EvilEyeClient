@@ -5,6 +5,8 @@ import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorSt
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.mixin.SlotPositionAccess;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroupPainter;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
 import net.minecraft.client.KeyMapping;
@@ -242,17 +244,23 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         g.fill(leftPos,frameTop,leftPos+1,topPos+imageHeight,EquipmentTabButton.BORDER);
         g.fill(leftPos+imageWidth-1,frameTop,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.BORDER);
         g.fill(leftPos,topPos+imageHeight-1,leftPos+imageWidth,topPos+imageHeight,EquipmentTabButton.BORDER);
-        for(int i=0;i<Math.min(50,menu.slots.size());i++){
-            Rect r=fixedRect(i);if(r!=null)EquipmentPainter.slot(g,leftPos,topPos,r);
-        }
+        List<SlotGroup> groups=new ArrayList<>(grid.fixedGroups(tab));
+        for(SlotGroup group:groups)SlotGroupPainter.cells(g,leftPos,topPos,group);
+        Rect result=fixedRect(0);
+        if(result!=null)SlotGroupPainter.arrow(g,leftPos,topPos,result);
         if(tab==EquipmentTab.INFO)info.render(g,font,leftPos,topPos,imageWidth,imageHeight,page);
         else {
             net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g,
                 leftPos+32,topPos+54,leftPos+96,topPos+126,30,0.0625F,mouseX,mouseY,minecraft.player);
-            for(int i=page*grid.capacity();i<Math.min(shownCurios.size(),(page+1)*grid.capacity());i++)
-                frame(g,shownCurios.get(i).menuIndex(),grid.cell(i-page*grid.capacity()));
+            int shown=Math.max(0,Math.min(shownCurios.size()-page*grid.capacity(),grid.capacity()));
+            List<SlotGroup> curioGroups=grid.curioGroups(shown);
+            groups.addAll(curioGroups);
+            for(SlotGroup group:curioGroups)SlotGroupPainter.cells(g,leftPos,topPos,group);
+            for(int i=0;i<shown;i++)
+                frame(g,shownCurios.get(page*grid.capacity()+i).menuIndex(),grid.cell(i));
             g.drawString(font,tab==EquipmentTab.COSMETICS?"Cosmetic curios":"Equipped curios",leftPos+104,topPos+38,0xffb1eee1,false);
         }
+        for(SlotGroup group:groups)SlotGroupPainter.outline(g,leftPos,topPos,group);
         if(pageCount()>1)g.drawCenteredString(font,(page+1)+" / "+pageCount(),leftPos+imageWidth-51,topPos+pageControlY()+5,0xffffffff);
         if(tab!=EquipmentTab.INFO)g.drawString(font,"Inventory",leftPos+112,topPos+imageHeight-94,0xffb1eee1,false);
     }
@@ -263,7 +271,6 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             EquipmentPainter.placeholder(g, leftPos, topPos, r);
             return;
         }
-        EquipmentPainter.slot(g, leftPos, topPos, r);
         if (!curio.active()) {
             EquipmentPainter.inactive(g, leftPos, topPos, r);
         }

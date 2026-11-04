@@ -2,7 +2,8 @@
 
 ## Client 0.9 settings and equipment
 
-Equipment slot backgrounds follow the active vanilla inventory texture (0.10.1); CozyUI supplies flat
+Equipment slot groups paint like CozyUI (alternating cells, rounded outline, crafting arrow) from the active
+theme (0.10.2). Earlier: equipment slot backgrounds follow the active vanilla inventory texture (0.10.1); CozyUI supplies flat
 shading and subtle separators across every real slot, with the existing layout and interactions.
 
 The 20px eye logo opens settings beneath Create's pause button, using the next free row in that column

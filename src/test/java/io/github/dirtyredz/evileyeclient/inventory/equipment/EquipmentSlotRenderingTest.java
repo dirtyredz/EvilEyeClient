@@ -12,21 +12,21 @@ class EquipmentSlotRenderingTest {
     private static final Path SOURCES = Path.of(
             "src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment");
 
-    @Test void sharedSlotPainterUsesThemedInventoryCellWithoutProceduralBevels() throws Exception {
-        String painter = Files.readString(SOURCES.resolve("EquipmentPainter.java"));
-        String slot = painter.substring(painter.indexOf("static void slot("),
-                painter.indexOf("static void placeholder("));
-        assertFalse(slot.contains("g.fill("), "Slot backgrounds must not paint fixed-color bevels");
+    @Test void groupPainterSamplesThemedInventoryTextureWithoutProceduralFills() throws Exception {
+        String painter = Files.readString(Path.of(
+                "src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/slotgrid/SlotGroupPainter.java"));
+        assertFalse(painter.contains("g.fill("), "Slot grids must not paint fixed-color bevels");
         assertTrue(painter.contains("textures/gui/container/inventory.png"));
-        assertTrue(slot.contains("g.blit(INVENTORY_TEXTURE, x, y, 25, 101,"));
-        assertTrue(slot.contains("EquipmentLayout.SLOT, EquipmentLayout.SLOT, 256, 256)"));
-        assertTrue(slot.contains("left + r.x()"));
-        assertTrue(slot.contains("top + r.y()"));
+        assertTrue(painter.contains("LIGHT_CELL = {7, 83}"));
+        assertTrue(painter.contains("DARK_CELL = {25, 83}"));
+        assertTrue(painter.contains("TEX = 256"));
     }
 
-    @Test void fixedAndCurioSlotsBothUseTheSharedPainter() throws Exception {
+    @Test void fixedAndCurioSlotsBothUseTheSharedGroupPainter() throws Exception {
         String screen = Files.readString(SOURCES.resolve("EquipmentScreen.java"));
-        assertEquals(2, screen.split("EquipmentPainter\\.slot\\(", -1).length - 1);
+        assertEquals(2, screen.split("SlotGroupPainter[.]cells[(]", -1).length - 1);
+        assertEquals(1, screen.split("SlotGroupPainter[.]outline[(]", -1).length - 1);
+        assertEquals(1, screen.split("SlotGroupPainter[.]arrow[(]", -1).length - 1);
         assertTrue(screen.contains("EquipmentPainter.placeholder("));
         assertTrue(screen.contains("EquipmentPainter.inactive("));
         assertEquals(18, EquipmentLayout.SLOT);

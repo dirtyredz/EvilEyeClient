@@ -1,5 +1,17 @@
 # Decisions
 
+## 2026-11-04 - Client 0.10.2 slot groups match CozyUI
+
+Replace the single-cell sample with `SlotGroup` (pure geometry) and `SlotGroupPainter` (blits) in
+`inventory/equipment/slotgrid/`. Light and dark cells come from row 0 of the inventory background at (7,83) and
+(25,83), alternating by (column+row) parity. The outline is nine-sliced from the same texture: four 5px corners
+(light-cell corners from the 9x3 grid, dark-cell corners from the hotbar, chosen by the corner cell's parity so the
+baked shading matches) and 1px edges stretched between. CozyUI puts the bottom edge on the last row's separator
+line, so a group is cols*18+2 by rows*18+1. Vanilla textures degrade to vanilla slots with an invisible outline.
+The crafting arrow is the 12x10 art at (137,31). The result slot moved from x=50 to x=64 so the arrow fits (Cozy
+leaves a 19px gap between the grid and result outlines); menu indices and hit-testing follow the rect.
+Rejected: hard-coded colours (ignore the pack); one texture blit per group (CozyUI geometry is a fixed 9x3).
+
 ## 2026-11-03 - Client 0.10.1 themed equipment slots
 
 Draw every real equipment-panel slot through the existing shared painter using the interior 18x18

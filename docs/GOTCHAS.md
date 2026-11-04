@@ -5,6 +5,9 @@
 - CozyUI+ v1.11's `container/slot` sprite is entirely transparent. Sample an interior cell at (25,101)
   in `textures/gui/container/inventory.png` using 256x256 logical UV dimensions, even for its 1024px
   replacement. The first cell includes the grid's rounded outer border; do not repeat that border.
+- CozyUI inventory.png slot art (logical px): cells start (7,83), 18px pitch, the row separator is a cell's last
+  pixel row; outline x 6..169, y 82..136 (hotbar y 140..158); crafting outline x 96..133, y 16..52; result outline
+  x 152..171, y 26..44; arrow (137,31) 12x10. Columns alternate light/dark; the hotbar starts dark.
 - The pause logo must call vanilla `Button.renderWidget` and suppress only its text; a custom flat fill
   bypasses the active pack's button sprites. The shared logo texture and settings controls are unchanged.
 - Equipment's outer rectangle includes tabs. The box starts at `EquipmentTab.FRAME_TOP`; reserve the
