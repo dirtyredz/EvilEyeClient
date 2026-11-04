@@ -41,10 +41,10 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/screens/settings/widgets/` — navigation, compact controls, ordered lists, the pause-only `LogoButton`
 - `…/inventory/equipment/` — equipment panel: `EquipmentScreen` over Tweaks' menu, `EquipmentView` (what other features may read about the open panel), `EquipmentEntry`, `EquipmentSettings`
 - `…/inventory/equipment/info/` — attributes and effects tab: panel (reads attributes and live effects), column/page layout and formatting
-- `…/inventory/equipment/layout/` — pure panel geometry: layout, growing slot grid, tabs, curio viewport and scroll controls, EMI recipe-transfer layout
+- `…/inventory/equipment/layout/` — pure panel geometry: layout, growing slot grid, tabs, curio viewport, EMI recipe-transfer layout
 - `…/inventory/equipment/menu/` — everything about Tweaks' menu: description, slot placement, interaction policy (pure), visibility editor
-- `…/inventory/equipment/paint/` — panel frame and labels, placeholder and inactive-slot painting, attached tab buttons
-- `…/inventory/equipment/slotgrid/` — slot group art: cell parity, outline rects, curio split (pure) and the blits that draw them
+- `…/inventory/equipment/paint/` — panel frame and labels (`EquipmentPanelPainter`), placeholder and inactive-slot states (`SlotStatePainter`), attached tab buttons
+- `…/inventory/equipment/slotgrid/` — slot group art: cell parity, outline rects, curio split and `SlotGroups` (pure) and the blits that draw them
 - `…/inventory/equipment/mixin/` — slot position accessor; nothing else may live here
 - `…/inventory/cosmeticarmor/` — cosmetic armour display: per-player state, render policy (pure), render scope, glue, settings
 - `…/inventory/cosmeticarmor/mixin/` — player renderer wraps; nothing else may live here
@@ -121,7 +121,7 @@ depends on features, never the reverse; `TweaksBridge` hands `PickupSources` and
 to Evil Eye Tweaks; `EquipmentTweaksBridge` hands it the panel's screen factory and receives its menu
 description, open request and visibility sender; `CosmeticArmorTweaksBridge` hands it the `CosmeticArmorState`
 sink. The panel reuses `inventory/sidebar` reservations; gestures, effects and the sidebar read `EquipmentView`.
-Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layout/` depends on nothing in the panel.
+Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layout/` is a leaf (pure geometry, nothing else in the panel); `slotgrid/` reads it (`SlotGroups` builds the groups from the grid's cell rects), never the reverse.
 
 ## Structural notes
 

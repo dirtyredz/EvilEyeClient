@@ -4,8 +4,7 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.info.EquipmentInfoP
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentGridLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentDescription;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPainter;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.SlotStatePainter;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentTabButton;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridge;
@@ -16,6 +15,7 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentSlotP
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentVisibilityEditor;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroupPainter;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroups;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
 import net.minecraft.client.KeyMapping;
@@ -205,7 +205,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
 
     @Override protected void renderBg(GuiGraphics g,float partialTick,int mouseX,int mouseY){
         EquipmentPanelPainter.frame(g,leftPos,topPos,imageWidth,imageHeight,tab);
-        List<SlotGroup> groups=new ArrayList<>(grid.fixedGroups(tab));
+        List<SlotGroup> groups=new ArrayList<>(SlotGroups.fixed(grid,tab));
         for(SlotGroup group:groups)SlotGroupPainter.cells(g,leftPos,topPos,group);
         Rect result=fixedRect(0);
         if(result!=null)SlotGroupPainter.arrow(g,leftPos,topPos,result);
@@ -214,7 +214,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g,
                 leftPos+32,topPos+54,leftPos+96,topPos+126,30,0.0625F,mouseX,mouseY,minecraft.player);
             int shown=Math.max(0,Math.min(shownCurios.size()-page*grid.capacity(),grid.capacity()));
-            List<SlotGroup> curioGroups=grid.curioGroups(shown);
+            List<SlotGroup> curioGroups=SlotGroups.curios(grid,shown);
             groups.addAll(curioGroups);
             for(SlotGroup group:curioGroups)SlotGroupPainter.cells(g,leftPos,topPos,group);
             for(int i=0;i<shown;i++)
@@ -228,11 +228,11 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     private void frame(GuiGraphics g, int menuIndex, Rect r) {
         EquipmentDescription.Curio curio = menuIndex < 0 ? null : description.curio(menuIndex);
         if (curio == null || curio.placeholder()) {
-            EquipmentPainter.placeholder(g, leftPos, topPos, r);
+            SlotStatePainter.placeholder(g, leftPos, topPos, r);
             return;
         }
         if (!curio.active()) {
-            EquipmentPainter.inactive(g, leftPos, topPos, r);
+            SlotStatePainter.inactive(g, leftPos, topPos, r);
         }
     }
 

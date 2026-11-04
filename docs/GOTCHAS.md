@@ -110,7 +110,7 @@
 - **Not a crafting-grid return.** The panel has a 2x2 grid and no recipe book; the 0.3.2 removal of the
   crafting-grid keys still stands.
 
-- **IMC is a consuming stream.** Extend EquipmentTweaksBridge.process for transfer/refill; do not add another consumer of the same messages.
+- **IMC is a consuming stream.** `TweaksBridge.process` is the single consumer. A new Tweaks feature adds an `accept(method, value)` to its own bridge and chains it in `TweaksBridge.process`; never add a second `InterModProcessEvent` listener (the messages are consumed on read).
 
 ## Inventory actions (0.5.1)
 

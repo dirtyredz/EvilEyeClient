@@ -2,8 +2,10 @@
 
 ## Client 0.10 presentation
 
-All real slot backgrounds share `EquipmentPainter.slot`, which blits an interior cell from the active
-vanilla inventory texture. The painter owns the UV choice; layout and input do not depend on the theme.
+Every slot group (fixed and curio) is drawn by `slotgrid/SlotGroupPainter`, which blits cells and the rounded
+outline from the active vanilla inventory texture; `SlotGroupArt` owns the UV choice and `SlotGroups` picks the
+groups from the grid layout. Layout and input do not depend on the theme. `paint/SlotStatePainter` adds the
+placeholder and inactive-curio states, and `paint/EquipmentPanelPainter` the panel frame and labels.
 
 The equipment tab changes only slot coordinates and the `EquipmentView` on-screen mask; menu indices,
 crafting ranges, IMC requests and authoritative visibility remain unchanged. `EquipmentGridLayout` grows
@@ -61,7 +63,7 @@ Each feature splits pure decisions from game glue:
 | First-install defaults | `KeyDefaults` | `FirstInstallDefaults`, options/key-mapping mixins |
 | Resource-pack policy | `PackPolicy` | `PackOverrides`, pack/repository/options/reload mixins |
 | Professions | `ProfessionRecipes.group` | `ProfessionsJeiPlugin`, `ProfessionCategory`, `VillagerRenderCache` |
-| Equipment panel | `EquipmentLayout`, `EquipmentViewport`, `EquipmentInteractionPolicy`, `EquipmentRecipeTransferLayout` | `EquipmentScreen`, `EquipmentView`, `EquipmentPainter`, `EquipmentControls`, `EquipmentVisibilityEditor`, `SlotPositionAccess` |
+| Equipment panel | `layout/EquipmentLayout`, `EquipmentGridLayout`, `EquipmentViewport`, `EquipmentRecipeTransferLayout`, `menu/EquipmentInteractionPolicy`, `slotgrid/SlotGroup`, `info/EquipmentInfoLayout` | `EquipmentScreen`, `EquipmentView`, `menu/EquipmentSlotPlacer`, `menu/EquipmentVisibilityEditor`, `paint/*`, `slotgrid/SlotGroupPainter`, `mixin/SlotPositionAccess` |
 | Cosmetic armour | `CosmeticArmorRenderPolicy` | `CosmeticArmorState`, `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `PlayerRendererMixin` |
 
 GameTests (dedicated server) exercise the common-side glue against real game objects: merge keys on
@@ -210,8 +212,9 @@ moves, replacement payloads or synthetic resync clicks are introduced.
 
 ## Stable feedback integration
 
-One `InterModProcessEvent` listener drains Client IMC: EquipmentTweaksBridge validates the Tweaks sender,
-evaluates each supplier once, then dispatches equipment, refill, transfer, sort and `settings_send_v1`.
+One `InterModProcessEvent` listener drains Client IMC: `TweaksBridge.process` validates the Tweaks sender,
+evaluates each supplier once, then offers the message to each bridge's `accept` (settings, refill, transfer, sort,
+equipment) and warns on unknown ones.
 TweaksSettingsBridge remains an enqueue producer of `settings_sink_v1`, and an accept-style recipient.
 
 FPS is a self-contained HUD layer with a bounded 60-sample window and pure formatting/position/visibility

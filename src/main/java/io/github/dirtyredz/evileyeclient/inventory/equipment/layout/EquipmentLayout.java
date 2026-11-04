@@ -34,8 +34,6 @@ public final class EquipmentLayout {
     public static final int LEFT_GUTTER_X = 80;
     public static final int GUTTER_WIDTH = 6;
     public static final int ARMOR_X = 92;
-    public static final int PLAYER_X0 = 116;
-    public static final int PLAYER_X1 = 188;
     public static final int COSMETIC_ARMOR_X = 194;
     public static final int RIGHT_GUTTER_X = 218;
     public static final int RIGHT_GRID_X = 224;
@@ -192,15 +190,6 @@ public final class EquipmentLayout {
 
     public static Rect rightGutter(Size size) {
         return new Rect(RIGHT_GUTTER_X, size.row(0), GUTTER_WIDTH, ROWS * SLOT);
-    }
-
-    public static Rect player(Size size) {
-        return new Rect(PLAYER_X0, size.row(0), PLAYER_X1 - PLAYER_X0, ROWS * SLOT);
-    }
-
-    /** Heading baseline above the upper rows. */
-    public static int upperHeadingY(Size size) {
-        return size.row(0) - 11;
     }
 
     private static Rect slot(int x, int y) {

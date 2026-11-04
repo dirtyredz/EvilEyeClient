@@ -16,11 +16,18 @@ public record MagnetSettings(boolean enabled, Anchor anchor, int offsetX, int of
 
     /** Widget placement: beside the hotbar, or one of the four screen corners. */
     public enum Anchor {
-        HOTBAR_RIGHT, TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT;
+        HOTBAR_RIGHT(null), TOP_LEFT(ScreenCorner.TOP_LEFT), TOP_RIGHT(ScreenCorner.TOP_RIGHT),
+        BOTTOM_LEFT(ScreenCorner.BOTTOM_LEFT), BOTTOM_RIGHT(ScreenCorner.BOTTOM_RIGHT);
+
+        private final ScreenCorner corner;
+
+        Anchor(ScreenCorner corner) {
+            this.corner = corner;
+        }
 
         /** The screen corner for the four corner anchors; null for {@link #HOTBAR_RIGHT}. */
         public ScreenCorner corner() {
-            return this == HOTBAR_RIGHT ? null : ScreenCorner.valueOf(name());
+            return corner;
         }
     }
 }

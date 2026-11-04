@@ -148,11 +148,11 @@ class SlotGroupTest {
 
     @Test void fixedGroupsFollowTheTab() {
         EquipmentGridLayout layout = EquipmentGridLayout.of(640, 360, 20);
-        List<SlotGroup> equipment = layout.fixedGroups(EquipmentTab.EQUIPMENT);
+        List<SlotGroup> equipment = SlotGroups.fixed(layout, EquipmentTab.EQUIPMENT);
         assertEquals(6, equipment.size());
-        assertEquals(1, layout.fixedGroups(EquipmentTab.COSMETICS).stream().filter(g -> g.rows() == 4).count());
+        assertEquals(1, SlotGroups.fixed(layout, EquipmentTab.COSMETICS).stream().filter(g -> g.rows() == 4).count());
         assertEquals(1, equipment.stream().filter(g -> g.rows() == 4).count());
-        assertTrue(layout.fixedGroups(EquipmentTab.INFO).isEmpty());
+        assertTrue(SlotGroups.fixed(layout, EquipmentTab.INFO).isEmpty());
     }
 
     @Test void craftingArrowSitsBetweenGridAndResultOutlines() {

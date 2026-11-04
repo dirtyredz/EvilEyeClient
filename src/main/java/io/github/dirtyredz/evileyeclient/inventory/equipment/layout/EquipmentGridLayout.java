@@ -1,10 +1,8 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 
 /** Grows columns then rows; pages only after available screen space is exhausted. */
 public record EquipmentGridLayout(int width,int height,int columns,int rows) {
@@ -29,15 +27,6 @@ public record EquipmentGridLayout(int width,int height,int columns,int rows) {
         if(index<50)return tab==EquipmentTab.COSMETICS?new Rect(8,54+(index-46)*18,18,18):null;
         return null;
     }
-    /** The fixed slot blocks painted as grids for {@code tab}: result, crafting, armour column, inventory, hotbar, offhand. */
-    public List<SlotGroup> fixedGroups(EquipmentTab tab){
-        List<SlotGroup> out=new ArrayList<>();
-        int[][] blocks={{0,1,1},{1,2,2},{5,1,4},{9,9,3},{36,9,1},{45,1,1},{46,1,4}};
-        for(int[] b:blocks){Rect r=fixed(b[0],tab);if(r!=null)out.add(new SlotGroup(r.x(),r.y(),b[1],b[2],0));}
-        return out;
-    }
-    /** The curio grid blocks for {@code count} cells on the current page. */
-    public List<SlotGroup> curioGroups(int count){return SlotGroup.curios(cell(0),columns,count);}
     public Optional<Rect> place(int screenWidth,int screenHeight,List<Rect> reserved){
         int cx=(screenWidth-width)/2,cy=(screenHeight-height)/2;
         Rect center=new Rect(cx,cy,width,height);

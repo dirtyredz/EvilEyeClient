@@ -32,7 +32,7 @@ public final class SlotGroupPreview {
                 out.setRGB(x, y, PANEL);
             }
         }
-        List<SlotGroup> groups = layout.fixedGroups(EquipmentTab.EQUIPMENT);
+        List<SlotGroup> groups = SlotGroups.fixed(layout, EquipmentTab.EQUIPMENT);
         List<Blit> blits = new ArrayList<>();
         for (SlotGroup g : groups) {
             blits.addAll(legacy ? legacyCells(g) : SlotGroupArt.cells(g));

@@ -73,7 +73,7 @@ public final class PickupLayout {
         int height = (int) (guiHeight / scale);
         int edgeX = (int) (offsetX / scale);
         int edgeY = (int) (offsetY / scale);
-        int anchor = corner.bottom() ? height - ROW - edgeY : edgeY;
+        int anchor = corner.anchorY(height, ROW, edgeY);
         int step = corner.bottom() ? ROW : -ROW;
 
         float totalAge = 0F;
@@ -89,7 +89,7 @@ public final class PickupLayout {
         for (int i = 0; i < widths.length; i++) {
             boolean visible = corner.bottom() ? y < anchor + step : y > anchor + step;
             if (visible) {
-                int x = corner.right() ? width - widths[i] - edgeX : edgeX;
+                int x = corner.anchorX(width, widths[i], edgeX);
                 float fade = move ? clamp((float) (y - anchor) / step) : ages[i];
                 placements.add(new Placement(i, x, y, fade));
             }

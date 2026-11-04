@@ -1,7 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPainter;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Files;
@@ -31,8 +30,8 @@ class EquipmentSlotRenderingTest {
         assertEquals(2, screen.split("SlotGroupPainter[.]cells[(]", -1).length - 1);
         assertEquals(1, screen.split("SlotGroupPainter[.]outline[(]", -1).length - 1);
         assertEquals(1, screen.split("SlotGroupPainter[.]arrow[(]", -1).length - 1);
-        assertTrue(screen.contains("EquipmentPainter.placeholder("));
-        assertTrue(screen.contains("EquipmentPainter.inactive("));
+        assertTrue(screen.contains("SlotStatePainter.placeholder("));
+        assertTrue(screen.contains("SlotStatePainter.inactive("));
         assertEquals(18, EquipmentLayout.SLOT);
     }
 }
