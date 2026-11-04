@@ -15,10 +15,12 @@ class EquipmentSlotRenderingTest {
     @Test void groupPainterSamplesThemedInventoryTextureWithoutProceduralFills() throws Exception {
         String painter = Files.readString(Path.of(
                 "src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/slotgrid/SlotGroupPainter.java"));
+        String art = Files.readString(Path.of(
+                "src/main/java/io/github/dirtyredz/evileyeclient/inventory/equipment/slotgrid/SlotGroupArt.java"));
         assertFalse(painter.contains("g.fill("), "Slot grids must not paint fixed-color bevels");
         assertTrue(painter.contains("textures/gui/container/inventory.png"));
-        assertTrue(painter.contains("LIGHT_CELL = {7, 83}"));
-        assertTrue(painter.contains("DARK_CELL = {25, 83}"));
+        assertTrue(art.contains("LIGHT_CELL = {25, 101}"));
+        assertTrue(art.contains("DARK_CELL = {7, 101}"));
         assertTrue(painter.contains("TEX = 256"));
     }
 

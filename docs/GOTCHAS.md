@@ -8,6 +8,10 @@
 - CozyUI inventory.png slot art (logical px): cells start (7,83), 18px pitch, the row separator is a cell's last
   pixel row; outline x 6..169, y 82..136 (hotbar y 140..158); crafting outline x 96..133, y 16..52; result outline
   x 152..171, y 26..44; arrow (137,31) 12x10. Columns alternate light/dark; the hotbar starts dark.
+  The art is opaque and panel-coloured around the outline arc (about 3px) and the arrow: never blit those as
+  rectangles. Cell row 0 / column 0 carry the arc; sample interior row 1 (the light cell is at column 1).
+- To check slot-group painting without a client, run `SlotGroupPreview` (src/test, not a test) with the
+  CozyUI inventory.png: it writes a 4x PNG of the exact blit list; pass `legacy` for 0.10.2's sampling.
 - The pause logo must call vanilla `Button.renderWidget` and suppress only its text; a custom flat fill
   bypasses the active pack's button sprites. The shared logo texture and settings controls are unchanged.
 - Equipment's outer rectangle includes tabs. The box starts at `EquipmentTab.FRAME_TOP`; reserve the

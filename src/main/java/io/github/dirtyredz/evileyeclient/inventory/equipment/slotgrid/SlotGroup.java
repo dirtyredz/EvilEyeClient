@@ -17,8 +17,8 @@ import java.util.List;
  */
 public record SlotGroup(int x, int y, int columns, int rows, int phase) {
     public static final int CELL = EquipmentLayout.SLOT;
-    /** Pixels taken from each corner of the sampled outline (CozyUI's arc is about five logical pixels). */
-    public static final int CORNER = 5;
+    /** Side of the square at each outline corner that holds the rounded arc (CozyUI's arc spans about 3 pixels). */
+    public static final int CORNER = 4;
 
     public enum Corner { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT }
 
@@ -27,8 +27,12 @@ public record SlotGroup(int x, int y, int columns, int rows, int phase) {
         return ((column + row + phase) & 1) == 0;
     }
 
+    /**
+     * The cell's paint rectangle. Every row but the last is 18 tall (17 of cell plus the separator line); the last
+     * is 17, because the outline's bottom edge takes the row the separator would have used.
+     */
     public Rect cell(int column, int row) {
-        return new Rect(x + column * CELL, y + row * CELL, CELL, CELL);
+        return new Rect(x + column * CELL, y + row * CELL, CELL, row == rows - 1 ? CELL - 1 : CELL);
     }
 
     /** The outline's outer rectangle. */
@@ -63,13 +67,6 @@ public record SlotGroup(int x, int y, int columns, int rows, int phase) {
     public Rect right() {
         Rect b = border();
         return new Rect(b.right() - 1, b.y() + CORNER, 1, b.height() - 2 * CORNER);
-    }
-
-    /** Whether the cell under {@code corner} is a light cell, so its baked-in corner shading matches the cell. */
-    public boolean lightCorner(Corner corner) {
-        int column = corner == Corner.TOP_LEFT || corner == Corner.BOTTOM_LEFT ? 0 : columns - 1;
-        int row = corner == Corner.TOP_LEFT || corner == Corner.TOP_RIGHT ? 0 : rows - 1;
-        return light(column, row);
     }
 
     /** Crafting arrow size (CozyUI/vanilla inventory art) and its placement relative to the result slot cell. */

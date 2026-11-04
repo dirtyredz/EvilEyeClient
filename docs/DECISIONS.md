@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-11-04 - Client 0.10.3 clean cells, transparent corners and arrow
+
+0.10.2 sampled opaque art as rectangles, so the 5px corner squares and the 12x10 arrow carried CozyUI panel-colour
+pixels (square box, grey arrow box) and every cell sampled row 0, whose first pixel is the outline arc. Now:
+cells come from interior row 1 (light (25,101), dark (7,101), 18x18; the last row of a group is 17 tall because
+the outline bottom owns that row); the outline is 1px stretched edges plus 4x4 arc silhouettes; the arrow is a
+silhouette. Silhouettes are `PixelMask`s painted as 1px-tall runs so nothing outside the curve is drawn. Draw
+lists are pure `Blit` data from `SlotGroupArt`, so a test-scope `SlotGroupPreview` composites the exact blits
+offline (see docs/GOTCHAS.md).
+
 ## 2026-11-04 - Client 0.10.2 slot groups match CozyUI
 
 Replace the single-cell sample with `SlotGroup` (pure geometry) and `SlotGroupPainter` (blits) in
