@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ActionRailLayoutTest {
     private static final Rect PANEL = new Rect(100, 50, 176, 166), SCREEN = new Rect(0, 0, 400, 300);
     @Test void exactViewerRectangleContainsEveryButtonAndGap() {
-        var p = ActionRailLayout.place(PANEL, SCREEN, 4, ActionRailSettings.DEFAULT, List.of()).orElseThrow();
+        var p = ActionRailLayout.place(PANEL, SCREEN, 4, ActionRailSettings.DEFAULT, List.of(), List.of()).orElseThrow();
         assertEquals(new Rect(278, 50, 18, 78), p.bounds());
         for (int i = 0; i < 4; i++) {
             assertEquals(new Rect(278, 50 + i * 20, 18, 18), p.buttons().get(i));
@@ -19,7 +19,7 @@ class ActionRailLayoutTest {
     }
     @Test void sameGeometryForEveryPanelWidthIncludingDank() {
         for (int width : new int[]{176, 200, 248, 304}) {
-            var p = ActionRailLayout.place(new Rect(20, 10, width, 200), SCREEN, 2, ActionRailSettings.DEFAULT, List.of()).orElseThrow();
+            var p = ActionRailLayout.place(new Rect(20, 10, width, 200), SCREEN, 2, ActionRailSettings.DEFAULT, List.of(), List.of()).orElseThrow();
             assertEquals(22 + width, p.bounds().x());
             assertEquals(10, p.bounds().y());
         }
@@ -35,7 +35,7 @@ class ActionRailLayoutTest {
                 occupied.add(new Rect(panel.x() + 11 + i % tier[1] * 18,
                         panel.y() + 17 + i / tier[1] * 18, 18, 18));
             var rail = ActionRailLayout.place(panel, SCREEN, 4,
-                    ActionRailSettings.DEFAULT, occupied).orElseThrow();
+                    ActionRailSettings.DEFAULT, occupied, List.of()).orElseThrow();
             assertEquals(panel.x() + panel.width() + 2, rail.bounds().x());
             assertEquals(4, rail.buttons().size());
             occupied.forEach(slot -> assertFalse(slot.overlaps(rail.bounds())));
@@ -43,12 +43,12 @@ class ActionRailLayoutTest {
         }
     }
     @Test void hidesWhenClippedOccupiedDisabledOrEmpty() {
-        assertTrue(ActionRailLayout.place(PANEL, new Rect(0,0,295,300), 4, ActionRailSettings.DEFAULT, List.of()).isEmpty());
-        assertTrue(ActionRailLayout.place(PANEL, new Rect(0,0,400,127), 4, ActionRailSettings.DEFAULT, List.of()).isEmpty());
-        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 4, ActionRailSettings.DEFAULT, List.of(new Rect(278,69,1,1))).isEmpty());
-        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 0, ActionRailSettings.DEFAULT, List.of()).isEmpty());
-        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 4, new ActionRailSettings(false, ActionRailSettings.Side.RIGHT,0,0), List.of()).isEmpty());
-        assertTrue(ActionRailLayout.place(new Rect(Integer.MAX_VALUE,0,176,166), SCREEN, 4, ActionRailSettings.DEFAULT,List.of()).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL, new Rect(0,0,295,300), 4, ActionRailSettings.DEFAULT, List.of(), List.of()).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL, new Rect(0,0,400,127), 4, ActionRailSettings.DEFAULT, List.of(), List.of()).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 4, ActionRailSettings.DEFAULT, List.of(new Rect(278,69,1,1)), List.of()).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 0, ActionRailSettings.DEFAULT, List.of(), List.of()).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 4, new ActionRailSettings(false, ActionRailSettings.Side.RIGHT,0,0), List.of(), List.of()).isEmpty());
+        assertTrue(ActionRailLayout.place(new Rect(Integer.MAX_VALUE,0,176,166), SCREEN, 4, ActionRailSettings.DEFAULT,List.of(),List.of()).isEmpty());
     }
     @Test void attachedTabsPushTheColumnBelowThemInsteadOfHidingIt() {
         // Sophisticated Backpacks: the settings tab hangs off the panel's right edge at the top.
@@ -68,9 +68,9 @@ class ActionRailLayoutTest {
     }
     @Test void leftSideAndOffsetsAreExplicitAndStillCollisionChecked() {
         var settings = new ActionRailSettings(true, ActionRailSettings.Side.LEFT, 3, 5);
-        var p = ActionRailLayout.place(PANEL, SCREEN, 1, settings, List.of()).orElseThrow();
+        var p = ActionRailLayout.place(PANEL, SCREEN, 1, settings, List.of(), List.of()).orElseThrow();
         assertEquals(new Rect(77,55,18,18),p.bounds());
-        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 1, settings, List.of(p.bounds())).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 1, settings, List.of(p.bounds()), List.of()).isEmpty());
     }
     @Test void defaultEffectsAndOperatorSidebarStayClearAndReservationsHideConflicts() {
         assertFalse(EffectSettings.DEFAULT.inventory().right());
@@ -84,9 +84,9 @@ class ActionRailLayoutTest {
         assertTrue(effects.fits());
         for (int i = 0; i < effects.xs().length; i++)
             occupied.add(new Rect(effects.xs()[i],effects.ys()[i],effects.width(),effects.height()));
-        var rail = ActionRailLayout.place(PANEL,SCREEN,4,ActionRailSettings.DEFAULT,occupied).orElseThrow();
+        var rail = ActionRailLayout.place(PANEL,SCREEN,4,ActionRailSettings.DEFAULT,occupied,List.of()).orElseThrow();
         occupied.forEach(r -> assertFalse(r.overlaps(rail.bounds())));
         occupied.add(rail.bounds()); // saved right-side effects or another mod's button
-        assertTrue(ActionRailLayout.place(PANEL,SCREEN,4,ActionRailSettings.DEFAULT,occupied).isEmpty());
+        assertTrue(ActionRailLayout.place(PANEL,SCREEN,4,ActionRailSettings.DEFAULT,occupied,List.of()).isEmpty());
     }
 }

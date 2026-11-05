@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.integration.dank;
+package io.github.dirtyredz.evileyeclient.integration.storage.dank;
 
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;

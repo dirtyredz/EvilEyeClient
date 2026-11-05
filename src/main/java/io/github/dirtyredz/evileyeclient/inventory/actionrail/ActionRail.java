@@ -2,6 +2,7 @@ package io.github.dirtyredz.evileyeclient.inventory.actionrail;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
 import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
+import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SophisticatedTabs;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TransferTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.mixin.AbstractContainerScreenAccess;

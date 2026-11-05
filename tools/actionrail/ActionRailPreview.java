@@ -19,7 +19,7 @@ public class ActionRailPreview {
         g.setFont(new Font("SansSerif",Font.PLAIN,6));
         g.setColor(new Color(0x9aaabb)); g.drawString("Java2D layout preview - 0.6.1 - all four actions available",12,26);
         var panel = new ActionRailLayout.Rect(108,44,176,166);
-        var rail = ActionRailLayout.place(panel,new ActionRailLayout.Rect(0,0,400,280),4,ActionRailSettings.DEFAULT,List.of()).orElseThrow();
+        var rail = ActionRailLayout.place(panel,new ActionRailLayout.Rect(0,0,400,280),4,ActionRailSettings.DEFAULT,List.of(),List.of()).orElseThrow();
         g.setColor(new Color(0xc6c6c6));g.fillRoundRect(panel.x(),panel.y(),panel.width(),panel.height(),4,4);
         g.setColor(new Color(0xffffff));g.drawLine(110,45,280,45);
         g.setFont(new Font("SansSerif",Font.PLAIN,7));g.setColor(new Color(0x333333));g.drawString("Chest",116,55);

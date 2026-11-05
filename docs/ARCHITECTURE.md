@@ -196,7 +196,7 @@ The screen uses GuiGraphics and owned widgets, without Modern UI. Pause placemen
 
 ## Action rail (0.6.1)
 
-inventory/actionrail owns the pure column layout, settings snapshot and screen adapter. The adapter refreshes capabilities and collision bounds before rendering and viewer queries. Both ScreenAreas plugins expose the same actual bounding rectangle. InventorySortInput shares its existing sorting submission with the rail; no server protocol changes. The sidebar keeps operator commands and lends its trash widget to the rail. Effects remain independently configured and are collision reservations.
+inventory/actionrail owns the pure column layout, settings snapshot and screen adapter. The adapter refreshes capabilities and collision bounds before rendering and viewer queries. Both ScreenAreas plugins expose the same actual bounding rectangle. InventorySortInput shares its existing sorting submission with the rail; no server protocol changes. The sidebar keeps operator commands and lends its trash widget to the rail. Effects remain independently configured and are collision reservations. The layout takes a `tabs` input: tab rectangles a screen attaches to its own edges (Sophisticated Core screens, read reflectively by `integration/storage/sophisticated/SophisticatedTabs`) are not child widgets, so the column slides below them instead of overlapping. Effect widgets are never drawn on known storage screens (`hud/effects/StorageScreenPolicy`, fed by `integration/storage/StorageScreens`), beside the panel or in the HUD.
 
 0.7.1 separates menu-lifetime button presence from request readiness. Known sort/transfer controls
 remain visually stable during token consumption; each press still rechecks the live bridge. Settings,

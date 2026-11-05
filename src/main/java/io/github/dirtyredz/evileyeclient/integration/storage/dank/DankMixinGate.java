@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.integration.dank;
+package io.github.dirtyredz.evileyeclient.integration.storage.dank;
 
 import java.util.List;
 import java.util.Set;

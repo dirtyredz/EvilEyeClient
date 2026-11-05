@@ -20,6 +20,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/hud/pickup/render/` — entry sprites and the fade buffer
 - `…/hud/pickup/mixin/` — take-packet seam; nothing else may live here
 - `…/hud/effects/` — effect widget settings, grid layout, arrangement cache, renderer, HUD and screen handlers
+- `…/hud/effects/StorageScreenPolicy` hides effect widgets on known storage screens (list lives in `integration/storage/StorageScreens`)
 - `…/hud/effects/mixin/` — menu-type accessor; nothing else may live here
 - `…/hud/health/` — heart palettes, layout and the health layer
 - `…/hud/health/atlas/` — GUI atlas source deriving tinted hearts; pixel tint math
@@ -53,7 +54,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/recipebook/` — recipe-book button hiding and its setting
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
-- `…/inventory/actionrail/` — unified action rail beside container screens: reflective Sophisticated tab rectangles the rail slides below, widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
+- `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
 - `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
 - `…/inventory/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
 - `…/inventory/sorting/` — `SortOrder` (pure facts and comparator), `ComponentOrder`, `CreativeOrderCache`, `InventorySortInput` (key/mouse dispatch), `SortRequestState` (single-use token guard)
@@ -64,8 +65,10 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/integration/` — loader-gated adapters, one folder per mod below; `tweaks/` is the inter-mod hand-off to Evil Eye Tweaks (pick-up, food, equipment, cosmetic armour, sort, transfer, refill, settings); `emi/` (exclusion areas, equipment recipe fill; `emi/mixin/` JEI-bridge slot lookup), `jei/`, `enderio/` (screen z-leak guard), `professions/` (JEI villager category) and `thirst/` (Thirst Was Taken overlays) hold the rest
 - `…/integration/curios/` — Curios slot stacks for the magnet widget; entry routing from Curios's key and inventory button to the equipment panel (names no Curios type)
 - `…/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
-- `…/integration/dank/` — client sync policy and mixin gate for Dank storage
-- `…/integration/dank/mixin/` — `DankInventoryMixin`, preventing client auto-sort during slot writes; nothing else may live here
+- `…/integration/storage/` — storage-mod integrations: `StorageScreens` is the single pure list of known storage-screen class prefixes (Sophisticated, Dank, EnderChests)
+- `…/integration/storage/dank/` — client sync policy and mixin gate for Dank storage
+- `…/integration/storage/sophisticated/` — `SophisticatedTabs`: reflective read of Sophisticated Core screens' attached tab rectangles for the action rail
+- `…/integration/storage/dank/mixin/` — `DankInventoryMixin`, preventing client auto-sort during slot writes; nothing else may live here
 - `…/integration/interstellaris/` — loader gate and null-camera policy
 - `…/integration/interstellaris/mixin/` — ShipGravity orientation guard; nothing else may live here
 - `…/integration/settings/` — exposes only the local CLIENT spec to the settings screen (`OwnedConfigDiscovery`); remote providers arrive through `tweaks/TweaksSettingsBridge`
@@ -110,7 +113,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 | Cosmetic armour display | `inventory/cosmeticarmor/CosmeticArmorState`, `CosmeticArmorRenderPolicy` (pure), `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `CosmeticArmorSettings`, `mixin/PlayerRendererMixin` | Draws own and other players' cosmetic armour by swapping the armour list around the player render |
 | Curios entry | `integration/curios/CuriosEquipmentIntegration`, `mixin/CuriosClientEventHandlerMixin`, `mixin/CuriosButtonMixin` | Replace only Curios's opening request with the panel's, when available |
 | Tweaks hand-off | `integration/tweaks/TweaksBridge` (enqueue and the one receive loop), `EquipmentTweaksBridge`, `CosmeticArmorTweaksBridge`, `SortTweaksBridge`, `TransferTweaksBridge`, `RefillTweaksBridge`, `TweaksSettingsBridge` | Each bridge owns its feature's messages; `TweaksBridge.process` checks the sender, offers each message to every bridge's `accept` and warns on unknown ones |
-| Other integrations | `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*`, `dank/*`, `interstellaris/*` | Optional mods, each loaded only when present |
+| Other integrations | `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*`, `storage/dank/*`, `interstellaris/*` | Optional mods, each loaded only when present |
 
 ## Dependency direction
 

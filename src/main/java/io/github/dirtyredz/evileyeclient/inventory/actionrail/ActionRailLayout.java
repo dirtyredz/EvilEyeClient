@@ -20,15 +20,10 @@ public final class ActionRailLayout {
         }
     }
 
-
     public record Placement(Rect bounds, List<Rect> buttons) { }
-    public static Optional<Placement> place(Rect panel, Rect screen, int count,
-            ActionRailSettings settings, List<Rect> occupied) {
-        return place(panel, screen, count, settings, occupied, List.of());
-    }
 
     /**
-     * As above, but {@code tabs} (tabs a screen attaches to its own edges, e.g. Sophisticated Backpacks' settings tab)
+     * Places the column. {@code tabs} (tabs a screen attaches to its own edges, e.g. Sophisticated Backpacks' settings tab)
      * are not a reason to hide the rail: the column slides down to sit just below any tab it would cover.
      */
     public static Optional<Placement> place(Rect panel, Rect screen, int count,

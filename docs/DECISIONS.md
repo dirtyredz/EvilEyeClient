@@ -21,7 +21,7 @@ deliberate owner option for vanilla chests, and these mods are the ones that att
 check stops the in-world HUD drawing behind them. The action rail avoids Sophisticated Core screens' attached tabs
 (not child widgets, so invisible to the collision list) by reading `getUpgradeSettingsControl().getTabRectangles()`
 reflectively (`SophisticatedTabs`, no compile dependency) and sliding down below them (`ActionRailLayout` `tabs`
-argument) rather than hiding. Lives in `inventory/actionrail/` because it is only meaningful to the rail.
+argument) rather than hiding. Lives in `integration/storage/sophisticated/`; the storage-mod screen class prefixes have one home, `integration/storage/StorageScreens`.
 
 ## 2026-11-04 - Client 0.10.3 clean cells, transparent corners and arrow
 

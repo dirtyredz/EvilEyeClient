@@ -1,5 +1,6 @@
-package io.github.dirtyredz.evileyeclient.inventory.actionrail;
+package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated;
 
+import io.github.dirtyredz.evileyeclient.integration.storage.StorageScreens;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
 
@@ -15,7 +16,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * (no compile dependency; other mods' screens are never touched) and inert if the API ever changes.
  */
 public final class SophisticatedTabs {
-    private static final String PACKAGE = "net.p3pp3rf1y.sophisticated";
     private static final Map<Class<?>, Optional<Method[]>> ACCESSORS = new ConcurrentHashMap<>();
 
     private SophisticatedTabs() {
@@ -24,7 +24,7 @@ public final class SophisticatedTabs {
     /** Tab rectangles in screen coordinates; empty for any other screen or on any reflection failure. */
     @SuppressWarnings("unchecked")
     public static List<Rect2i> of(Screen screen) {
-        if (!screen.getClass().getName().startsWith(PACKAGE)) {
+        if (!StorageScreens.isSophisticated(screen.getClass().getName())) {
             return List.of();
         }
         Optional<Method[]> accessors = ACCESSORS.computeIfAbsent(screen.getClass(), SophisticatedTabs::find);
