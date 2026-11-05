@@ -10,6 +10,8 @@
   "evileye_client.sidebar.night": "Set time to night",
   "evileye_client.sidebar.rain": "Toggle rain",
   "evileye_client.sidebar.trash_can": "Trash can",
+  "evileye_client.storage_tab.backpack": "Open %s",
+  "evileye_client.storage_tab.pouch": "Open %s",
   "evileye_client.equipment.title": "Equipment",
   "evileye_client.equipment.too_small": "The equipment panel needs a larger window or a smaller GUI scale (at least 304 x 196 GUI pixels beside the inventory buttons). Using the Curios screen instead.",
   "evileye_client.equipment.visibility": "Visibility...",

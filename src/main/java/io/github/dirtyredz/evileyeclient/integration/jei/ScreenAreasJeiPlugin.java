@@ -35,6 +35,7 @@ public final class ScreenAreasJeiPlugin implements IModPlugin {
                 List<Rect2i> areas = new ArrayList<>(ScreenEffects.areas(screen));
                 areas.addAll(InventorySidebar.areas(screen));
                 areas.addAll(io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.areas(screen));
+                areas.addAll(io.github.dirtyredz.evileyeclient.inventory.storagetabs.StorageTabs.areas(screen));
                 return areas;
             }
         });

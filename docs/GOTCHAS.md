@@ -154,3 +154,8 @@ If both a settings save and its rollback fail, the editor rereads and validates 
 - **A missing v2 transfer capability cannot mean ALL for a plain click.** Matching requests fail closed
   against older Tweaks; Shift-click retains legacy ALL. Shift state must be sampled on activation,
   not during screen initialization. Matching needs Tweaks 0.11.0 on both sides.
+
+## Storage tabs (0.11.0)
+
+- **The tabs mirror other mods' key handlers by reflection; re-check them after a bump.** Backpack: `PlayerInventoryProvider.get().findBackpack(player, consumer)` and `new BackpackOpenPayload()` (Sophisticated Backpacks 3.26.20). Pouch: `EnderChests.CURIO_SCANNER`, `IOpenable$Type.POUCH`, `IOpenable.openInventory(stack, player)`, `PacketOpenBag(String, Type)`, `Services.NETWORK.sendToServer` (EnderChests 1.0 / Shetiphian Core 1.1). Any miss makes the adapter inert and its tab stays hidden; nothing logs. The Sophisticated keybind sends nothing while a container screen is open with no hovered backpack slot, so the tabs deliberately send what the key sends outside a screen.
+- **Tabs are child widgets, so the action rail treats them as occupied.** They sit above (or below) the panel while the rail sits beside it; a large negative `actionRail.offsetY` could make the rail hide itself.

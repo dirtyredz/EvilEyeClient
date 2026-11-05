@@ -1,5 +1,18 @@
 # Decisions
 
+## 2026-11-05 - Client 0.11.0 storage tabs reuse each mod's own open request
+
+The inventory and equipment screens gain a Sophisticated Backpack tab and an Ender Pouch tab. Both are client-only:
+Sophisticated's key sends an empty `BackpackOpenPayload` (the server opens the first backpack across the inventory
+and the Curios back slot) and EnderChests' key runs `openCarriedBag(POUCH)` (Curios scan, else main inventory from
+the last slot; `openInventory` on the client, then `PacketOpenBag`), so the tabs repeat those requests and need no
+Tweaks or server code. Visibility reuses the same lookups (`PlayerInventoryProvider.findBackpack`, the pouch scan), so
+a tab appears exactly when the key would succeed. Both adapters are reflection-only (`integration/storage/`): no compile
+dependency, inert on an API change, and the mod loads without either mod. Placement is a pure row above the panel
+(then below) rather than the sidebar grid, because the sidebar is a configurable corner grid of command buttons and the
+equipment panel's own tabs fill its top edge. Rejected: a tab back to the inventory on the storage screens (needs
+per-mod screen hooks and Sophisticated's attached-tab layout) and a setting (none requested).
+
 ## 2026-11-04 - One shared `hud/ScreenCorner`
 
 `FpsSettings.Corner`, `SidebarLayout.Corner`, `PickupSettings.ScreenCorner` and the four corners of

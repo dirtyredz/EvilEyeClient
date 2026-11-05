@@ -307,3 +307,7 @@ Click either move arrow to move matching items; Shift-click to move all. Matchin
 component and uses the destination's existing types, topping up before filling empty slots. Requires
 Tweaks 0.11.0 for matching; older Tweaks still supports Shift-click ALL. Direction and storage eligibility
 are unchanged.
+
+## Storage tabs (`inventory/storagetabs/`, 0.11.0)
+
+Two item-icon tabs in a row above the survival inventory and the equipment panel (below it when there is no room; hidden when neither fits): the equipped Sophisticated Backpack and the EnderChests Ender Pouch. Each sends the request its mod's open key sends (`BackpackOpenPayload()`; `PacketOpenBag(location, POUCH)` after the client-side `openInventory`), found through reflective adapters in `integration/storage/`, so the mod loads without either storage mod. A tab shows only while the key would find its target (checked once per tick, so equipping or dropping updates it live), never while the equipment visibility editor is open, and recipe viewers get the row as an exclusion area. No setting yet; creative inventory and the storage screens themselves carry no tab (no way back to the inventory yet).

@@ -54,6 +54,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/recipebook/` — recipe-book button hiding and its setting
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
+- `…/inventory/storagetabs/` — storage tabs above the inventory and equipment panels: tab ids and visibility policy, row layout (pure), widget, the screen adapter
 - `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
 - `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
 - `…/inventory/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
@@ -67,7 +68,8 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
 - `…/integration/storage/` — storage-mod integrations: `StorageScreens` is the single pure list of known storage-screen class prefixes (Sophisticated, Dank, EnderChests)
 - `…/integration/storage/dank/` — client sync policy and mixin gate for Dank storage
-- `…/integration/storage/sophisticated/` — `SophisticatedTabs`: reflective read of Sophisticated Core screens' attached tab rectangles for the action rail
+- `…/integration/storage/sophisticated/` — `SophisticatedTabs`: reflective read of Sophisticated Core screens' attached tab rectangles for the action rail; `BackpackOpener`: reflective find/open of the backpack its open key would open
+- `…/integration/storage/enderchests/` — `PouchOpener`: reflective find/open of the Ender Pouch its open-pouch key would open
 - `…/integration/storage/dank/mixin/` — `DankInventoryMixin`, preventing client auto-sort during slot writes; nothing else may live here
 - `…/integration/interstellaris/` — loader gate and null-camera policy
 - `…/integration/interstellaris/mixin/` — ShipGravity orientation guard; nothing else may live here
@@ -106,6 +108,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 | Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
 | Recipe-book button | `inventory/recipebook/RecipeBookButton`, `RecipeBookSettings` | Hides the vanilla button on crafting screens (EMI and JEI replace it) |
 | Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
+| Storage tabs | `inventory/storagetabs/StorageTab`, `StorageTabPolicy`, `StorageTabLayout` (pure), `StorageTabWidget`, `StorageTabs` | Backpack and Ender Pouch tabs on the inventory and equipment screens; targets via `integration/storage/*Opener`, rectangles shared with EMI and JEI |
 | Action rail | `inventory/actionrail/*`, `inventory/actions/*`, `inventory/refill/*`, `inventory/sorting/*` | Unified sort/transfer/refill widgets, single-use sort tokens, client sync policy |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |

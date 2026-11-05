@@ -19,6 +19,7 @@ import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorSt
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookButton;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
+import io.github.dirtyredz.evileyeclient.inventory.storagetabs.StorageTabs;
 import io.github.dirtyredz.evileyeclient.screens.advancements.AdvancementScreens;
 import io.github.dirtyredz.evileyeclient.screens.controls.ControlsScreens;
 import io.github.dirtyredz.evileyeclient.hud.pickup.PickupHud;
@@ -98,6 +99,10 @@ final class ClientBootstrap {
         io.github.dirtyredz.evileyeclient.placement.PlacementInput.register(modBus);
         io.github.dirtyredz.evileyeclient.inventory.sorting.InventorySortInput.register(modBus);
         io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.register();
+        // Storage tabs register after the rail so a render pass sees the rail's placement before choosing its own.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, ScreenEvent.Init.Post.class, StorageTabs::onScreenInit);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Pre.class, StorageTabs::onRender);
+        NeoForge.EVENT_BUS.addListener(ScreenEvent.Closing.class, StorageTabs::onClosing);
         io.github.dirtyredz.evileyeclient.inventory.refill.AutoRefillClient.register();
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
 

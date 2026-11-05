@@ -23,6 +23,9 @@ public final class ScreenAreasEmiPlugin implements EmiPlugin {
             for (Rect2i area : io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.areas(screen)) {
                 consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
             }
+            for (Rect2i area : io.github.dirtyredz.evileyeclient.inventory.storagetabs.StorageTabs.areas(screen)) {
+                consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
+            }
             for (Rect2i area : InventorySidebar.areas(screen)) {
                 consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
             }
