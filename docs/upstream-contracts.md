@@ -235,3 +235,15 @@ Round-4 sorting follows DEFAULT/SEARCH_TAB: localized custom name (blank last), 
 ## Settings visual reference (2026-11-02)
 
 ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar declares LGPL-3.0-or-later. The approved reference notes describe rounded panels, an icon rail, tabs and restrained accents. The settings screen is an independent GuiGraphics implementation: no Modern UI code, translations, fonts or assets were copied, and no Modern UI dependency was added. Removing Modern UI in wave 6 does not require this screen to be rewritten.
+
+## Storage tabs (0.11.0)
+
+Read-only inspection of the Stable cache jars (2026-11-05). Mirrored by reflection in `integration/storage/`:
+
+- Sophisticated Backpacks 3.26.20: key (no GUI) sends `new BackpackOpenPayload()` via `PacketDistributor.sendToServer`; the server
+  opens the first backpack from `PlayerInventoryProvider.runOnBackpacks` (inventory, offhand, armour, Curios). Client lookup:
+  `PlayerInventoryProvider.get().findBackpack(Player, BackpackInventorySlotConsumer)` (`accept(ItemStack, String, String, int)`).
+- EnderChests 1.0 + Shetiphian Core 1.1: `EventHandlerClient.openCarriedBag(IOpenable.Type.POUCH)` = `EnderChests.CURIO_SCANNER`
+  (`BiFunction<LivingEntity, Type, Pair<String, ItemStack>>`, location `curio|<id>|<index>`), else `Inventory.items` from the last slot
+  with `Type.test(ItemStack)`; then `IOpenable.openInventory(ItemStack, Player)` on the client and
+  `Services.NETWORK.sendToServer(new PacketOpenBag(location, Type))` (location `inventory|<i>` for the scan).

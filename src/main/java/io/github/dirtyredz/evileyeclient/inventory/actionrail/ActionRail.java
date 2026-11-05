@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.actionrail;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
-import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
+import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SophisticatedTabs;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TransferTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
@@ -91,14 +91,8 @@ public final class ActionRail {
                 i == 2 ? ClientConfig.sorting() : ClientConfig.transfers(), applicable[i]);
         int count = 0;
         for (boolean present : applicable) if (present) count++;
-        var occupied = new ArrayList<Rect>();
-        for (var slot : screen.getMenu().slots) if (slot.isActive())
-            occupied.add(new Rect(screen.getGuiLeft() + slot.x - 1, screen.getGuiTop() + slot.y - 1, 18, 18));
-        for (var child : screen.children()) if (child instanceof AbstractWidget widget
-                && widget.visible && !state.widgets.contains(widget))
-            occupied.add(new Rect(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
-        ScreenEffects.areas(screen).forEach(r -> occupied.add(rect(r)));
-        InventorySidebar.areas(screen).forEach(r -> occupied.add(rect(r)));
+        // Placed first: nothing placed after the rail (ScreenObstacles.PlacedAfterRail) counts as an obstacle.
+        var occupied = ScreenObstacles.of(screen, state.widgets, true).stream().map(ActionRail::rect).toList();
         var placement = ActionRailLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
                 new Rect(0, 0, screen.width, screen.height), count, ClientConfig.actionRail(), occupied,
                 SophisticatedTabs.of(screen).stream().map(ActionRail::rect).toList());

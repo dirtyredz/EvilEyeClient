@@ -4,8 +4,7 @@ import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.widget.Bounds;
-import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
-import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
+import io.github.dirtyredz.evileyeclient.integration.ViewerExclusions;
 import net.minecraft.client.renderer.Rect2i;
 
 /**
@@ -17,16 +16,7 @@ public final class ScreenAreasEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
         registry.addGenericExclusionArea((screen, consumer) -> {
-            for (Rect2i area : ScreenEffects.areas(screen)) {
-                consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
-            }
-            for (Rect2i area : io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.areas(screen)) {
-                consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
-            }
-            for (Rect2i area : io.github.dirtyredz.evileyeclient.inventory.storagetabs.StorageTabs.areas(screen)) {
-                consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
-            }
-            for (Rect2i area : InventorySidebar.areas(screen)) {
+            for (Rect2i area : ViewerExclusions.areas(screen)) {
                 consumer.accept(new Bounds(area.getX(), area.getY(), area.getWidth(), area.getHeight()));
             }
         });

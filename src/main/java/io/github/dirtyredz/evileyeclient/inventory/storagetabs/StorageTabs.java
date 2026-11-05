@@ -1,14 +1,10 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
-import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
-import io.github.dirtyredz.evileyeclient.integration.storage.enderchests.PouchOpener;
-import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.BackpackOpener;
 import io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
-import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
+import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -97,7 +93,7 @@ public final class StorageTabs {
             state.checkedTick = player.tickCount;
             state.icons.clear();
             for (StorageTabWidget widget : state.widgets) {
-                find(widget.tab(), player).ifPresent(stack -> state.icons.put(widget.tab(), stack));
+                widget.tab().target().find(player).ifPresent(stack -> state.icons.put(widget.tab(), stack));
             }
         }
         EquipmentView view = EquipmentView.of(screen);
@@ -117,13 +113,9 @@ public final class StorageTabs {
     }
 
     private static List<Rect> occupied(AbstractContainerScreen<?> screen, State state) {
+        // The rail is placed first and ignores these widgets, so its areas are read here, never the other way round.
         List<Rect> occupied = new ArrayList<>();
-        for (var child : screen.children()) {
-            if (child instanceof AbstractWidget widget && widget.visible && !state.widgets.contains(widget)) {
-                occupied.add(new Rect(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
-            }
-        }
-        for (List<Rect2i> areas : List.of(ScreenEffects.areas(screen), InventorySidebar.areas(screen), ActionRail.areas(screen))) {
+        for (List<Rect2i> areas : List.of(ScreenObstacles.of(screen, state.widgets, false), ActionRail.areas(screen))) {
             for (Rect2i r : areas) {
                 occupied.add(new Rect(r.getX(), r.getY(), r.getWidth(), r.getHeight()));
             }
@@ -131,25 +123,11 @@ public final class StorageTabs {
         return occupied;
     }
 
-    private static Optional<ItemStack> find(StorageTab tab, LocalPlayer player) {
-        return switch (tab) {
-            case BACKPACK -> BackpackOpener.find(player);
-            case POUCH -> PouchOpener.find(player).map(PouchOpener.Hit::stack);
-        };
-    }
-
     private static void open(StorageTab tab) {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) {
             return;
         }
-        switch (tab) {
-            case BACKPACK -> {
-                if (BackpackOpener.find(player).isPresent()) {
-                    BackpackOpener.open();
-                }
-            }
-            case POUCH -> PouchOpener.find(player).ifPresent(hit -> PouchOpener.open(player, hit));
-        }
+        tab.target().open(player);
     }
 }

@@ -231,3 +231,16 @@ Both transfer buttons pass direction and TransferClick.matching(Screen.hasShiftD
 The transfer_request_v2 IMC callback accepts a CompoundTag containing ToPlayer and Matching booleans;
 Tweaks owns channel negotiation, tokens and the wire payload. A plain click never falls back to ALL.
 Shift-click can use the legacy v1 callback when v2 is unavailable. No inventory mutation is predicted.
+
+## Storage tabs (0.11.0)
+
+`inventory/storagetabs/` adds a Sophisticated Backpack tab and an Ender Pouch tab to the survival inventory and the equipment
+panel. Each `StorageTab` holds a `StorageTarget` (find, open) that delegates to a reflective adapter in `integration/storage/`
+(`BackpackOpener`, `PouchOpener`): no compile dependency, inert on an API change, and the mod loads without either mod. Opening
+repeats the request each mod's own key sends; the mirrored signatures are in `docs/upstream-contracts.md`.
+
+Availability is polled once per client tick from the render pass (`StorageTabs.refresh`), reusing the key's own lookup so a tab shows
+exactly when the key would find its target; `StorageTabPolicy` (pure) also hides both while the equipment visibility editor is open.
+`StorageTabLayout` (pure) puts the row above the panel flush right, else below it, else nowhere, clear of `ScreenObstacles.of` (other
+widgets, effects, sidebar) and `ActionRail.areas`. The dependency is one-way: the rail is placed first from `ScreenObstacles`, which
+skips `PlacedAfterRail` widgets (the tabs), and the tabs read the rail's areas. EMI and JEI get the row through `ViewerExclusions`.

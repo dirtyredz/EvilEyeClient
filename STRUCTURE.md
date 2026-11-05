@@ -55,6 +55,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
 - `…/inventory/storagetabs/` — storage tabs above the inventory and equipment panels: tab ids and visibility policy, row layout (pure), widget, the screen adapter
+- `…/inventory/obstacles/` — `ScreenObstacles`: the one collector of what occupies a container screen's margins (widgets, effects, sidebar, optionally slots) for the rail and the tabs
 - `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
 - `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
 - `…/inventory/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
@@ -64,6 +65,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/options/resourcepacks/` — resource-pack policy (pure parser) and its application
 - `…/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
 - `…/integration/` — loader-gated adapters, one folder per mod below; `tweaks/` is the inter-mod hand-off to Evil Eye Tweaks (pick-up, food, equipment, cosmetic armour, sort, transfer, refill, settings); `emi/` (exclusion areas, equipment recipe fill; `emi/mixin/` JEI-bridge slot lookup), `jei/`, `enderio/` (screen z-leak guard), `professions/` (JEI villager category) and `thirst/` (Thirst Was Taken overlays) hold the rest
+- `…/integration/` also holds `ViewerExclusions`, the one list of our rectangles EMI and JEI adapters hand to the viewers
 - `…/integration/curios/` — Curios slot stacks for the magnet widget; entry routing from Curios's key and inventory button to the equipment panel (names no Curios type)
 - `…/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
 - `…/integration/storage/` — storage-mod integrations: `StorageScreens` is the single pure list of known storage-screen class prefixes (Sophisticated, Dank, EnderChests)

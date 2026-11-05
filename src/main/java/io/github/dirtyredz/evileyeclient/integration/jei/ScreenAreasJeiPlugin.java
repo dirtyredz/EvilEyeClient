@@ -1,8 +1,7 @@
 package io.github.dirtyredz.evileyeclient.integration.jei;
 
 import io.github.dirtyredz.evileyeclient.EvilEyeClient;
-import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
-import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
+import io.github.dirtyredz.evileyeclient.integration.ViewerExclusions;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
@@ -12,7 +11,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -32,11 +30,7 @@ public final class ScreenAreasJeiPlugin implements IModPlugin {
         registration.addGenericGuiContainerHandler(AbstractContainerScreen.class, new IGuiContainerHandler<AbstractContainerScreen<?>>() {
             @Override
             public List<Rect2i> getGuiExtraAreas(AbstractContainerScreen<?> screen) {
-                List<Rect2i> areas = new ArrayList<>(ScreenEffects.areas(screen));
-                areas.addAll(InventorySidebar.areas(screen));
-                areas.addAll(io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.areas(screen));
-                areas.addAll(io.github.dirtyredz.evileyeclient.inventory.storagetabs.StorageTabs.areas(screen));
-                return areas;
+                return ViewerExclusions.areas(screen);
             }
         });
     }

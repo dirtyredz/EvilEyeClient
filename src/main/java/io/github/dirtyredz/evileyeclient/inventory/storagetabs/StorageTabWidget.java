@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
+import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -8,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
 /** One storage tab: the target's item on a faint square, hidden until its target exists. */
-final class StorageTabWidget extends AbstractButton {
+final class StorageTabWidget extends AbstractButton implements ScreenObstacles.PlacedAfterRail {
     private static final int BACKGROUND = 0x40000000;
     private static final int HOVER = 0x60FFFFFF;
 
