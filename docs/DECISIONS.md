@@ -13,6 +13,16 @@ Same pass: the Tweaks inter-mod receive loop moved from `EquipmentTweaksBridge` 
 `*Section` config classes to `config/sections/`, and `inventory/equipment/` was split into `info/`, `layout/`,
 `menu/` and `paint/` (see STRUCTURE.md).
 
+## 2026-11-05 - Client 0.10.4 storage-screen overlaps
+
+Effect widgets are suppressed on a fixed list of storage screens by class-name prefix (`StorageScreenPolicy`:
+Sophisticated family, Dank Storage, EnderChests), not on every non-inventory container: `effectsEverywhere` is a
+deliberate owner option for vanilla chests, and these mods are the ones that attach their own side panels. The same
+check stops the in-world HUD drawing behind them. The action rail avoids Sophisticated Core screens' attached tabs
+(not child widgets, so invisible to the collision list) by reading `getUpgradeSettingsControl().getTabRectangles()`
+reflectively (`SophisticatedTabs`, no compile dependency) and sliding down below them (`ActionRailLayout` `tabs`
+argument) rather than hiding. Lives in `inventory/actionrail/` because it is only meaningful to the rail.
+
 ## 2026-11-04 - Client 0.10.3 clean cells, transparent corners and arrow
 
 0.10.2 sampled opaque art as rectangles, so the 5px corner squares and the 12x10 arrow carried CozyUI panel-colour

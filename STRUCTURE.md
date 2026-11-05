@@ -53,7 +53,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/recipebook/` — recipe-book button hiding and its setting
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
-- `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
+- `…/inventory/actionrail/` — unified action rail beside container screens: reflective Sophisticated tab rectangles the rail slides below, widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
 - `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
 - `…/inventory/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
 - `…/inventory/sorting/` — `SortOrder` (pure facts and comparator), `ComponentOrder`, `CreativeOrderCache`, `InventorySortInput` (key/mouse dispatch), `SortRequestState` (single-use token guard)

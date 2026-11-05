@@ -99,7 +99,8 @@ public final class ActionRail {
         ScreenEffects.areas(screen).forEach(r -> occupied.add(rect(r)));
         InventorySidebar.areas(screen).forEach(r -> occupied.add(rect(r)));
         var placement = ActionRailLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
-                new Rect(0, 0, screen.width, screen.height), count, ClientConfig.actionRail(), occupied);
+                new Rect(0, 0, screen.width, screen.height), count, ClientConfig.actionRail(), occupied,
+                SophisticatedTabs.of(screen).stream().map(ActionRail::rect).toList());
         if (placement.isEmpty()) return;
         state.bounds = placement.get().bounds();
         int index = 0;

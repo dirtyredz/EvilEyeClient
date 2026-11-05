@@ -102,6 +102,11 @@ public final class ScreenEffects {
                 && ClientConfig.effects().inventory().type() != WidgetType.NONE;
     }
 
+    /** Whether {@code screen} is a storage screen that never shows effect widgets (neither beside it nor in the HUD). */
+    public static boolean hidesEffects(Screen screen) {
+        return screen != null && StorageScreenPolicy.hidesEffects(screen.getClass().getName());
+    }
+
     private static boolean arrange(AbstractContainerScreen<?> screen) {
         Minecraft minecraft = Minecraft.getInstance();
         Renderer renderer = ClientConfig.effects().inventory();
@@ -121,7 +126,8 @@ public final class ScreenEffects {
     private static boolean supports(Screen screen) {
         // The equipment panel uses the whole width it is given; the HUD keeps showing effects instead (also for saved
         // configs whose blacklist predates the panel).
-        if (!(screen instanceof AbstractContainerScreen<?> container) || EquipmentView.of(screen) != null) {
+        if (!(screen instanceof AbstractContainerScreen<?> container) || EquipmentView.of(screen) != null
+                || hidesEffects(screen)) {
             return false;
         }
         ScreenOptions options = ClientConfig.effects().screens();

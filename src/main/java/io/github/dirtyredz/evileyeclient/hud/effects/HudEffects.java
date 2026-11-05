@@ -28,7 +28,7 @@ public final class HudEffects {
         event.setCanceled(true);
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.player == null || minecraft.getDebugOverlay().showDebugScreen()
-                || ScreenEffects.showsEffects(minecraft.screen)) {
+                || ScreenEffects.showsEffects(minecraft.screen) || ScreenEffects.hidesEffects(minecraft.screen)) {
             return;
         }
         Renderer renderer = ClientConfig.effects().hud();

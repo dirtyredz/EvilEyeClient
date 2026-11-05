@@ -24,13 +24,31 @@ public final class ActionRailLayout {
     public record Placement(Rect bounds, List<Rect> buttons) { }
     public static Optional<Placement> place(Rect panel, Rect screen, int count,
             ActionRailSettings settings, List<Rect> occupied) {
+        return place(panel, screen, count, settings, occupied, List.of());
+    }
+
+    /**
+     * As above, but {@code tabs} (tabs a screen attaches to its own edges, e.g. Sophisticated Backpacks' settings tab)
+     * are not a reason to hide the rail: the column slides down to sit just below any tab it would cover.
+     */
+    public static Optional<Placement> place(Rect panel, Rect screen, int count,
+            ActionRailSettings settings, List<Rect> occupied, List<Rect> tabs) {
         if (!settings.enabled() || count <= 0 || count > 4) return Optional.empty();
         try {
             int x = Math.toIntExact(settings.side() == ActionRailSettings.Side.RIGHT
                     ? (long) panel.x() + panel.width() + GAP + settings.offsetX()
                     : (long) panel.x() - GAP - SIZE - settings.offsetX());
-            int y = Math.toIntExact((long) panel.y() + settings.offsetY());
-            Rect bounds = new Rect(x, y, SIZE, count * (SIZE + GAP) - GAP);
+            int height = count * (SIZE + GAP) - GAP;
+            long top = (long) panel.y() + settings.offsetY();
+            for (int pass = 0; pass <= tabs.size(); pass++) {
+                Rect column = new Rect(x, Math.toIntExact(top), SIZE, height);
+                long clear = top;
+                for (Rect tab : tabs) if (column.overlaps(tab)) clear = Math.max(clear, (long) tab.y() + tab.height() + GAP);
+                if (clear == top) break;
+                top = clear;
+            }
+            int y = Math.toIntExact(top);
+            Rect bounds = new Rect(x, y, SIZE, height);
             if (!screen.contains(bounds) || bounds.overlaps(panel)
                     || occupied.stream().anyMatch(bounds::overlaps)) return Optional.empty();
             var buttons = java.util.stream.IntStream.range(0, count)

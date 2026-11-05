@@ -50,6 +50,22 @@ class ActionRailLayoutTest {
         assertTrue(ActionRailLayout.place(PANEL, SCREEN, 4, new ActionRailSettings(false, ActionRailSettings.Side.RIGHT,0,0), List.of()).isEmpty());
         assertTrue(ActionRailLayout.place(new Rect(Integer.MAX_VALUE,0,176,166), SCREEN, 4, ActionRailSettings.DEFAULT,List.of()).isEmpty());
     }
+    @Test void attachedTabsPushTheColumnBelowThemInsteadOfHidingIt() {
+        // Sophisticated Backpacks: the settings tab hangs off the panel's right edge at the top.
+        var tab = new Rect(276, 50, 24, 30);
+        var p = ActionRailLayout.place(PANEL, SCREEN, 1, ActionRailSettings.DEFAULT, List.of(), List.of(tab)).orElseThrow();
+        assertEquals(new Rect(278, 82, 18, 18), p.bounds());
+        assertFalse(tab.overlaps(p.bounds()));
+        // Stacked tabs are all cleared; tabs elsewhere (or none) change nothing.
+        var tabs = List.of(tab, new Rect(276, 82, 24, 30), new Rect(276, 250, 24, 30));
+        assertEquals(114, ActionRailLayout.place(PANEL, SCREEN, 2, ActionRailSettings.DEFAULT, List.of(), tabs).orElseThrow().bounds().y());
+        assertEquals(50, ActionRailLayout.place(PANEL, SCREEN, 1, ActionRailSettings.DEFAULT, List.of(), List.of(new Rect(10, 50, 24, 30))).orElseThrow().bounds().y());
+        assertEquals(50, ActionRailLayout.place(PANEL, SCREEN, 1, ActionRailSettings.DEFAULT, List.of(), List.of()).orElseThrow().bounds().y());
+    }
+    @Test void aTabColumnTooTallToClearStillHidesTheRail() {
+        var wall = new Rect(276, 0, 24, 300);
+        assertTrue(ActionRailLayout.place(PANEL, SCREEN, 1, ActionRailSettings.DEFAULT, List.of(), List.of(wall)).isEmpty());
+    }
     @Test void leftSideAndOffsetsAreExplicitAndStillCollisionChecked() {
         var settings = new ActionRailSettings(true, ActionRailSettings.Side.LEFT, 3, 5);
         var p = ActionRailLayout.place(PANEL, SCREEN, 1, settings, List.of()).orElseThrow();
