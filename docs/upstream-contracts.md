@@ -247,3 +247,13 @@ Read-only inspection of the Stable cache jars (2026-11-05). Mirrored by reflecti
   (`BiFunction<LivingEntity, Type, Pair<String, ItemStack>>`, location `curio|<id>|<index>`), else `Inventory.items` from the last slot
   with `Type.test(ItemStack)`; then `IOpenable.openInventory(ItemStack, Player)` on the client and
   `Services.NETWORK.sendToServer(new PacketOpenBag(location, Type))` (location `inventory|<i>` for the scan).
+
+## Embedded storage tabs (0.12.0)
+
+Sophisticated Backpacks 3.26.20.2244 + Sophisticated Core 1.5.28.2458 (compile-only, loader-gated) that `EmbeddedBackpackScreen` depends on:
+- `BackpackScreen(BackpackContainer, Inventory, Component)` constructor; `BackpackScreen.keyPressed` closes on the inventory key when the context is not opened from the inventory.
+- `StorageScreenBase.updateDimensionsAndSlotPositions(int)` (private, called reflectively): visible rows = `min((h - 114) / 18, rows)`, `imageHeight = 114 + getStorageInventoryHeight(rows)` with `getStorageInventoryHeight(rows) = rows * 18`, `imageWidth = slotsOnLine * 18 + 14`. `resize(mc, w, h)` calls it with `h`, so a resize must go through the same reserved height.
+- `StorageContainerMenuBase.isStorageInventorySlot(int)` to tell storage slots from player slots.
+- `getUpgradeSettingsControl().getTabRectangles()` (the existing `SophisticatedTabs` read) for the action rail and exclusion areas.
+
+EnderChests 1.0: `EnderChests.CURIO_SCANNER` and `IOpenable.Type` BAG / POUCH, used by `PouchOpener.findEnder` (pouch first, else bag) for the tab icon; the storage itself is served by Tweaks' menu.
