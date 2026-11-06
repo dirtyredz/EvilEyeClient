@@ -34,9 +34,9 @@ class EquipmentInteractionPolicyTest {
     }
 
     @Test
-    void onlyInventoryAndCraftingAreAutomaticTargets() {
+    void onlyInventoryCraftingAndStorageAreAutomaticTargets() {
         for (Kind kind : Kind.values()) {
-            boolean expected = kind == Kind.INVENTORY || kind == Kind.CRAFTING;
+            boolean expected = kind == Kind.INVENTORY || kind == Kind.CRAFTING || kind == Kind.STORAGE;
             assertEquals(expected, EquipmentInteractionPolicy.automaticTarget(kind), kind.toString());
         }
         assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.COSMETIC_ARMOR));
@@ -44,6 +44,8 @@ class EquipmentInteractionPolicyTest {
         assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.COSMETIC_CURIO));
         assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.ARMOR));
         assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.OFFHAND));
+        assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.UPGRADE));
+        assertTrue(EquipmentInteractionPolicy.interactable(Kind.UPGRADE, true, false));
     }
 
     @Test

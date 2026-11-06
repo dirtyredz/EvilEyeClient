@@ -14,16 +14,20 @@ public final class EquipmentPanelPainter {
     private EquipmentPanelPainter() {
     }
 
-    /** Fills the panel and draws its border, leaving the selected tab's join in the top edge open. */
-    public static void frame(GuiGraphics g, int left, int top, int width, int height, EquipmentTab tab) {
+    /** Fills the panel and draws its border, leaving the selected tab's join ({@code selected}, panel-relative) open. */
+    public static void frame(GuiGraphics g, int left, int top, int width, int height, Rect selected) {
         int frameTop = top + EquipmentTab.FRAME_TOP;
         g.fill(left, frameTop, left + width, top + height, EquipmentPanelStyle.PANEL);
-        Rect selected = tab.bounds(width);
         g.fill(left, frameTop, left + selected.x() + 1, frameTop + 1, EquipmentPanelStyle.BORDER);
         g.fill(left + selected.right() - 1, frameTop, left + width, frameTop + 1, EquipmentPanelStyle.BORDER);
         g.fill(left, frameTop, left + 1, top + height, EquipmentPanelStyle.BORDER);
         g.fill(left + width - 1, frameTop, left + width, top + height, EquipmentPanelStyle.BORDER);
         g.fill(left, top + height - 1, left + width, top + height, EquipmentPanelStyle.BORDER);
+    }
+
+    /** A heading at panel-relative ({@code x}, {@code y}) in the panel's heading colour. */
+    public static void heading(GuiGraphics g, Font font, Component text, int left, int top, int x, int y) {
+        g.drawString(font, text, left + x, top + y, HEADING, false);
     }
 
     /** The heading above the curio grid. */

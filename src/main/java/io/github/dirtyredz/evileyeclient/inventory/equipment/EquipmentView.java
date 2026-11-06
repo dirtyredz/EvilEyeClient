@@ -9,9 +9,10 @@ import net.minecraft.world.inventory.Slot;
 import java.util.Arrays;
 
 /**
- * What other features need to know about an open equipment panel: its bounds, which menu indices input may reach,
- * which may be automatic gesture targets, and whether a modal editor holds input. The screen keeps it current; the
- * sidebar, gestures, effect widgets and recipe viewers read it through {@link #of(Screen)}.
+ * What other features need to know about an open panel screen (equipment or a storage tab): its bounds, which menu
+ * indices input may reach, which may be automatic gesture targets, and whether a modal editor holds input. The screen
+ * keeps it current; the sidebar, gestures, effect widgets, storage tabs and recipe viewers read it through
+ * {@link #of(Screen)}.
  */
 public final class EquipmentView {
     private Rect2i bounds = new Rect2i(0, 0, 0, 0);
@@ -19,19 +20,24 @@ public final class EquipmentView {
     private boolean[] onScreen = new boolean[0];
     private boolean modal;
 
-    /** The view of {@code screen}, or {@code null} when it is not the equipment panel. */
-    public static EquipmentView of(Screen screen) {
-        return screen instanceof EquipmentScreen equipment ? equipment.view() : null;
+    /** A panel screen (the equipment screen or a storage tab) that keeps a view current. */
+    public interface Holder {
+        EquipmentView equipmentView();
     }
 
-    void update(Rect2i bounds, Kind[] kinds, boolean[] onScreen, boolean modal) {
+    /** The view of {@code screen}, or {@code null} when it is not a panel screen. */
+    public static EquipmentView of(Screen screen) {
+        return screen instanceof Holder holder ? holder.equipmentView() : null;
+    }
+
+    public void update(Rect2i bounds, Kind[] kinds, boolean[] onScreen, boolean modal) {
         this.bounds = bounds;
         this.kinds = kinds.clone();
         this.onScreen = onScreen.clone();
         this.modal = modal;
     }
 
-    void setModal(boolean modal) {
+    public void setModal(boolean modal) {
         this.modal = modal;
     }
 

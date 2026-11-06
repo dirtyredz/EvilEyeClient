@@ -24,7 +24,7 @@ public final class SophisticatedTabs {
     /** Tab rectangles in screen coordinates; empty for any other screen or on any reflection failure. */
     @SuppressWarnings("unchecked")
     public static List<Rect2i> of(Screen screen) {
-        if (!StorageScreens.isSophisticated(screen.getClass().getName())) {
+        if (!StorageScreens.isSophisticated(screen.getClass())) {
             return List.of();
         }
         Optional<Method[]> accessors = ACCESSORS.computeIfAbsent(screen.getClass(), SophisticatedTabs::find);

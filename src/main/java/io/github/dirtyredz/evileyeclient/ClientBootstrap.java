@@ -57,6 +57,7 @@ final class ClientBootstrap {
         modBus.addListener(ModConfigEvent.Reloading.class, ClientConfig::onConfigEvent);
         modBus.addListener(InterModEnqueueEvent.class, TweaksBridge::enqueue);
         modBus.addListener(InterModEnqueueEvent.class, EquipmentTweaksBridge::enqueue);
+        modBus.addListener(InterModEnqueueEvent.class, io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentStorageTweaksBridge::enqueue);
         modBus.addListener(InterModEnqueueEvent.class, CosmeticArmorTweaksBridge::enqueue);
         modBus.addListener(InterModProcessEvent.class, TweaksBridge::process);
         modBus.addListener(RegisterGuiLayersEvent.class, ClientBootstrap::registerLayers);
@@ -116,6 +117,8 @@ final class ClientBootstrap {
         }
 
         // Equipment panel and cosmetic armour (the screen opens through Evil Eye Tweaks; rendering is a mixin)
+        io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.InventoryKeyInterceptor.register();
+        io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanelTabs.register();
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, CosmeticArmorState::onLoggingOut);
 
         if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {

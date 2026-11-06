@@ -30,7 +30,7 @@ public final class PouchOpener {
     private PouchOpener() {
     }
 
-    private record Handles(Field scanner, Object pouch, Method matches, Class<?> openable, Method openClient,
+    private record Handles(Field scanner, Object pouch, Object bag, Method matches, Class<?> openable, Method openClient,
                            Constructor<?> packet, Field network, Method send) {
     }
 
@@ -39,15 +39,29 @@ public final class PouchOpener {
     }
 
     /** The pouch the open key would open, or empty when there is none or the API is unavailable. */
-    @SuppressWarnings("unchecked")
     public static Optional<Hit> find(Player player) {
+        Handles h = handles();
+        return h == null ? Optional.empty() : find(player, h, h.pouch);
+    }
+
+    /**
+     * What the embedded Ender tab opens (Evil Eye Tweaks' choice, mirrored for the tab icon): a pouch when there is
+     * one, otherwise a bag, each found the way the native keys find them.
+     */
+    public static Optional<Hit> findEnder(Player player) {
         Handles h = handles();
         if (h == null) {
             return Optional.empty();
         }
+        Optional<Hit> pouch = find(player, h, h.pouch);
+        return pouch.isPresent() || h.bag == null ? pouch : find(player, h, h.bag);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Optional<Hit> find(Player player, Handles h, Object type) {
         try {
             BiFunction<Object, Object, Object> scanner = (BiFunction<Object, Object, Object>) h.scanner.get(null);
-            Object scanned = scanner == null ? null : scanner.apply(player, h.pouch);
+            Object scanned = scanner == null ? null : scanner.apply(player, type);
             if (scanned instanceof Pair<?, ?> pair && pair.getFirst() instanceof String location
                     && pair.getSecond() instanceof ItemStack stack && h.openable.isInstance(stack.getItem())) {
                 return Optional.of(new Hit(location, stack));
@@ -55,7 +69,7 @@ public final class PouchOpener {
             NonNullList<ItemStack> items = player.getInventory().items;
             for (int i = items.size() - 1; i >= 0; i--) {
                 ItemStack stack = items.get(i);
-                if (!stack.isEmpty() && h.openable.isInstance(stack.getItem()) && (boolean) h.matches.invoke(h.pouch, stack)) {
+                if (!stack.isEmpty() && h.openable.isInstance(stack.getItem()) && (boolean) h.matches.invoke(type, stack)) {
                     return Optional.of(new Hit("inventory|" + i, stack));
                 }
             }
@@ -100,7 +114,11 @@ public final class PouchOpener {
                 return null;
             }
             Object pouch = null;
+            Object bag = null;
             for (Object constant : type.getEnumConstants()) {
+                if ("BAG".equals(((Enum<?>) constant).name())) {
+                    bag = constant;
+                }
                 if ("POUCH".equals(((Enum<?>) constant).name())) {
                     pouch = constant;
                 }
@@ -109,7 +127,7 @@ public final class PouchOpener {
                 ReflectionWarnings.warnOnce("pouch.resolve", "IOpenable$Type has no POUCH constant");
                 return null;
             }
-            return new Handles(Class.forName(BASE + "EnderChests", false, loader).getField("CURIO_SCANNER"), pouch,
+            return new Handles(Class.forName(BASE + "EnderChests", false, loader).getField("CURIO_SCANNER"), pouch, bag,
                     type.getMethod("test", ItemStack.class), openable,
                     openable.getMethod("openInventory", ItemStack.class, Player.class),
                     packet.getConstructor(String.class, type), services.getField("NETWORK"),

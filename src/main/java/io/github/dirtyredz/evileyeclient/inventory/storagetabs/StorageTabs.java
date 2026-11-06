@@ -2,6 +2,8 @@ package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
 import io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentScreen;
+import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentStorageTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
 import net.minecraft.client.Minecraft;
@@ -80,7 +82,10 @@ public final class StorageTabs {
     }
 
     private static boolean eligible(Screen screen) {
-        return screen instanceof InventoryScreen || EquipmentView.of(screen) != null;
+        // With embedded storage negotiated the panel has real Backpack and Ender tabs; the squares stay on the inventory
+        // (and on the panel only as the fallback for servers without it).
+        return screen instanceof InventoryScreen
+                || EquipmentView.of(screen) != null && !EquipmentStorageTweaksBridge.available() && screen instanceof EquipmentScreen;
     }
 
     private static void refresh(Screen current) {
