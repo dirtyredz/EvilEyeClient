@@ -1,6 +1,6 @@
-package io.github.dirtyredz.evileyeclient.inventory.actions;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.actions;
 
-import io.github.dirtyredz.evileyeclient.inventory.actions.InventoryActionPolicy.*;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.actions.InventoryActionPolicy.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

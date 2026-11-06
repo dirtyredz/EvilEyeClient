@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.refill;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.refill;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.RefillTweaksBridge;

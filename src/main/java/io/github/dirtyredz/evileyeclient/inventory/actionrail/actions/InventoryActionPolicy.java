@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.actions;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.actions;
 
 /** Eligibility facts extracted by the screen adapter, after viewers have had an opportunity to consume input. */
 public final class InventoryActionPolicy {

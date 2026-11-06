@@ -10,7 +10,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 
 - `…/` — mod entry (`EvilEyeClient`) and client registration (`ClientBootstrap`); no feature logic
 - `…/config/` — the client config spec (`ClientConfig`), colour parsing, `StringChoice` (enum names stored as validated strings, choice metadata for the settings catalog) and `SmallSections`
-- `…/config/sections/` — one `*Section` class per large feature, each building its spec leaves and reading an immutable settings snapshot
+- `…/config/sections/` — one `*Section` class per large feature, each building its spec leaves and reading an immutable settings snapshot; `EquipmentSettings`, the equipment panel's settings record, sits beside `EquipmentSection`
 - `…/warnings/` — experimental-warning settings
 - `…/warnings/mixin/` — create-world and open-world prompt seams; nothing else may live here
 - `…/placement/` — pure settings, target geometry and sequence policy; common read-only PlacementRay; client reach-around, placement/breaking controllers and input lifetime
@@ -40,11 +40,10 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/screens/settings/model/` — drafts, validation, conflicts and global search
 - `…/screens/settings/render/` — original panels, colour swatches and descriptions
 - `…/screens/settings/widgets/` — navigation, compact controls, ordered lists, the pause-only `LogoButton`
-- `…/inventory/equipment/` — equipment panel, exactly ten entries (`EquipmentScreen` over Tweaks' menu, `EquipmentView` with its `Holder` interface: what other features may read about an open panel screen, plus eight folders)
+- `…/inventory/equipment/` — equipment panel, exactly ten entries: `EquipmentScreen` over Tweaks' menu, `EnderStorageScreen` (the Ender Pouch/Bag tab over Tweaks' storage menu; names no Tweaks type), `EquipmentView` with its `Holder` interface (what other features may read about an open panel screen), plus seven folders
 - `…/inventory/equipment/info/` — attributes and effects tab: panel (reads attributes and live effects), column/page layout and formatting
 - `…/inventory/equipment/layout/` — pure panel geometry: layout, growing slot grid, `PanelTab` (Equipment, Cosmetics, Info, Backpack, Ender), `EquipmentTabPolicy` (visible order, fallback), `EquipmentStrip` (tabs by visible index), `EquipmentStorageLayout` (Ender grid and scroll), curio viewport, EMI recipe-transfer layout
-- `…/inventory/equipment/navigation/` — how the panel is entered and switched: `EquipmentEntry` (`tryOpen`), `EquipmentSettings`, `EquipmentPanelTabs` (the strip shared by all three panel screens), `PanelTransitions` (pure pending-switch state), `InventoryKeyInterceptor` (inventory key opens the panel)
-- `…/inventory/equipment/storage/` — `EnderStorageScreen`, the Ender Pouch/Bag tab over Tweaks' storage menu
+- `…/inventory/equipment/navigation/` — how the panel is entered and switched, and what the three panel screens share: `EquipmentPanel` (the one `register()` entry point and the embedded-storage seam, including `embeddedStorageNegotiated()`), `StorageTabSource` (the port the integration bridge implements: availability, icon per `PanelTab`, `request(target)`), `PanelShell` (composed helper: strip state and buttons, `opened`, tab-set rebuild, frame paint, `removed` cleanup), `PanelTabState` (which tabs are visible and their icons), `EquipmentPanelTabs` (strip buttons and selection), `EquipmentEntry` (`tryOpen`), `PanelTransitions` (pure pending-switch state), `InventoryKeyInterceptor`; imports nothing from `integration/`
 - `…/inventory/equipment/menu/` — everything about Tweaks' menu: description, slot placement, interaction policy (pure), visibility editor
 - `…/inventory/equipment/paint/` — panel palette (`EquipmentPanelStyle`), panel frame and labels (`EquipmentPanelPainter`), placeholder and inactive-slot states (`SlotStatePainter`), attached tab buttons (`EquipmentTabButton`)
 - `…/inventory/equipment/slotgrid/` — slot group art: cell parity, outline rects, curio split and `SlotGroups` (pure) and the blits that draw them
@@ -57,11 +56,11 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
 - `…/inventory/storagetabs/` — storage tab squares: on the vanilla inventory screen (row above or below), and on the equipment panel's strip only as the fallback when embedded storage is unavailable; tab ids and visibility policy, layout (pure; strip slots come from `inventory/equipment/layout/EquipmentStrip`), widget, the screen adapter. Reads `equipment/layout` (geometry) and `equipment/paint` (`EquipmentPanelStyle`)
-- `…/inventory/obstacles/` — `ScreenObstacles`: the one collector of what occupies a container screen's margins (widgets, effects, sidebar, optionally slots) for the rail and the tabs
-- `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
-- `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
-- `…/inventory/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
-- `…/inventory/sorting/` — `SortOrder` (pure facts and comparator), `ComponentOrder`, `CreativeOrderCache`, `InventorySortInput` (key/mouse dispatch), `SortRequestState` (single-use token guard)
+- `…/inventory/actionrail/obstacles/` — `ScreenObstacles`: the one collector of what occupies a container screen's margins (widgets, effects, sidebar, optionally slots) for the rail and the tabs
+- `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`; grouping parent of the rail's cluster: `actions/`, `refill/`, `sorting/` and `obstacles/` below
+- `…/inventory/actionrail/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
+- `…/inventory/actionrail/refill/` — negotiated, GUI-suspended auto-refill client preferences and state
+- `…/inventory/actionrail/sorting/` — `SortOrder` (pure facts and comparator), `ComponentOrder`, `CreativeOrderCache`, `InventorySortInput` (key/mouse dispatch), `SortRequestState` (single-use token guard)
 - `…/options/defaults/` — first-install key, options and server-list defaults (pure key rules plus the applier)
 - `…/options/defaults/mixin/` — options-load and key-mapping seams; nothing else may live here
 - `…/options/resourcepacks/` — resource-pack policy (pure parser) and its application
@@ -112,16 +111,16 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 | Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
 | Recipe-book button | `inventory/recipebook/RecipeBookButton`, `RecipeBookSettings` | Hides the vanilla button on crafting screens (EMI and JEI replace it) |
 | Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
-| Storage tabs | `inventory/storagetabs/StorageTab`, `StorageTabPolicy`, `StorageTabLayout` (pure), `StorageTabWidget`, `StorageTabs` | Backpack and Ender Pouch squares: a row above or below the vanilla inventory (`place`); on the panel's strip (`inStrip`) only as the legacy fallback without embedded storage; targets via `integration/storage/*Opener`, rectangles shared with EMI and JEI |
-| Panel navigation | `inventory/equipment/navigation/*`, `layout/PanelTab`, `EquipmentTabPolicy`, `EquipmentStrip` | One strip over three screens, local vs server tab switches, pending transitions, inventory-key interception |
-| Embedded storage | `inventory/equipment/storage/EnderStorageScreen`, `layout/EquipmentStorageLayout` (pure), `integration/storage/sophisticated/EmbeddedBackpackScreen(s)`, `integration/tweaks/EquipmentStorageTweaksBridge` | Backpack and Ender tabs inside the panel over Tweaks' `equipment_storage` menu; screen chosen by the description's Kind |
-| Action rail | `inventory/actionrail/*`, `inventory/actions/*`, `inventory/refill/*`, `inventory/sorting/*` | Unified sort/transfer/refill widgets, single-use sort tokens, client sync policy |
+| Storage tabs | `inventory/storagetabs/StorageTab`, `StorageTabPolicy`, `StorageTabLayout` (pure), `StorageTabWidget`, `StorageTabs` | Backpack and Ender Pouch squares: a row above or below the vanilla inventory (`place`); on the panel's strip (`inStrip`) only as the legacy fallback without embedded storage; targets via `integration/storage/*Opener`; the strip fallback test is `EquipmentPanel.embeddedStorageNegotiated()`, rectangles shared with EMI and JEI |
+| Panel navigation | `inventory/equipment/navigation/*` (`EquipmentPanel`, `PanelShell`, `PanelTabState`, `EquipmentPanelTabs`, `StorageTabSource`), `layout/PanelTab`, `EquipmentTabPolicy`, `EquipmentStrip` | One strip over three screens, local vs server tab switches, pending transitions, inventory-key interception; the shell is composed into each screen, the storage seam is a port the integration implements |
+| Embedded storage | `inventory/equipment/EnderStorageScreen`, `layout/EquipmentStorageLayout` (pure), `integration/storage/sophisticated/EmbeddedBackpackScreen(s)`, `integration/tweaks/EquipmentStorageTweaksBridge`, `EmbeddedStorageTabs` (the `StorageTabSource`) | Backpack and Ender tabs inside the panel over Tweaks' `equipment_storage` menu; screen chosen by the description's Kind |
+| Action rail | `inventory/actionrail/*`, `actionrail/actions/*`, `actionrail/refill/*`, `actionrail/sorting/*`, `actionrail/obstacles/*` | Unified sort/transfer/refill widgets, single-use sort tokens, client sync policy |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
-| Equipment panel | `inventory/equipment/EquipmentScreen`, `EquipmentView`, `navigation/*`, `storage/*`, `menu/*`, `layout/*`, `info/*`, `paint/*`, `slotgrid/*` | Presentation over Tweaks' equipment menu: `menu/EquipmentSlotPlacer` places its slots, `paint/EquipmentPanelPainter` draws the chrome, the screen routes input |
+| Equipment panel | `inventory/equipment/EquipmentScreen`, `EnderStorageScreen`, `EquipmentView`, `navigation/*`, `menu/*`, `layout/*`, `info/*`, `paint/*`, `slotgrid/*` | Presentation over Tweaks' equipment menu: `menu/EquipmentSlotPlacer` places its slots, `paint/EquipmentPanelPainter` draws the chrome, the screen routes input |
 | Cosmetic armour display | `inventory/cosmeticarmor/CosmeticArmorState`, `CosmeticArmorRenderPolicy` (pure), `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `CosmeticArmorSettings`, `mixin/PlayerRendererMixin` | Draws own and other players' cosmetic armour by swapping the armour list around the player render |
 | Curios entry | `integration/curios/CuriosEquipmentIntegration`, `mixin/CuriosClientEventHandlerMixin`, `mixin/CuriosButtonMixin` | Replace only Curios's opening request with the panel's, when available |
-| Tweaks hand-off | `integration/tweaks/TweaksBridge` (enqueue and the one receive loop), `EquipmentTweaksBridge`, `EquipmentStorageTweaksBridge`, `CosmeticArmorTweaksBridge`, `SortTweaksBridge`, `TransferTweaksBridge`, `RefillTweaksBridge`, `TweaksSettingsBridge` | Each bridge owns its feature's messages; `TweaksBridge.process` checks the sender, offers each message to every bridge's `accept` and warns on unknown ones |
+| Tweaks hand-off | `integration/tweaks/TweaksBridge` (enqueue and the one receive loop), `EquipmentTweaksBridge`, `EquipmentStorageTweaksBridge` (registers `EmbeddedStorageTabs` into the panel), `CosmeticArmorTweaksBridge`, `SortTweaksBridge`, `TransferTweaksBridge`, `RefillTweaksBridge`, `TweaksSettingsBridge` | Each bridge owns its feature's messages; `TweaksBridge.process` checks the sender, offers each message to every bridge's `accept` and warns on unknown ones |
 | Other integrations | `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*`, `storage/dank/*`, `interstellaris/*` | Optional mods, each loaded only when present |
 
 ## Dependency direction
@@ -132,7 +131,7 @@ preview (one direction only). `hud/ScreenCorner` is a leaf every overlay package
 depends on features, never the reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods
 to Evil Eye Tweaks; `EquipmentTweaksBridge` hands it the panel's screen factory and receives its menu
 description, open request and visibility sender; `CosmeticArmorTweaksBridge` hands it the `CosmeticArmorState`
-sink. `inventory/storagetabs` reads `equipment/layout` and `equipment/paint` (strip slots, `EquipmentPanelStyle`), never the reverse. `navigation/` and `storage/` sit above `layout/`, `paint/` and `menu/`; `integration/storage/sophisticated` and `integration/tweaks` read `equipment/` (never the reverse), and `EquipmentView.Holder` is how gestures, sidebar, effects and EMI/JEI areas follow the storage screens. The panel reuses `inventory/sidebar` reservations; gestures, effects and the sidebar read `EquipmentView`.
+sink. `inventory/storagetabs` reads `equipment/layout` and `equipment/paint` (strip slots, `EquipmentPanelStyle`), never the reverse. `navigation/` and the screens at the root of `equipment/` sit above `layout/`, `paint/` and `menu/`; `navigation/` imports nothing from `integration/` (it owns the `StorageTabSource` port, and `integration/tweaks/EquipmentStorageTweaksBridge` registers the implementation through `EquipmentPanel.useStorage`), so `integration/storage/sophisticated` and `integration/tweaks` read `equipment/` and never the reverse; `PanelShell` is composed into the three screens (no shared base class, `BackpackScreen` is fixed); and `EquipmentView.Holder` is how gestures, sidebar, effects and EMI/JEI areas follow the storage screens. The panel reuses `inventory/sidebar` reservations; gestures, effects and the sidebar read `EquipmentView`.
 Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layout/` is a leaf (pure geometry, nothing else in the panel; `EquipmentStrip` owns the tab strip and its free slots); `slotgrid/` reads it (`SlotGroups` builds the groups from the grid's cell rects), never the reverse.
 
 ## Structural notes
@@ -140,7 +139,9 @@ Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layou
 - The package root holds eleven entries (nine feature folders plus `EvilEyeClient` and `ClientBootstrap`); the
   four HUD features were grouped under `hud/` in 0.2.0. A further grouping parent is still open.
 - `config/sections/` holds thirteen section classes (one per large feature); short sections share `SmallSections`.
-- `inventory/equipment/` holds ten entries (two files, eight folders); `navigation/` was extracted to keep it at ten.
+- `inventory/equipment/` holds ten entries (three files, seven folders); `navigation/` was extracted to keep it there and the single-file `storage/` folded away (`EnderStorageScreen` sits beside `EquipmentScreen`).
+- `inventory/` holds seven child folders; the action cluster (`actions/`, `refill/`, `sorting/`, `obstacles/`) nests under `actionrail/` (nine entries).
+- Open: `EquipmentPanel` and `PanelTabState` reach each other inside `navigation/` (registry holder and its reader); acceptable at this size, split the holder out if it grows.
 - Tests for the embedded tabs: `EquipmentStorageLayoutTest`, `EquipmentTabPolicyTest`, `PanelTransitionsTest`, `StorageScreensTest`, `EquipmentInteractionPolicyTest` (STORAGE and UPGRADE kinds).
 - The pick-up log, FPS layer and sidebar grow from a `ScreenCorner`; `MagnetSettings.Anchor` keeps its
   `HOTBAR_RIGHT` special case and delegates the four corners (`Anchor.corner()`).

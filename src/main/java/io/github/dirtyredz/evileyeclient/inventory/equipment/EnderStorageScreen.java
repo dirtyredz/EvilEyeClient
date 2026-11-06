@@ -1,13 +1,11 @@
-package io.github.dirtyredz.evileyeclient.inventory.equipment.storage;
+package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentSlotPlacer;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanelTabs;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelTransitions;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelStyle;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
@@ -23,11 +21,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 /**
  * The Ender tab: Evil Eye Tweaks' ender storage menu (storage slots, then 27 main and 9 hotbar slots) inside the
@@ -43,7 +39,7 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
     private final int capacity;
     private final int locked;
     private EquipmentStorageLayout layout;
-    private Map<PanelTab, ItemStack> tabs = Map.of();
+    private final PanelShell shell = new PanelShell(PanelTab.ENDER);
     private int scroll;
     private boolean tooSmall;
 
@@ -77,9 +73,7 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
         imageHeight = layout.height();
         super.init();
         scroll = layout.clampScroll(scroll);
-        tabs = EquipmentPanelTabs.visible(minecraft.player, PanelTab.ENDER);
-        EquipmentPanelTabs.buttons(leftPos, topPos, tabs, PanelTab.ENDER, ignored -> { }).forEach(this::addRenderableWidget);
-        PanelTransitions.CLIENT.opened(PanelTab.ENDER.target());
+        shell.install(minecraft.player, leftPos, topPos, this::addRenderableWidget);
         relocate();
     }
 
@@ -119,9 +113,7 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
             minecraft.player.closeContainer();
             return;
         }
-        if (!EquipmentPanelTabs.visible(minecraft.player, PanelTab.ENDER).keySet().equals(tabs.keySet())) {
-            rebuildWidgets();
-        }
+        shell.rebuildIfTabsChanged(minecraft.player, PanelTab.ENDER, this::rebuildWidgets);
     }
 
     @Override
@@ -146,7 +138,7 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        EquipmentPanelPainter.frame(g, leftPos, topPos, imageWidth, imageHeight, EquipmentPanelTabs.selectedRect(tabs, PanelTab.ENDER));
+        shell.frame(g, leftPos, topPos, imageWidth, imageHeight, PanelTab.ENDER);
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, leftPos + 32, topPos + 54, leftPos + 96, topPos + 126, 30, 0.0625F,
                 mouseX, mouseY, minecraft.player);
         EquipmentPanelPainter.heading(g, font, title, leftPos, topPos, EquipmentStorageLayout.GRID_X, 38);
@@ -200,6 +192,6 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
     @Override
     public void removed() {
         super.removed();
-        MouseGestures.resetInput();
+        shell.removed();
     }
 }

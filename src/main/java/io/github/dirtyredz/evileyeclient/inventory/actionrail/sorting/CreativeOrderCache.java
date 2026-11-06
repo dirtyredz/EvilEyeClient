@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.sorting;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;

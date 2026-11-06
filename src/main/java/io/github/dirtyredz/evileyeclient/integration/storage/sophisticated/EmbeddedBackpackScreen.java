@@ -5,23 +5,17 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanelTabs;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelTransitions;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
-import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
 import net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen;
 import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.StorageScreenBase;
 
 import java.lang.reflect.Method;
-import java.util.Map;
-
 /**
  * The Backpack tab: Sophisticated Backpacks' own screen over the embedded backpack menu, under the panel's tab strip.
  * Every native control stays native (search, sort and sort-by, the transfer arrows, upgrade switches, the upgrade and
@@ -40,7 +34,7 @@ public class EmbeddedBackpackScreen extends BackpackScreen implements EquipmentV
     private static final Method UPDATE_DIMENSIONS = updateDimensions();
 
     private final EquipmentView view = new EquipmentView();
-    private Map<PanelTab, ItemStack> tabs = Map.of();
+    private final PanelShell shell = new PanelShell(PanelTab.BACKPACK);
 
     public EmbeddedBackpackScreen(BackpackContainer menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -77,9 +71,7 @@ public class EmbeddedBackpackScreen extends BackpackScreen implements EquipmentV
         } finally {
             height -= STRIP;
         }
-        tabs = EquipmentPanelTabs.visible(minecraft.player, PanelTab.BACKPACK);
-        EquipmentPanelTabs.buttons(leftPos, topPos - STRIP, tabs, PanelTab.BACKPACK, ignored -> { }).forEach(this::addRenderableWidget);
-        PanelTransitions.CLIENT.opened(PanelTab.BACKPACK.target());
+        shell.install(minecraft.player, leftPos, topPos - STRIP, this::addRenderableWidget);
         updateView();
     }
 
@@ -98,8 +90,7 @@ public class EmbeddedBackpackScreen extends BackpackScreen implements EquipmentV
     @Override
     protected void containerTick() {
         super.containerTick();
-        if (!EquipmentPanelTabs.visible(minecraft.player, PanelTab.BACKPACK).keySet().equals(tabs.keySet())) {
-            rebuildWidgets();
+        if (shell.rebuildIfTabsChanged(minecraft.player, PanelTab.BACKPACK, this::rebuildWidgets)) {
             return;
         }
         updateView();
@@ -114,14 +105,13 @@ public class EmbeddedBackpackScreen extends BackpackScreen implements EquipmentV
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        EquipmentPanelPainter.frame(g, leftPos, topPos - STRIP, imageWidth, imageHeight + STRIP,
-                EquipmentPanelTabs.selectedRect(tabs, PanelTab.BACKPACK));
+        shell.frame(g, leftPos, topPos - STRIP, imageWidth, imageHeight + STRIP, PanelTab.BACKPACK);
         super.renderBg(g, partialTick, mouseX, mouseY);
     }
 
     @Override
     public void removed() {
         super.removed();
-        MouseGestures.resetInput();
+        shell.removed();
     }
 }

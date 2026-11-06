@@ -1,6 +1,6 @@
-package io.github.dirtyredz.evileyeclient.inventory.actions;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.actions;
 
-import io.github.dirtyredz.evileyeclient.inventory.actions.InventoryActionState.Descriptor;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.actions.InventoryActionState.Descriptor;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

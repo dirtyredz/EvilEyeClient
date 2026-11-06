@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.sorting;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;

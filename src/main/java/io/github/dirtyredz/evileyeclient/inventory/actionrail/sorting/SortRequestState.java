@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.sorting;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting;
 
 /** A consumed snapshot stays consumed until the server publishes a different token. */
 public final class SortRequestState {

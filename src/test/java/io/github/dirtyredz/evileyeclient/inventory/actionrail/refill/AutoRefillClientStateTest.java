@@ -1,6 +1,6 @@
-package io.github.dirtyredz.evileyeclient.inventory.refill;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.refill;
 
-import io.github.dirtyredz.evileyeclient.inventory.refill.AutoRefillClientState.Preferences;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.refill.AutoRefillClientState.Preferences;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

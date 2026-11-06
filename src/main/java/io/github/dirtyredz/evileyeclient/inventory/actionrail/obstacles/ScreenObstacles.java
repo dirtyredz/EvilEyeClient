@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.obstacles;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.obstacles;
 
 import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;

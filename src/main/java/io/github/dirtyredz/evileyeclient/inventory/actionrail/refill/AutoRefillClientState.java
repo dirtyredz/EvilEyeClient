@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.refill;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.refill;
 
 import java.util.Optional;
 

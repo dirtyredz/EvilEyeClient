@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.sorting;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting;
 import io.github.dirtyredz.evileyeclient.EvilEyeClient;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;

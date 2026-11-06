@@ -139,14 +139,16 @@ refuses recipes larger than 2x2. JEI recipe transfer is not implemented (see FEA
 
 ## Panel strip and embedded storage (0.12.0)
 
-Three screens share one panel and one tab strip: `EquipmentScreen`, `EnderStorageScreen` (`inventory/equipment/storage/`) and
-`EmbeddedBackpackScreen` (`integration/storage/sophisticated/`). `EquipmentPanelTabs` composes the strip from `EquipmentTabPolicy`
+Three screens share one panel and one tab strip: `EquipmentScreen`, `EnderStorageScreen` (`inventory/equipment/`) and
+`EmbeddedBackpackScreen` (`integration/storage/sophisticated/`). Each composes a `PanelShell` (`navigation/`: strip state and buttons, the `opened` notice, rebuild when the visible-tab set changes, frame paint, gesture cleanup); it is a helper, not a base class, because `BackpackScreen` is fixed. `PanelTabState` resolves the strip from `EquipmentTabPolicy`
 (visible `PanelTab`s: Equipment, Cosmetics, Info always; Backpack and Ender only while the real item exists, with its icon) and
 `EquipmentStrip` places tabs by **visible index**, not enum ordinal, so a hidden tab leaves no gap. Equipment/Cosmetics/Info are
 **local** switches (same menu, the screen swaps its view); Backpack/Ender are **server** switches: the screen sends a target token
 through the bridge, Tweaks resolves the source and swaps the menu without closing the client screen first (no mouse jump; the cursor
 stack is carried across). `PanelTransitions` (pure) holds the pending switch: started, opened, rejected (Tweaks answers with the
 refused target token), 40-tick timeout, reset on logout; the preferred equipment view is taken once by the next `EquipmentScreen`.
+
+Dependency direction: `navigation/` imports nothing from `integration/`. It owns `StorageTabSource` (availability, icon per tab, request), which `integration/tweaks/EmbeddedStorageTabs` implements and `EquipmentStorageTweaksBridge` registers (`EquipmentPanel.useStorage`) when Tweaks is loaded; until then `StorageTabSource.NONE` answers unavailable. `EquipmentPanel.embeddedStorageNegotiated()` is the one predicate for "embedded storage is in play", used by the strip and by `StorageTabs.eligible`; `EquipmentPanel.register()` is the one client-bootstrap entry for the panel's listeners.
 
 Tweaks owns the `evileye_tweaks:equipment_storage` menu. `EquipmentStorageTweaksBridge` hands Tweaks the screen factory and status
 sink and receives the menu description (`Protocol`, `Kind` backpack|ender, `Session`, capacity, locked slot), the request sender and

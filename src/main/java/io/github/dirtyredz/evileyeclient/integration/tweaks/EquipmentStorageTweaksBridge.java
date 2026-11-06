@@ -1,8 +1,9 @@
 package io.github.dirtyredz.evileyeclient.integration.tweaks;
 
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.EmbeddedBackpackScreens;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanel;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelTransitions;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.storage.EnderStorageScreen;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EnderStorageScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -40,6 +41,7 @@ public final class EquipmentStorageTweaksBridge {
         if (!ModList.get().isLoaded(TweaksBridge.TWEAKS)) {
             return;
         }
+        EquipmentPanel.useStorage(new EmbeddedStorageTabs());
         Function<AbstractContainerMenu, Screen> factory = EquipmentStorageTweaksBridge::createScreen;
         Consumer<String> status = PanelTransitions.CLIENT::rejected;
         InterModComms.sendTo(TweaksBridge.TWEAKS, SCREEN_FACTORY, () -> factory);

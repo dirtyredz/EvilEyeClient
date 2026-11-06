@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelStyle;
-import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.obstacles.ScreenObstacles;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;

@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.sorting;
+package io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting;
 import org.junit.jupiter.api.Test;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;

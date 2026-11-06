@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.integration;
 
 import io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail;
-import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.obstacles.ScreenObstacles;
 import io.github.dirtyredz.evileyeclient.inventory.storagetabs.StorageTabs;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.Rect2i;
