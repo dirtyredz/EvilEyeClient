@@ -14,6 +14,8 @@
   "evileye_client.storage_tab.pouch": "Open %s",
   "evileye_client.equipment.title": "Equipment",
   "evileye_client.equipment.too_small": "The equipment panel needs a larger window or a smaller GUI scale (at least 304 x 196 GUI pixels beside the inventory buttons). Using the Curios screen instead.",
+  "evileye_client.equipment.empty.cosmetics": "No cosmetic curio slots. Curios only gives a slot type a cosmetic slot when its slot data sets add_cosmetic, and none of this pack's slot types do.",
+  "evileye_client.equipment.empty.equipment": "No curio slots are available.",
   "evileye_client.equipment.visibility": "Visibility...",
   "evileye_client.equipment.visibility.tooltip": "Choose which equipment shows on your character.",
   "evileye_client.equipment.visibility.title": "Visibility",

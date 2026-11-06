@@ -220,6 +220,8 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             for(int i=0;i<shown;i++)
                 frame(g,shownCurios.get(page*grid.capacity()+i).menuIndex(),grid.cell(i));
             EquipmentPanelPainter.curioHeading(g,font,leftPos,topPos,tab);
+            String note=description.emptyNoteKey(tab);
+            if(note!=null)EquipmentPanelPainter.emptyNote(g,font,leftPos,topPos,imageWidth,note);
         }
         for(SlotGroup group:groups)SlotGroupPainter.outline(g,leftPos,topPos,group);
         EquipmentPanelPainter.footer(g,font,leftPos,topPos,imageWidth,imageHeight,tab,page,pageCount(),pageControlY());

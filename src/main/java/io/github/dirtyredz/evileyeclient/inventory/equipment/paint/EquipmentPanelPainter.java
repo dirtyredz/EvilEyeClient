@@ -4,10 +4,12 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLay
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 
 /** The panel's own chrome: the framed background under the tabs, and the labels drawn over it. */
 public final class EquipmentPanelPainter {
     private static final int HEADING = 0xffb1eee1;
+    private static final int NOTE = 0xffc8d3d0;
 
     private EquipmentPanelPainter() {
     }
@@ -27,6 +29,11 @@ public final class EquipmentPanelPainter {
     /** The heading above the curio grid. */
     public static void curioHeading(GuiGraphics g, Font font, int left, int top, EquipmentTab tab) {
         g.drawString(font, tab == EquipmentTab.COSMETICS ? "Cosmetic curios" : "Equipped curios", left + 104, top + 38, HEADING, false);
+    }
+
+    /** The explanation drawn where the curio grid would be when the tab has no slots to show. */
+    public static void emptyNote(GuiGraphics g, Font font, int left, int top, int width, String translationKey) {
+        g.drawWordWrap(font, Component.translatable(translationKey), left + 104, top + 54, width - 112, NOTE);
     }
 
     /** The page counter (when there are several pages) and, off the info tab, the inventory heading. */

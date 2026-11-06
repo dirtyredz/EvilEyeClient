@@ -50,6 +50,18 @@ public record EquipmentDescription(int protocol, int session, int container, Lis
         return curios.stream().filter(c -> !c.placeholder() && c.cosmetic() == cosmetic).toList();
     }
 
+    /**
+     * The translation key of the note a grid tab shows in place of an empty grid, or null when it has slots. Curios only
+     * gives a slot type a cosmetic slot when its slot data sets {@code add_cosmetic} (default off), so a pack that never
+     * sets it has no cosmetic curios at all; without the note the Cosmetics tab is a heading over empty space.
+     */
+    public String emptyNoteKey(EquipmentTab tab) {
+        if (tab == EquipmentTab.INFO || !shownOn(tab).isEmpty()) {
+            return null;
+        }
+        return tab == EquipmentTab.COSMETICS ? "evileye_client.equipment.empty.cosmetics" : "evileye_client.equipment.empty.equipment";
+    }
+
     public Curio curio(int menuIndex) {
         for (Curio curio : curios) {
             if (curio.menuIndex() == menuIndex) {
