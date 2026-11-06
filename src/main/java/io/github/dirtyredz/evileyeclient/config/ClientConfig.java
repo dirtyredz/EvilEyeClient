@@ -15,7 +15,7 @@ import io.github.dirtyredz.evileyeclient.config.sections.RefillSection;
 import io.github.dirtyredz.evileyeclient.config.sections.TransferSection;
 import io.github.dirtyredz.evileyeclient.hud.effects.EffectSettings;
 import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorSettings;
-import io.github.dirtyredz.evileyeclient.config.sections.EquipmentSettings;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentSettings;
 import io.github.dirtyredz.evileyeclient.hud.food.FoodSettings;
 import io.github.dirtyredz.evileyeclient.hud.health.HealthSettings;
 import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetSettings;

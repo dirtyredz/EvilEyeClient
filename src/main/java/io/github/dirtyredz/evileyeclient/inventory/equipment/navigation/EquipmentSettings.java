@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.config.sections;
+package io.github.dirtyredz.evileyeclient.inventory.equipment.navigation;
 
 /**
  * Equipment panel presentation.

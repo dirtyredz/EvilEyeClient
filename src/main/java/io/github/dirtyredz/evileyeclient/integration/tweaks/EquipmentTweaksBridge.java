@@ -1,6 +1,7 @@
 package io.github.dirtyredz.evileyeclient.integration.tweaks;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentScreen;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanel;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -35,6 +36,7 @@ public final class EquipmentTweaksBridge {
         if (!ModList.get().isLoaded(TweaksBridge.TWEAKS)) {
             return;
         }
+        EquipmentPanel.useOpener(new TweaksPanelOpener());
         Function<AbstractContainerMenu, Screen> factory = EquipmentScreen::create;
         InterModComms.sendTo(TweaksBridge.TWEAKS, SCREEN_FACTORY, () -> factory);
     }

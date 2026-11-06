@@ -1,7 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.navigation;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
-import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentScreen;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentGridLayout;
 import net.minecraft.client.Minecraft;
@@ -25,7 +24,7 @@ public final class EquipmentEntry {
 
     /** True when the equipment panel was requested (the caller then skips its own screen). */
     public static boolean tryOpen() {
-        if (!ClientConfig.equipment().enabled() || !EquipmentTweaksBridge.available()) {
+        if (!ClientConfig.equipment().enabled() || !EquipmentPanel.opener().available()) {
             return false;
         }
         Minecraft minecraft = Minecraft.getInstance();
@@ -41,6 +40,6 @@ public final class EquipmentEntry {
             }
             return false;
         }
-        return EquipmentTweaksBridge.requestOpen();
+        return EquipmentPanel.opener().request();
     }
 }

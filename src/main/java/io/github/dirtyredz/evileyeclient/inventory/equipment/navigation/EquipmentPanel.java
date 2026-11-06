@@ -8,11 +8,12 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * The equipment panel's one client entry point: {@link #register()} installs the panel's listeners (inventory-key
- * interception, switch timeouts and reset on disconnect), and the embedded-storage seam
+ * interception, switch timeouts and reset on disconnect), and the integration seams: {@link #useOpener} (opening the panel) and the embedded-storage seam
  * ({@link #useStorage}, {@link #embeddedStorageNegotiated()}) is the single answer to "is embedded storage in play".
  */
 public final class EquipmentPanel {
     private static volatile StorageTabSource storage = StorageTabSource.NONE;
+    private static volatile PanelOpener opener = PanelOpener.NONE;
 
     private EquipmentPanel() {
     }
@@ -32,6 +33,15 @@ public final class EquipmentPanel {
     /** Installed by the integration bridge when it knows how to reach embedded storage. */
     public static void useStorage(StorageTabSource source) {
         storage = source;
+    }
+
+    /** Installed by the integration bridge when the server-side equipment menu can be requested. */
+    public static void useOpener(PanelOpener source) {
+        opener = source;
+    }
+
+    static PanelOpener opener() {
+        return opener;
     }
 
     static StorageTabSource storage() {
