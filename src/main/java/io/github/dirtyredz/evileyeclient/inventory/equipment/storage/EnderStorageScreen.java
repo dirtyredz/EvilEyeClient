@@ -56,11 +56,11 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
     /** The screen for an ender storage menu described by {@code description}; null when the menu does not match it. */
     public static Screen create(AbstractContainerMenu menu, CompoundTag description) {
         int capacity = description.getInt("Capacity");
-        if (capacity < 1 || capacity + PLAYER_SLOTS != menu.slots.size()) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || capacity < 1 || capacity + PLAYER_SLOTS != menu.slots.size()) {
             return null;
         }
-        Minecraft minecraft = Minecraft.getInstance();
-        Component title = minecraft.player == null ? Component.empty() : Component.translatable("evileye_client.equipment.ender");
+        Component title = Component.translatable("evileye_client.equipment.ender");
         return new EnderStorageScreen(menu, minecraft.player.getInventory(), title, capacity, description.getInt("Locked"));
     }
 
