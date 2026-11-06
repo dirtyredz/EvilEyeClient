@@ -13,9 +13,11 @@ import io.github.dirtyredz.evileyeclient.hud.magnet.MagnetHud;
 import io.github.dirtyredz.evileyeclient.integration.enderio.EnderScreenDepth;
 import io.github.dirtyredz.evileyeclient.integration.thirst.ThirstOverlays;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.CosmeticArmorTweaksBridge;
+import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentStorageTweaksBridge;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridge;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorState;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanel;
 import io.github.dirtyredz.evileyeclient.inventory.recipebook.RecipeBookButton;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
@@ -57,6 +59,7 @@ final class ClientBootstrap {
         modBus.addListener(ModConfigEvent.Reloading.class, ClientConfig::onConfigEvent);
         modBus.addListener(InterModEnqueueEvent.class, TweaksBridge::enqueue);
         modBus.addListener(InterModEnqueueEvent.class, EquipmentTweaksBridge::enqueue);
+        modBus.addListener(InterModEnqueueEvent.class, EquipmentStorageTweaksBridge::enqueue);
         modBus.addListener(InterModEnqueueEvent.class, CosmeticArmorTweaksBridge::enqueue);
         modBus.addListener(InterModProcessEvent.class, TweaksBridge::process);
         modBus.addListener(RegisterGuiLayersEvent.class, ClientBootstrap::registerLayers);
@@ -97,13 +100,13 @@ final class ClientBootstrap {
         ControlsScreens.register();
         MouseGestures.register();
         io.github.dirtyredz.evileyeclient.placement.PlacementInput.register(modBus);
-        io.github.dirtyredz.evileyeclient.inventory.sorting.InventorySortInput.register(modBus);
+        io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting.InventorySortInput.register(modBus);
         io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRail.register();
         // Storage tabs read the rail's areas; the rail ignores them (ScreenObstacles.PlacedAfterRail), so order does not matter.
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, StorageTabs::onScreenInit);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Render.Pre.class, StorageTabs::onRender);
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Closing.class, StorageTabs::onClosing);
-        io.github.dirtyredz.evileyeclient.inventory.refill.AutoRefillClient.register();
+        io.github.dirtyredz.evileyeclient.inventory.actionrail.refill.AutoRefillClient.register();
         NeoForge.EVENT_BUS.addListener(ScreenEvent.Init.Post.class, RecipeBookButton::onScreenInit);
 
         // Inventory sidebar (wave 5, replaces FTB Library's sidebar buttons)
@@ -116,6 +119,7 @@ final class ClientBootstrap {
         }
 
         // Equipment panel and cosmetic armour (the screen opens through Evil Eye Tweaks; rendering is a mixin)
+        EquipmentPanel.register();
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, CosmeticArmorState::onLoggingOut);
 
         if (ModList.get().isLoaded(ThirstOverlays.MOD_ID)) {

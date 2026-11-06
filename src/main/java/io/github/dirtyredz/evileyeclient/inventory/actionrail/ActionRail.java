@@ -1,13 +1,13 @@
 package io.github.dirtyredz.evileyeclient.inventory.actionrail;
 
 import io.github.dirtyredz.evileyeclient.config.ClientConfig;
-import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.obstacles.ScreenObstacles;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SophisticatedTabs;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.TransferTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.mixin.AbstractContainerScreenAccess;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.*;
-import io.github.dirtyredz.evileyeclient.inventory.sorting.InventorySortInput;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting.InventorySortInput;
 import io.github.dirtyredz.evileyeclient.inventory.actionrail.ActionRailLayout.Rect;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;

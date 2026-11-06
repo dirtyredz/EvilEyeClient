@@ -3,7 +3,7 @@ package io.github.dirtyredz.evileyeclient.integration.tweaks;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import java.util.function.Function;
-import io.github.dirtyredz.evileyeclient.inventory.sorting.SortRequestState;
+import io.github.dirtyredz.evileyeclient.inventory.actionrail.sorting.SortRequestState;
 import net.minecraft.client.Minecraft;
 
 public final class SortTweaksBridge {

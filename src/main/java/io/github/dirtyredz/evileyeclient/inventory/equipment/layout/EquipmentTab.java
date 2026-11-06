@@ -1,6 +1,9 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
 
-/** The panel's tabs. Icon-only (the name is the hover tooltip) so the strip's right side stays free for storage tabs. */
+/**
+ * The equipment menu's own views, always the first three strip tabs ({@link PanelTab} adds the storage tabs). Icon-only
+ * (the name is the hover tooltip).
+ */
 public enum EquipmentTab {
     EQUIPMENT("Equipment"), COSMETICS("Cosmetics"), INFO("Attributes & Effects");
     public final String label;
@@ -14,8 +17,8 @@ public enum EquipmentTab {
     public EquipmentLayout.Rect bounds(int panelWidth){
         return bounds(panelWidth,true);
     }
+    /** The equipment views lead the strip, so their visible index is their ordinal. */
     public EquipmentLayout.Rect bounds(int panelWidth,boolean selected){
-        int y=selected?0:4;
-        return new EquipmentLayout.Rect(MARGIN+ordinal()*PITCH,y,WIDTH,FRAME_TOP+1-y);
+        return EquipmentStrip.tab(ordinal(),selected);
     }
 }

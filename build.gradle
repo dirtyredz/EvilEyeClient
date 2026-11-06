@@ -83,6 +83,10 @@ dependencies {
     compileOnly("dev.emi:emi-neoforge:${emi_version}") { transitive = false }
     compileOnly("maven.modrinth:thirst-was-taken:${thirst_version}") { transitive = false }
     compileOnly("maven.modrinth:curios:yohfFbgD") { transitive = false } // Curios 9.5.1+1.21.1
+    // Embedded backpack tab: the screen subclasses Sophisticated's BackpackScreen (same pins as Evil Eye Tweaks and the
+    // pack); reached only behind ModList.isLoaded("sophisticatedbackpacks"). Layout methods relied on: docs/upstream-contracts.md.
+    compileOnly("maven.modrinth:sophisticated-core:${sophisticated_core_version}") { transitive = false }
+    compileOnly("maven.modrinth:sophisticated-backpacks:${sophisticated_backpacks_version}") { transitive = false }
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

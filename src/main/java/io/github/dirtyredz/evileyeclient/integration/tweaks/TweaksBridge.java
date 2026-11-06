@@ -49,7 +49,7 @@ public final class TweaksBridge {
             String method = message.method();
             boolean accepted = TweaksSettingsBridge.accept(method, value) || RefillTweaksBridge.accept(method, value)
                     || TransferTweaksBridge.accept(method, value) || SortTweaksBridge.accept(method, value)
-                    || EquipmentTweaksBridge.accept(method, value);
+                    || EquipmentTweaksBridge.accept(method, value) || EquipmentStorageTweaksBridge.accept(method, value);
             if (!accepted) {
                 LOGGER.warn("Ignoring inter-mod message {} from {}", method, message.senderModId());
             }

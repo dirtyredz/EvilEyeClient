@@ -1,6 +1,6 @@
 package io.github.dirtyredz.evileyeclient.config.sections;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentSettings;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentSettings;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** {@code [equipment]}: the combined equipment panel. */

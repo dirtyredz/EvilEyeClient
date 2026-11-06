@@ -6,7 +6,9 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentDescription;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.SlotStatePainter;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentTabButton;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelTransitions;
 import io.github.dirtyredz.evileyeclient.integration.tweaks.EquipmentTweaksBridge;
 import io.github.dirtyredz.evileyeclient.inventory.cosmeticarmor.CosmeticArmorState;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout;
@@ -41,11 +43,12 @@ import java.util.Optional;
  * ordinary container click; this class only places slots, draws the panel and routes input. It names neither Tweaks
  * nor Curios: what it knows about curio slots comes from the menu description.
  */
-public final class EquipmentScreen extends AbstractContainerScreen<AbstractContainerMenu> {
+public final class EquipmentScreen extends AbstractContainerScreen<AbstractContainerMenu> implements EquipmentView.Holder {
     private static final String CURIOS_KEY = "key.curios.open.desc";
 
     private final EquipmentView view = new EquipmentView();
-    private EquipmentTab tab=EquipmentTab.EQUIPMENT;
+    private EquipmentTab tab;
+    private final PanelShell shell=new PanelShell(PanelTab.EQUIPMENT);
     private EquipmentGridLayout grid;
     private int page;
     private final EquipmentInfoPanel info=new EquipmentInfoPanel();
@@ -57,6 +60,8 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
 
     private EquipmentScreen(AbstractContainerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
+        EquipmentTab preferred = PanelTransitions.CLIENT.takePreferred();
+        tab = preferred == null ? EquipmentTab.EQUIPMENT : preferred;
         imageWidth = EquipmentLayout.WIDTH;
         imageHeight = 236;
     }
@@ -67,12 +72,13 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         return new EquipmentScreen(menu, minecraft.player.getInventory(), Component.translatable("evileye_client.equipment.title"));
     }
 
-    EquipmentView view() {
+    @Override
+    public EquipmentView equipmentView() {
         return view;
     }
 
     /** Sidebar rectangles the panel must keep clear of, for a screen of this size. */
-    static List<Rect> reservations(int width, int height) {
+    public static List<Rect> reservations(int width, int height) {
         List<Rect> out = new ArrayList<>();
         for (Rect2i r : InventorySidebar.reservations(width, height)) {
             out.add(new Rect(r.getX(), r.getY(), r.getWidth(), r.getHeight()));
@@ -93,11 +99,9 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         if(placement.isPresent()){leftPos=placement.get().x();topPos=placement.get().y();}
         info.refresh(minecraft.player);
         page=Math.clamp(page,0,pageCount()-1);
-        for(var choice:EquipmentTab.values()){
-            addRenderableWidget(new EquipmentTabButton(leftPos,topPos,imageWidth,choice,tab==choice,()->{
-                if(tab!=choice){tab=choice;page=0;closeEditor();rebuildWidgets();}
-            }));
-        }
+        shell.install(minecraft.player,leftPos,topPos,PanelTab.of(tab),choice->{
+            if(tab!=choice){tab=choice;page=0;closeEditor();rebuildWidgets();}
+        },this::addRenderableWidget);
         if(tab==EquipmentTab.COSMETICS)addRenderableWidget(Button.builder(Component.literal("Visibility"),b->openEditor())
             .bounds(leftPos+8,topPos+32,84,18).build());
         if(pageCount()>1){
@@ -166,6 +170,9 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             }
             return;
         }
+        if (editor == null && shell.rebuildIfTabsChanged(minecraft.player,PanelTab.of(tab),this::rebuildWidgets)) {
+            return;
+        }
         if (tab==EquipmentTab.INFO) {
             int previousPages=pageCount();
             info.refresh(minecraft.player);
@@ -204,7 +211,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     }
 
     @Override protected void renderBg(GuiGraphics g,float partialTick,int mouseX,int mouseY){
-        EquipmentPanelPainter.frame(g,leftPos,topPos,imageWidth,imageHeight,tab);
+        shell.frame(g,leftPos,topPos,imageWidth,imageHeight,PanelTab.of(tab));
         List<SlotGroup> groups=new ArrayList<>(SlotGroups.fixed(grid,tab));
         for(SlotGroup group:groups)SlotGroupPainter.cells(g,leftPos,topPos,group);
         Rect result=fixedRect(0);
@@ -220,6 +227,8 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             for(int i=0;i<shown;i++)
                 frame(g,shownCurios.get(page*grid.capacity()+i).menuIndex(),grid.cell(i));
             EquipmentPanelPainter.curioHeading(g,font,leftPos,topPos,tab);
+            String note=description.emptyNoteKey(tab);
+            if(note!=null)EquipmentPanelPainter.emptyNote(g,font,leftPos,topPos,imageWidth,note);
         }
         for(SlotGroup group:groups)SlotGroupPainter.outline(g,leftPos,topPos,group);
         EquipmentPanelPainter.footer(g,font,leftPos,topPos,imageWidth,imageHeight,tab,page,pageCount(),pageControlY());
@@ -304,6 +313,6 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
     @Override
     public void removed() {
         super.removed();
-        MouseGestures.resetInput();
+        shell.removed();
     }
 }

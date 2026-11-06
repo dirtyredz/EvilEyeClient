@@ -62,12 +62,14 @@ public final class EquipmentSlotPlacer {
         }
     }
 
-    private static void move(Slot slot, Rect frame) {
+    /** Puts {@code slot} so its item draws inside {@code frame} (panel-relative). */
+    public static void move(Slot slot, Rect frame) {
         ((SlotPositionAccess) slot).evileye$setX(frame.x() + 1);
         ((SlotPositionAccess) slot).evileye$setY(frame.y() + 1);
     }
 
-    private static void moveOff(Slot slot) {
+    /** Takes {@code slot} off the panel: never drawn, hovered or clicked. */
+    public static void moveOff(Slot slot) {
         ((SlotPositionAccess) slot).evileye$setX(OFF_PANEL);
         ((SlotPositionAccess) slot).evileye$setY(OFF_PANEL);
     }

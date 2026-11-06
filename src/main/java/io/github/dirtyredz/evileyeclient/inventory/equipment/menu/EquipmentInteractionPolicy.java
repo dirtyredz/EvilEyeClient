@@ -6,14 +6,14 @@ package io.github.dirtyredz.evileyeclient.inventory.equipment.menu;
  * <ul>
  *   <li>A slot is interactable only when it is on screen (inside the curio viewport, for curio slots), is a real
  *       server slot, and no modal editor covers the panel.</li>
- *   <li>Automatic searches (wheel moves, drag gathering) may use the inventory, hotbar and crafting grid only.
- *       Armour, offhand, cosmetic armour and curio slots take part only when the player targets them directly, so a
- *       gesture never fills a cosmetic slot or strips hidden equipment.</li>
+ *   <li>Automatic searches (wheel moves, drag gathering) may use the inventory, hotbar, crafting grid and a storage
+ *       tab's storage slots only. Armour, offhand, cosmetic armour, curio and storage-upgrade slots take part only
+ *       when the player targets them directly, so a gesture never fills a cosmetic slot or strips hidden equipment.</li>
  * </ul>
  */
 public final class EquipmentInteractionPolicy {
     /** What a menu index holds, from the presentation's point of view. */
-    public enum Kind { RESULT, CRAFTING, ARMOR, INVENTORY, OFFHAND, COSMETIC_ARMOR, CURIO, COSMETIC_CURIO, PLACEHOLDER }
+    public enum Kind { RESULT, CRAFTING, ARMOR, INVENTORY, OFFHAND, COSMETIC_ARMOR, CURIO, COSMETIC_CURIO, PLACEHOLDER, STORAGE, UPGRADE }
 
     private EquipmentInteractionPolicy() {
     }
@@ -23,7 +23,7 @@ public final class EquipmentInteractionPolicy {
     }
 
     public static boolean automaticTarget(Kind kind) {
-        return kind == Kind.INVENTORY || kind == Kind.CRAFTING;
+        return kind == Kind.INVENTORY || kind == Kind.CRAFTING || kind == Kind.STORAGE;
     }
 
     /** Gesture and vanilla quick-craft state must be dropped whenever slots move or the panel goes modal. */
