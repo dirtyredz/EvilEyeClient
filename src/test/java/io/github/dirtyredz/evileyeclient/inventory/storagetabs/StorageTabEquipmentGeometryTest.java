@@ -53,7 +53,7 @@ class StorageTabEquipmentGeometryTest {
                 }
             }
             assertFalse(row.get(0).intersects(row.get(1)));
-            assertEquals(panel.right() - StorageTabLayout.STRIP_MARGIN, row.get(0).right());
+            assertEquals(panel.right() - EquipmentTab.MARGIN, row.get(0).right());
         }
     }
 }

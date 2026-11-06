@@ -11,8 +11,8 @@ import net.minecraft.world.item.Items;
 
 /** Tab silhouette matches the owned panel; the selected tab opens directly into its frame. Icon-only; the name is the tooltip. */
 public final class EquipmentTabButton extends Button {
-    public static final int PANEL=0xf01b2428;
-    public static final int BORDER=0xff8bc7bd;
+    private static final int PANEL=EquipmentPanelStyle.PANEL;
+    private static final int BORDER=EquipmentPanelStyle.BORDER;
     private final boolean selected;
     private final ItemStack icon;
 
@@ -36,7 +36,7 @@ public final class EquipmentTabButton extends Button {
     @Override protected void renderWidget(GuiGraphics g,int mx,int my,float dt){
         int x=getX(),y=getY(),right=x+width,bottom=y+height;
         g.fill(x+1,y+1,right-1,bottom-1,selected?PANEL:0xf0121b1f);
-        int border=isHoveredOrFocused()?0xffd2fff4:BORDER;
+        int border=isHoveredOrFocused()?EquipmentPanelStyle.BORDER_HOVER:BORDER;
         g.fill(x+2,y,right-2,y+1,border);
         g.fill(x+1,y+1,x+2,y+2,border);
         g.fill(right-2,y+1,right-1,y+2,border);

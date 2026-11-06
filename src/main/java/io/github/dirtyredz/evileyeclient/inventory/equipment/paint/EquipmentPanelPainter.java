@@ -15,13 +15,13 @@ public final class EquipmentPanelPainter {
     /** Fills the panel and draws its border, leaving the selected tab's join in the top edge open. */
     public static void frame(GuiGraphics g, int left, int top, int width, int height, EquipmentTab tab) {
         int frameTop = top + EquipmentTab.FRAME_TOP;
-        g.fill(left, frameTop, left + width, top + height, EquipmentTabButton.PANEL);
+        g.fill(left, frameTop, left + width, top + height, EquipmentPanelStyle.PANEL);
         Rect selected = tab.bounds(width);
-        g.fill(left, frameTop, left + selected.x() + 1, frameTop + 1, EquipmentTabButton.BORDER);
-        g.fill(left + selected.right() - 1, frameTop, left + width, frameTop + 1, EquipmentTabButton.BORDER);
-        g.fill(left, frameTop, left + 1, top + height, EquipmentTabButton.BORDER);
-        g.fill(left + width - 1, frameTop, left + width, top + height, EquipmentTabButton.BORDER);
-        g.fill(left, top + height - 1, left + width, top + height, EquipmentTabButton.BORDER);
+        g.fill(left, frameTop, left + selected.x() + 1, frameTop + 1, EquipmentPanelStyle.BORDER);
+        g.fill(left + selected.right() - 1, frameTop, left + width, frameTop + 1, EquipmentPanelStyle.BORDER);
+        g.fill(left, frameTop, left + 1, top + height, EquipmentPanelStyle.BORDER);
+        g.fill(left + width - 1, frameTop, left + width, top + height, EquipmentPanelStyle.BORDER);
+        g.fill(left, top + height - 1, left + width, top + height, EquipmentPanelStyle.BORDER);
     }
 
     /** The heading above the curio grid. */

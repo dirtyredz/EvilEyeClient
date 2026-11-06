@@ -8,12 +8,14 @@ public enum EquipmentTab {
     /** Width of one tab and the distance between tab starts (two pixels apart). */
     public static final int WIDTH=28;
     public static final int PITCH=WIDTH+2;
+    /** Space between the panel edge and the first tab, and between the last storage slot and the right edge. */
+    public static final int MARGIN=8;
     EquipmentTab(String label){this.label=label;}
     public EquipmentLayout.Rect bounds(int panelWidth){
         return bounds(panelWidth,true);
     }
     public EquipmentLayout.Rect bounds(int panelWidth,boolean selected){
         int y=selected?0:4;
-        return new EquipmentLayout.Rect(8+ordinal()*PITCH,y,WIDTH,FRAME_TOP+1-y);
+        return new EquipmentLayout.Rect(MARGIN+ordinal()*PITCH,y,WIDTH,FRAME_TOP+1-y);
     }
 }

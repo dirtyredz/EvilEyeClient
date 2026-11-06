@@ -99,17 +99,15 @@ public final class StorageTabs {
         EquipmentView view = EquipmentView.of(screen);
         List<StorageTab> visible = StorageTabPolicy.visible(state.icons.keySet(), view != null && view.modal());
         // The equipment panel has its own tab strip, which always has room; other screens need a free row around them.
-        Optional<List<Rect>> placement = visible.isEmpty() ? Optional.empty()
-                : view != null ? Optional.of(StorageTabLayout.inStrip(fromRect(view.bounds()), visible.size()))
-                : StorageTabLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
-                new Rect(0, 0, screen.width, screen.height), visible.size(), occupied(screen, state));
+        Optional<List<StorageTabLayout.Slot>> placement = StorageTabLayout.slots(view != null,
+                view != null ? fromRect(view.bounds()) : new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
+                new Rect(0, 0, screen.width, screen.height), visible.size(), visible.isEmpty() ? List.of() : occupied(screen, state));
         for (StorageTabWidget widget : state.widgets) {
             int index = placement.isPresent() ? visible.indexOf(widget.tab()) : -1;
-            if (index < 0) {
-                widget.show(null, 0, 0, false);
+            if (index < 0 || index >= placement.get().size()) {
+                widget.show(null, null);
             } else {
-                Rect at = placement.get().get(index);
-                widget.show(state.icons.get(widget.tab()), at.x(), at.y(), view != null);
+                widget.show(state.icons.get(widget.tab()), placement.get().get(index));
             }
         }
     }

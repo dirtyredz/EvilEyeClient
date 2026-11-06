@@ -1,7 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStrip;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,22 +20,29 @@ public final class StorageTabLayout {
     /** Space between tabs and between the row and the panel. */
     public static final int GAP = 2;
 
-    /** Distance from the panel's right edge to the first strip tab. */
-    public static final int STRIP_MARGIN = 8;
-
     private StorageTabLayout() {
     }
 
-    /**
-     * The tab rectangles inside the equipment panel's tab strip (the top {@code EquipmentTab.FRAME_TOP} pixels), first
-     * tab rightmost, level with the unselected panel tabs. Always fits: the panel tabs are icon-only and occupy the left.
-     */
-    public static List<Rect> inStrip(Rect panel, int count) {
-        List<Rect> row = new ArrayList<>(Math.max(count, 0));
-        for (int i = 0; i < count; i++) {
-            row.add(new Rect(panel.right() - STRIP_MARGIN - SIZE - i * (SIZE + GAP), panel.y() + EquipmentTab.FRAME_TOP - 1 - SIZE, SIZE, SIZE));
+    /** How a placed tab is drawn: in the equipment panel's tab style (STRIP) or as a faint square (ROW). */
+    public enum Style {
+        STRIP, ROW
+    }
+
+    /** One placed tab: where it goes and how it is drawn. */
+    public record Slot(Rect rect, Style style) {
+    }
+
+    /** Slots for {@code count} tabs: in the equipment panel's strip when {@code equipmentPanel}, else a free row around the panel. */
+    public static Optional<List<Slot>> slots(boolean equipmentPanel, Rect panel, Rect screen, int count, List<Rect> occupied) {
+        if (equipmentPanel) {
+            return count <= 0 ? Optional.empty() : Optional.of(inStrip(panel, count).stream().map(r -> new Slot(r, Style.STRIP)).toList());
         }
-        return row;
+        return place(panel, screen, count, occupied).map(row -> row.stream().map(r -> new Slot(r, Style.ROW)).toList());
+    }
+
+    /** The tab rectangles in the equipment panel's tab strip, first tab rightmost; the strip is owned by {@link EquipmentStrip}. */
+    public static List<Rect> inStrip(Rect panel, int count) {
+        return EquipmentStrip.trailingSlots(panel, count, SIZE, GAP);
     }
 
     /** The tab rectangles for {@code count} tabs, first tab rightmost; empty when no row fits. */

@@ -44,7 +44,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/equipment/info/` — attributes and effects tab: panel (reads attributes and live effects), column/page layout and formatting
 - `…/inventory/equipment/layout/` — pure panel geometry: layout, growing slot grid, tabs, curio viewport, EMI recipe-transfer layout
 - `…/inventory/equipment/menu/` — everything about Tweaks' menu: description, slot placement, interaction policy (pure), visibility editor
-- `…/inventory/equipment/paint/` — panel frame and labels (`EquipmentPanelPainter`), placeholder and inactive-slot states (`SlotStatePainter`), attached tab buttons
+- `…/inventory/equipment/paint/` — panel palette (`EquipmentPanelStyle`), panel frame and labels (`EquipmentPanelPainter`), placeholder and inactive-slot states (`SlotStatePainter`), attached tab buttons
 - `…/inventory/equipment/slotgrid/` — slot group art: cell parity, outline rects, curio split and `SlotGroups` (pure) and the blits that draw them
 - `…/inventory/equipment/mixin/` — slot position accessor; nothing else may live here
 - `…/inventory/cosmeticarmor/` — cosmetic armour display: per-player state, render policy (pure), render scope, glue, settings
@@ -54,7 +54,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/recipebook/` — recipe-book button hiding and its setting
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
-- `…/inventory/storagetabs/` — storage tabs above the inventory and equipment panels: tab ids and visibility policy, row layout (pure), widget, the screen adapter
+- `…/inventory/storagetabs/` — storage tabs: in the equipment panel's own tab strip on the equipment screen, in a row above or below the panel on the inventory screen; tab ids and visibility policy, layout (pure; strip slots come from `inventory/equipment/layout/EquipmentStrip`), widget, the screen adapter. Reads `equipment/layout` (geometry) and `equipment/paint` (`EquipmentPanelStyle`)
 - `…/inventory/obstacles/` — `ScreenObstacles`: the one collector of what occupies a container screen's margins (widgets, effects, sidebar, optionally slots) for the rail and the tabs
 - `…/inventory/actionrail/` — unified action rail beside container screens: widgets, exact viewer exclusions, presence across token renewal, the pure Shift-to-mode `TransferClick`
 - `…/inventory/actions/` — action eligibility facts (policy) and connection-local request bookkeeping (state)
@@ -68,7 +68,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/integration/` also holds `ViewerExclusions`, the one list of our rectangles EMI and JEI adapters hand to the viewers
 - `…/integration/curios/` — Curios slot stacks for the magnet widget; entry routing from Curios's key and inventory button to the equipment panel (names no Curios type)
 - `…/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here
-- `…/integration/storage/` — storage-mod integrations: `StorageScreens` is the single pure list of known storage-screen class prefixes (Sophisticated, Dank, EnderChests)
+- `…/integration/storage/` — storage-mod integrations: `StorageScreens` is the single pure list of known storage-screen class prefixes (Sophisticated, Dank, EnderChests); `ReflectionWarnings` logs one WARN per failed reflective lookup in the Sophisticated and EnderChests adapters
 - `…/integration/storage/dank/` — client sync policy and mixin gate for Dank storage
 - `…/integration/storage/sophisticated/` — `SophisticatedTabs`: reflective read of Sophisticated Core screens' attached tab rectangles for the action rail; `BackpackOpener`: reflective find/open of the backpack its open key would open
 - `…/integration/storage/enderchests/` — `PouchOpener`: reflective find/open of the Ender Pouch its open-pouch key would open
@@ -110,7 +110,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 | Gestures | `inventory/gestures/MouseGestures`, `ScreenSlots`, `GesturePolicy`, `DragState`, `WheelMover` (pure) | Drag and wheel item moves through vanilla clicks only |
 | Recipe-book button | `inventory/recipebook/RecipeBookButton`, `RecipeBookSettings` | Hides the vanilla button on crafting screens (EMI and JEI replace it) |
 | Inventory sidebar | `inventory/sidebar/SidebarButton`, `SidebarLayout` (pure), `SidebarSettings`, `SidebarWidget`, `InventorySidebar` | Command buttons beside the inventory, gated by the server's command tree |
-| Storage tabs | `inventory/storagetabs/StorageTab`, `StorageTabPolicy`, `StorageTabLayout` (pure), `StorageTabWidget`, `StorageTabs` | Backpack and Ender Pouch tabs on the inventory and equipment screens; targets via `integration/storage/*Opener`, rectangles shared with EMI and JEI |
+| Storage tabs | `inventory/storagetabs/StorageTab`, `StorageTabPolicy`, `StorageTabLayout` (pure), `StorageTabWidget`, `StorageTabs` | Backpack and Ender Pouch tabs: in the equipment panel's tab strip on the equipment screen (`StorageTabLayout.inStrip` over `EquipmentStrip`), in a row above or below the panel on the inventory screen (`place`); targets via `integration/storage/*Opener`, rectangles shared with EMI and JEI |
 | Action rail | `inventory/actionrail/*`, `inventory/actions/*`, `inventory/refill/*`, `inventory/sorting/*` | Unified sort/transfer/refill widgets, single-use sort tokens, client sync policy |
 | First-install defaults | `options/defaults/KeyDefaults` (pure), `FirstInstallDefaults`, mixins | `config/defaultoptions/` keys, options.txt and servers.dat |
 | Resource-pack policy | `options/resourcepacks/PackPolicy` (pure), `PackOverrides`, mixins | Default selection, required/compatible overrides, reload fallback |
@@ -128,8 +128,8 @@ preview (one direction only). `hud/ScreenCorner` is a leaf every overlay package
 depends on features, never the reverse; `TweaksBridge` hands `PickupSources` and `FoodSnapshotState` methods
 to Evil Eye Tweaks; `EquipmentTweaksBridge` hands it the panel's screen factory and receives its menu
 description, open request and visibility sender; `CosmeticArmorTweaksBridge` hands it the `CosmeticArmorState`
-sink. The panel reuses `inventory/sidebar` reservations; gestures, effects and the sidebar read `EquipmentView`.
-Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layout/` is a leaf (pure geometry, nothing else in the panel); `slotgrid/` reads it (`SlotGroups` builds the groups from the grid's cell rects), never the reverse.
+sink. `inventory/storagetabs` reads `equipment/layout` and `equipment/paint` (strip slots, `EquipmentPanelStyle`), never the reverse. The panel reuses `inventory/sidebar` reservations; gestures, effects and the sidebar read `EquipmentView`.
+Inside the panel: `EquipmentScreen` -> `menu/` and `paint/` -> `layout/`; `layout/` is a leaf (pure geometry, nothing else in the panel; `EquipmentStrip` owns the tab strip and its free slots); `slotgrid/` reads it (`SlotGroups` builds the groups from the grid's cell rects), never the reverse.
 
 ## Structural notes
 

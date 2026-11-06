@@ -1,6 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentTabButton;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelStyle;
 import io.github.dirtyredz.evileyeclient.inventory.obstacles.ScreenObstacles;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -9,7 +9,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
-/** One storage tab (framed in the equipment strip, a faint square elsewhere): the target's item on a faint square, hidden until its target exists. */
+/** One storage tab (framed in the equipment strip, a faint square in a row): the target's item, hidden until its target exists. */
 final class StorageTabWidget extends AbstractButton implements ScreenObstacles.PlacedAfterRail {
     private static final int BACKGROUND = 0x40000000;
     private static final int HOVER = 0x60FFFFFF;
@@ -17,7 +17,7 @@ final class StorageTabWidget extends AbstractButton implements ScreenObstacles.P
     private final StorageTab tab;
     private final Runnable action;
     private ItemStack icon = ItemStack.EMPTY;
-    private boolean framed;
+    private StorageTabLayout.Style style = StorageTabLayout.Style.ROW;
 
     StorageTabWidget(StorageTab tab, Runnable action) {
         super(0, 0, StorageTabLayout.SIZE, StorageTabLayout.SIZE, Component.translatable(tab.translationKey()));
@@ -31,17 +31,14 @@ final class StorageTabWidget extends AbstractButton implements ScreenObstacles.P
         return tab;
     }
 
-    /**
-     * Shows the tab at {@code x, y} with {@code icon}, or hides it when {@code icon} is null. {@code framed} draws it
-     * in the equipment panel's tab style (it sits in that panel's tab strip) instead of the faint square.
-     */
-    void show(ItemStack icon, int x, int y, boolean framed) {
-        this.framed = framed;
-        boolean shown = icon != null;
+    /** Shows the tab at {@code at} with {@code icon} and its style, or hides it when {@code at} is null. */
+    void show(ItemStack icon, StorageTabLayout.Slot at) {
+        boolean shown = at != null;
         this.visible = shown;
         this.active = shown;
         if (shown) {
-            setPosition(x, y);
+            this.style = at.style();
+            setPosition(at.rect().x(), at.rect().y());
             if (!ItemStack.matches(this.icon, icon)) {
                 setTooltip(Tooltip.create(Component.translatable(tab.translationKey(), icon.getHoverName())));
             }
@@ -58,10 +55,10 @@ final class StorageTabWidget extends AbstractButton implements ScreenObstacles.P
 
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        if (framed) {
-            int border = isHoveredOrFocused() ? 0xffd2fff4 : EquipmentTabButton.BORDER;
+        if (style == StorageTabLayout.Style.STRIP) {
+            int border = isHoveredOrFocused() ? EquipmentPanelStyle.BORDER_HOVER : EquipmentPanelStyle.BORDER;
             graphics.fill(getX(), getY(), getX() + width, getY() + height, border);
-            graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, EquipmentTabButton.PANEL);
+            graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, EquipmentPanelStyle.PANEL);
         } else {
             graphics.fill(getX(), getY(), getX() + width, getY() + height, isHoveredOrFocused() ? HOVER : BACKGROUND);
         }
