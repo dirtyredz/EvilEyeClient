@@ -1,15 +1,18 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Where the storage tabs sit: one row flush with the panel's right edge, first above the panel, otherwise below it.
- * A row is only used whole, inside the screen and clear of the panel and every occupied rectangle (sidebar, effect
- * widgets, action rail, other widgets); when neither fits the tabs are not shown. Pure.
+ * Where the storage tabs sit. On the equipment panel they join its own tab strip, flush with the panel's right edge:
+ * {@link #inStrip} always fits (the strip is part of the panel and its three icon tabs leave the right side free).
+ * On other screens {@link #place} puts one row flush right, first above the panel, otherwise below it, and only
+ * whole, inside the screen and clear of the panel and every occupied rectangle (sidebar, effect widgets, action rail,
+ * other widgets); when neither fits the tabs are not shown. Pure.
  */
 public final class StorageTabLayout {
     /** Tab size in GUI pixels (a 16 px icon plus a 1 px border). */
@@ -17,7 +20,22 @@ public final class StorageTabLayout {
     /** Space between tabs and between the row and the panel. */
     public static final int GAP = 2;
 
+    /** Distance from the panel's right edge to the first strip tab. */
+    public static final int STRIP_MARGIN = 8;
+
     private StorageTabLayout() {
+    }
+
+    /**
+     * The tab rectangles inside the equipment panel's tab strip (the top {@code EquipmentTab.FRAME_TOP} pixels), first
+     * tab rightmost, level with the unselected panel tabs. Always fits: the panel tabs are icon-only and occupy the left.
+     */
+    public static List<Rect> inStrip(Rect panel, int count) {
+        List<Rect> row = new ArrayList<>(Math.max(count, 0));
+        for (int i = 0; i < count; i++) {
+            row.add(new Rect(panel.right() - STRIP_MARGIN - SIZE - i * (SIZE + GAP), panel.y() + EquipmentTab.FRAME_TOP - 1 - SIZE, SIZE, SIZE));
+        }
+        return row;
     }
 
     /** The tab rectangles for {@code count} tabs, first tab rightmost; empty when no row fits. */

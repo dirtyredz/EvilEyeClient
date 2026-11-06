@@ -241,6 +241,6 @@ repeats the request each mod's own key sends; the mirrored signatures are in `do
 
 Availability is polled once per client tick from the render pass (`StorageTabs.refresh`), reusing the key's own lookup so a tab shows
 exactly when the key would find its target; `StorageTabPolicy` (pure) also hides both while the equipment visibility editor is open.
-`StorageTabLayout` (pure) puts the row above the panel flush right, else below it, else nowhere, clear of `ScreenObstacles.of` (other
+`StorageTabLayout` (pure) puts the tabs in the equipment panel's own tab strip (`inStrip`, right end; the panel's three tabs are icon-only with tooltips so the strip has room). On the inventory it puts the row above the panel flush right, else below it, else nowhere (`place`), clear of `ScreenObstacles.of` (other
 widgets, effects, sidebar) and `ActionRail.areas`. The dependency is one-way: the rail is placed first from `ScreenObstacles`, which
 skips `PlacedAfterRail` widgets (the tabs), and the tabs read the rail's areas. EMI and JEI get the row through `ViewerExclusions`.

@@ -24,8 +24,8 @@ import java.util.WeakHashMap;
 /**
  * Storage tabs on the player inventory and the equipment panel: one opens the equipped Sophisticated Backpack, the
  * other the Ender Pouch, by sending the request each mod's own key sends. Server-side nothing is added. A tab is
- * shown only while its target exists (re-checked once per client tick) and is placed clear of the panel, sidebar,
- * effect widgets and action rail; recipe viewers read the same rectangles through {@link #areas}.
+ * shown only while its target exists (re-checked once per client tick) and is placed in the equipment panel's tab strip or,
+ * on the inventory, in a row clear of the panel, sidebar, effect widgets and action rail; recipe viewers read the same rectangles through {@link #areas}.
  */
 public final class StorageTabs {
     private static final Map<Screen, State> STATES = new WeakHashMap<>();
@@ -98,18 +98,24 @@ public final class StorageTabs {
         }
         EquipmentView view = EquipmentView.of(screen);
         List<StorageTab> visible = StorageTabPolicy.visible(state.icons.keySet(), view != null && view.modal());
+        // The equipment panel has its own tab strip, which always has room; other screens need a free row around them.
         Optional<List<Rect>> placement = visible.isEmpty() ? Optional.empty()
+                : view != null ? Optional.of(StorageTabLayout.inStrip(fromRect(view.bounds()), visible.size()))
                 : StorageTabLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
                 new Rect(0, 0, screen.width, screen.height), visible.size(), occupied(screen, state));
         for (StorageTabWidget widget : state.widgets) {
             int index = placement.isPresent() ? visible.indexOf(widget.tab()) : -1;
             if (index < 0) {
-                widget.show(null, 0, 0);
+                widget.show(null, 0, 0, false);
             } else {
                 Rect at = placement.get().get(index);
-                widget.show(state.icons.get(widget.tab()), at.x(), at.y());
+                widget.show(state.icons.get(widget.tab()), at.x(), at.y(), view != null);
             }
         }
+    }
+
+    private static Rect fromRect(Rect2i r) {
+        return new Rect(r.getX(), r.getY(), r.getWidth(), r.getHeight());
     }
 
     private static List<Rect> occupied(AbstractContainerScreen<?> screen, State state) {

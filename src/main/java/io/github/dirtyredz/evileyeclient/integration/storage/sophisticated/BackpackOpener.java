@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated;
 
+import io.github.dirtyredz.evileyeclient.integration.storage.ReflectionWarnings;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -44,6 +45,7 @@ public final class BackpackOpener {
             return found instanceof Optional<?> optional && optional.orElse(null) instanceof ItemStack stack && !stack.isEmpty()
                     ? Optional.of(stack) : Optional.empty();
         } catch (ReflectiveOperationException | RuntimeException failure) {
+            ReflectionWarnings.warnOnce("backpack.find", "lookup failed", failure);
             return Optional.empty();
         }
     }
@@ -57,7 +59,7 @@ public final class BackpackOpener {
         try {
             PacketDistributor.sendToServer((CustomPacketPayload) h.payload.getConstructor().newInstance());
         } catch (ReflectiveOperationException | RuntimeException failure) {
-            // Inert on any API change.
+            ReflectionWarnings.warnOnce("backpack.open", "open request failed", failure);
         }
     }
 
@@ -75,11 +77,13 @@ public final class BackpackOpener {
             Class<?> consumer = Class.forName(CONSUMER, false, loader);
             Class<?> payload = Class.forName(PAYLOAD, false, loader);
             if (!CustomPacketPayload.class.isAssignableFrom(payload)) {
+                ReflectionWarnings.warnOnce("backpack.resolve", "BackpackOpenPayload is not a CustomPacketPayload");
                 return null;
             }
             return new Handles(provider.getMethod("get"), provider.getMethod("findBackpack", Player.class, consumer),
                     consumer, payload);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError missing) {
+            ReflectionWarnings.warnOnce("backpack.resolve", "Sophisticated Backpacks API not found", missing);
             return null;
         }
     }

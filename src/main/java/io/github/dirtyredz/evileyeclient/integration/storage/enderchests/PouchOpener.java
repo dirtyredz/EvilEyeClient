@@ -1,6 +1,7 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.enderchests;
 
 import com.mojang.datafixers.util.Pair;
+import io.github.dirtyredz.evileyeclient.integration.storage.ReflectionWarnings;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.player.Player;
@@ -60,6 +61,7 @@ public final class PouchOpener {
             }
             return Optional.empty();
         } catch (ReflectiveOperationException | RuntimeException failure) {
+            ReflectionWarnings.warnOnce("pouch.find", "lookup failed", failure);
             return Optional.empty();
         }
     }
@@ -74,7 +76,7 @@ public final class PouchOpener {
             h.openClient.invoke(hit.stack().getItem(), hit.stack(), player);
             h.send.invoke(h.network.get(null), (CustomPacketPayload) h.packet.newInstance(hit.location(), h.pouch));
         } catch (ReflectiveOperationException | RuntimeException failure) {
-            // Inert on any API change.
+            ReflectionWarnings.warnOnce("pouch.open", "open request failed", failure);
         }
     }
 
@@ -94,6 +96,7 @@ public final class PouchOpener {
             Class<?> services = Class.forName("shetiphian.core.platform.Services", false, loader);
             Class<?> helper = Class.forName("shetiphian.core.platform.INetworkHelper", false, loader);
             if (!CustomPacketPayload.class.isAssignableFrom(packet)) {
+                ReflectionWarnings.warnOnce("pouch.resolve", "PacketOpenBag is not a CustomPacketPayload");
                 return null;
             }
             Object pouch = null;
@@ -103,6 +106,7 @@ public final class PouchOpener {
                 }
             }
             if (pouch == null) {
+                ReflectionWarnings.warnOnce("pouch.resolve", "IOpenable$Type has no POUCH constant");
                 return null;
             }
             return new Handles(Class.forName(BASE + "EnderChests", false, loader).getField("CURIO_SCANNER"), pouch,
@@ -111,6 +115,7 @@ public final class PouchOpener {
                     packet.getConstructor(String.class, type), services.getField("NETWORK"),
                     helper.getMethod("sendToServer", CustomPacketPayload.class));
         } catch (ReflectiveOperationException | RuntimeException | LinkageError missing) {
+            ReflectionWarnings.warnOnce("pouch.resolve", "EnderChests API not found", missing);
             return null;
         }
     }

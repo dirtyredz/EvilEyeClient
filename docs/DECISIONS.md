@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-11-05 - Client 0.11.1 storage tabs join the equipment panel's tab strip
+
+0.11.0's row above/below the equipment panel was hidden on a 363 x 272 GUI window (the panel leaves 18 px each side, the row
+needs 20). Chosen: icon-only panel tabs (names as tooltips, owner-approved) with the storage tabs as framed tabs at the strip's
+right end, because the strip is inside the panel's own bounds and so always has room at any GUI scale, and it matches the
+panel's look. The inventory screen keeps the row (a 166 px screen always has room). Rejected: a side column (the action rail and
+sidebar already claim both edges) and shrinking the panel (changes every slot position). Reflective resolve failures now WARN once.
+
 ## 2026-11-05 - Client 0.11.0 storage tabs reuse each mod's own open request
 
 The inventory and equipment screens gain a Sophisticated Backpack tab and an Ender Pouch tab. Both are client-only:
