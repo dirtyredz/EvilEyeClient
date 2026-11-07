@@ -33,17 +33,17 @@ public final class EquipmentPanelTabs {
 
     /**
      * The strip's buttons for a panel at ({@code left}, {@code top}); {@code local} switches between equipment views
-     * inside the equipment screen. Buttons are inactive while a switch is pending.
+     * inside the equipment screen. Buttons are inactive unless {@code active} (a switch is still pending).
      */
     public static List<EquipmentTabButton> buttons(int left, int top, Map<PanelTab, ItemStack> visible, PanelTab selected,
-                                                   Consumer<EquipmentTab> local) {
+                                                   Consumer<EquipmentTab> local, boolean active) {
         List<EquipmentTabButton> buttons = new ArrayList<>();
         int index = 0;
         for (Map.Entry<PanelTab, ItemStack> entry : visible.entrySet()) {
             PanelTab tab = entry.getKey();
             EquipmentTabButton button = new EquipmentTabButton(left, top, EquipmentStrip.tab(index++, tab == selected),
                     entry.getValue(), label(tab, entry.getValue()), tab == selected, () -> select(selected, tab, local));
-            button.active = !PanelTransitions.CLIENT.pending();
+            button.active = active;
             buttons.add(button);
         }
         return buttons;

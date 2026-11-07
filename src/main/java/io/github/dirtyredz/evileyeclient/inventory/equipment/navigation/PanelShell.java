@@ -35,8 +35,16 @@ public final class PanelShell {
     public void install(Player player, int left, int top, PanelTab selected, Consumer<EquipmentTab> local,
                         Consumer<EquipmentTabButton> add) {
         tabs = PanelTabState.visible(player, selected);
-        EquipmentPanelTabs.buttons(left, top, tabs, selected, local).forEach(add);
-        PanelTransitions.CLIENT.opened(menuTab.target());
+        // This screen is the arrival of any pending switch: settle it before the buttons read it, or the strip of the
+        // very screen the switch opened would be built inactive and the player stuck on it.
+        boolean active = settle(PanelTransitions.CLIENT, menuTab.target());
+        EquipmentPanelTabs.buttons(left, top, tabs, selected, local, active).forEach(add);
+    }
+
+    /** Tells {@code transitions} a screen for {@code target} opened; true when the strip may be used (nothing else pending). */
+    static boolean settle(PanelTransitions transitions, String target) {
+        transitions.opened(target);
+        return !transitions.pending();
     }
 
     /** {@link #install} for a screen that shows one view only (backpack, Ender). */

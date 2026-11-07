@@ -163,8 +163,6 @@ If both a settings save and its rollback fail, the editor rereads and validates 
 
 ## Embedded storage tabs (0.12.0)
 
-- **Sophisticated's screen sizing is private.** `StorageScreenBase.updateDimensionsAndSlotPositions(int)` computes rows and image size from the screen height; `EmbeddedBackpackScreen` reserves the 24 px strip by calling it reflectively with `height - 24`. A rename on a Sophisticated bump makes it fall back to no reserved room and WARN once (grep the log). Re-check against `docs/upstream-contracts.md` after any bump.
-- **`BackpackScreen.keyPressed` closes on the inventory key for non-inventory contexts.** That is why E/Esc close the embedded tab like the native one; do not "fix" it by swallowing the key.
 - **`StorageScreens` class-name checks must walk superclasses.** Our subclass lives in our package, so a name-prefix test on the screen's own class misses it; `isSophisticated(Class)` walks up (`SophisticatedTabs` uses it).
 - **`InventoryScreen` opening is intercepted in survival.** Any other mod that opens `InventoryScreen` there also gets the panel (the 10-tick fallback opens vanilla once if no panel appears). Creative is untouched. Sophisticated's buttons on `InventoryScreen` now show only in creative or when the panel is unavailable.
 - **Slots off the panel must be moved off, not just undrawn.** Scrolled-out Ender slots and inactive tabs' slots are repositioned away so hover, drag and wheel gestures cannot reach them.

@@ -62,4 +62,20 @@ class PanelTransitionsTest {
         assertFalse(transitions.pending());
         assertNull(transitions.takePreferred());
     }
+
+    @Test
+    void theScreenAFinishedSwitchOpenedHasAUsableStrip() {
+        // Regression (0.12.0): the strip was built before the arrival ended the switch, so every tab was inactive.
+        PanelTransitions transitions = new PanelTransitions();
+        transitions.started(PanelTab.BACKPACK, 0);
+        assertTrue(PanelShell.settle(transitions, "backpack"));
+        assertFalse(transitions.pending());
+    }
+
+    @Test
+    void aScreenForAnotherTargetLeavesTheStripInactiveWhileSwitching() {
+        PanelTransitions transitions = new PanelTransitions();
+        transitions.started(PanelTab.ENDER, 0);
+        assertFalse(PanelShell.settle(transitions, "backpack"));
+    }
 }

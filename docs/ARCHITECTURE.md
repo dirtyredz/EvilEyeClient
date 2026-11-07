@@ -139,8 +139,8 @@ refuses recipes larger than 2x2. JEI recipe transfer is not implemented (see FEA
 
 ## Panel strip and embedded storage (0.12.0)
 
-Three screens share one panel and one tab strip: `EquipmentScreen`, `EnderStorageScreen` (`inventory/equipment/`) and
-`EmbeddedBackpackScreen` (`integration/storage/sophisticated/`). Each composes a `PanelShell` (`navigation/`: strip state and buttons, the `opened` notice, rebuild when the visible-tab set changes, frame paint, gesture cleanup); it is a helper, not a base class, because `BackpackScreen` is fixed. `PanelTabState` resolves the strip from `EquipmentTabPolicy`
+Two screens share one panel and one tab strip: `EquipmentScreen` and `PanelStorageScreen` (`inventory/equipment/`, serving the Backpack and Ender tabs).
+Each composes a `PanelShell` (`navigation/`: strip state and buttons, the `opened` notice, rebuild when the visible-tab set changes, frame paint, gesture cleanup); it is a helper, not a base class. `PanelTabState` resolves the strip from `EquipmentTabPolicy`
 (visible `PanelTab`s: Equipment, Cosmetics, Info always; Backpack and Ender only while the real item exists, with its icon) and
 `EquipmentStrip` places tabs by **visible index**, not enum ordinal, so a hidden tab leaves no gap. Equipment/Cosmetics/Info are
 **local** switches (same menu, the screen swaps its view); Backpack/Ender are **server** switches: the screen sends a target token
@@ -164,12 +164,10 @@ the panel (`EquipmentEntry.tryOpen`); a second press while waiting is swallowed.
 small all stay vanilla. E with a container open and E/Esc in the panel close as in vanilla; the Curios key opens the same panel.
 When embedded storage is unavailable (older Tweaks, no storage mod) the storage squares of 0.11.x remain on the panel's strip.
 
-**Backpack tab.** `EmbeddedBackpackScreen extends BackpackScreen`, so every native control (search, sort, transfer arrows, upgrade
-and settings tabs including crafting and filter UIs, scroll panel) is Sophisticated's own and behaves identically. Room for the 24 px
-strip comes from re-invoking the private `StorageScreenBase.updateDimensionsAndSlotPositions(int)` by reflection with `height - 24`
-before `super.init()`, with `init()` running at `height + 24` so strip plus screen are centred; the frame is drawn in `renderBg` ahead
-of `super.renderBg`. On a reflection failure the screen works without the reserved room and warns once. Compile-only Sophisticated
-dependencies, loader-gated factory. The settings round trip returns to this tab (Tweaks `BackpackSettingsReturn`).
+**Backpack tab.** Laid out by this mod, exactly like the Ender tab: `EmbeddedBackpackScreens` (loader-gated) reads which slots of the
+`BackpackContainer` are storage (`isStorageInventorySlot`) and which are the player's, and hands a `StorageSlots` to `PanelStorageScreen`.
+Sophisticated's own `BackpackScreen` is never created (0.12.0 subclassed it and its upgrade tabs, buttons and slot geometry drew
+outside the panel); upgrade slots stay off the panel and the native controls (search, sort, upgrade/settings UIs) are not offered.
 
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)
 with stable slot indices: scrolled-out slots are moved off the panel so they get no hover, drag or gesture. The locked source slot is

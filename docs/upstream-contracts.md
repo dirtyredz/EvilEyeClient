@@ -250,9 +250,8 @@ Read-only inspection of the Stable cache jars (2026-11-05). Mirrored by reflecti
 
 ## Embedded storage tabs (0.12.0)
 
-Sophisticated Backpacks 3.26.20.2244 + Sophisticated Core 1.5.28.2458 (compile-only, loader-gated) that `EmbeddedBackpackScreen` depends on:
-- `BackpackScreen(BackpackContainer, Inventory, Component)` constructor; `BackpackScreen.keyPressed` closes on the inventory key when the context is not opened from the inventory.
-- `StorageScreenBase.updateDimensionsAndSlotPositions(int)` (private, called reflectively): visible rows = `min((h - 114) / 18, rows)`, `imageHeight = 114 + getStorageInventoryHeight(rows)` with `getStorageInventoryHeight(rows) = rows * 18`, `imageWidth = slotsOnLine * 18 + 14`. `resize(mc, w, h)` calls it with `h`, so a resize must go through the same reserved height.
+Sophisticated Backpacks 3.26.20.2244 + Sophisticated Core 1.5.28.2458 (compile-only, loader-gated) that `EmbeddedBackpackScreens` depends on:
+- (0.12.1) No `BackpackScreen` is created any more; the panel screen needs only the menu below.
 - `StorageContainerMenuBase.isStorageInventorySlot(int)` to tell storage slots from player slots.
 - `getUpgradeSettingsControl().getTabRectangles()` (the existing `SophisticatedTabs` read) for the action rail and exclusion areas.
 

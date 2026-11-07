@@ -3,7 +3,7 @@ package io.github.dirtyredz.evileyeclient.integration.tweaks;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.EmbeddedBackpackScreens;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.EquipmentPanel;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelTransitions;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.EnderStorageScreen;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.PanelStorageScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -90,7 +90,7 @@ public final class EquipmentStorageTweaksBridge {
         }
         return switch (tag.getString("Kind")) {
             case "backpack" -> ModList.get().isLoaded(EmbeddedBackpackScreens.MOD_ID) ? EmbeddedBackpackScreens.create(menu) : null;
-            case "ender" -> EnderStorageScreen.create(menu, tag);
+            case "ender" -> PanelStorageScreen.create(menu, tag);
             default -> null;
         };
     }

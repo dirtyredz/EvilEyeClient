@@ -5,6 +5,7 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentSto
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentSlotPlacer;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.StorageSlots;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelStyle;
@@ -26,38 +27,54 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Ender tab: Evil Eye Tweaks' ender storage menu (storage slots, then 27 main and 9 hotbar slots) inside the
- * panel shell. The storage grid grows to the screen and then scrolls whole rows; every slot keeps its server index,
- * scrolling only moves which ones are on the panel. Slots scrolled out of view leave the panel entirely, so nothing
- * can hover, drag or gesture into them. Names no Tweaks type: capacity and the locked source slot come from the
- * description. A Pouch or Bag screen has no controls of its own, so there is no native-view escape here.
+ * The Backpack and Ender tabs: Evil Eye Tweaks' embedded storage menus laid out by this mod inside the panel shell. A
+ * {@link StorageSlots} says which menu slot is a storage cell and which a player cell; a backpack's upgrade slots stay
+ * off the panel, so neither tab ever shows Sophisticated's own screen. The storage grid grows to the screen and then
+ * scrolls whole rows; every slot keeps its server index, scrolling only moves which ones are on the panel. Slots
+ * scrolled out of view leave the panel entirely, so nothing can hover, drag or gesture into them. Names no Tweaks,
+ * Sophisticated or EnderChests type: capacity and the locked source slot come from the description. No native
+ * controls (search, sort, upgrades) are offered here.
  */
-public final class EnderStorageScreen extends AbstractContainerScreen<AbstractContainerMenu> implements EquipmentView.Holder {
-    private static final int PLAYER_SLOTS = 36;
+public final class PanelStorageScreen extends AbstractContainerScreen<AbstractContainerMenu> implements EquipmentView.Holder {
+    private static final int PLAYER_SLOTS = StorageSlots.PLAYER;
 
     private final EquipmentView view = new EquipmentView();
+    private final PanelTab tab;
+    private final StorageSlots slots;
     private final int capacity;
     private final int locked;
     private EquipmentStorageLayout layout;
-    private final PanelShell shell = new PanelShell(PanelTab.ENDER);
+    private final PanelShell shell;
     private int scroll;
     private boolean tooSmall;
 
-    private EnderStorageScreen(AbstractContainerMenu menu, Inventory inventory, Component title, int capacity, int locked) {
+    private PanelStorageScreen(AbstractContainerMenu menu, Inventory inventory, Component title, PanelTab tab,
+                               StorageSlots slots, int locked) {
         super(menu, inventory, title);
-        this.capacity = capacity;
+        this.tab = tab;
+        this.slots = slots;
+        this.capacity = slots.capacity();
         this.locked = locked;
+        this.shell = new PanelShell(tab);
     }
 
     /** The screen for an ender storage menu described by {@code description}; null when the menu does not match it. */
     public static Screen create(AbstractContainerMenu menu, CompoundTag description) {
         int capacity = description.getInt("Capacity");
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.player == null || capacity < 1 || capacity + PLAYER_SLOTS != menu.slots.size()) {
+        if (capacity < 1 || capacity + PLAYER_SLOTS != menu.slots.size()) {
             return null;
         }
-        Component title = Component.translatable("evileye_client.equipment.ender");
-        return new EnderStorageScreen(menu, minecraft.player.getInventory(), title, capacity, description.getInt("Locked"));
+        return create(menu, PanelTab.ENDER, Component.translatable("evileye_client.equipment.ender"),
+                StorageSlots.ender(capacity), description.getInt("Locked"));
+    }
+
+    /** The screen for {@code tab} over {@code menu}, its slots classified by {@code slots}; null when they do not match. */
+    public static Screen create(AbstractContainerMenu menu, PanelTab tab, Component title, StorageSlots slots, int locked) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.player == null || slots.capacity() < 1 || slots.storage().length != menu.slots.size()) {
+            return null;
+        }
+        return new PanelStorageScreen(menu, minecraft.player.getInventory(), title, tab, slots, locked);
     }
 
     @Override
@@ -82,14 +99,16 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
         Kind[] kinds = new Kind[menu.slots.size()];
         boolean[] onScreen = new boolean[kinds.length];
         for (int i = 0; i < kinds.length; i++) {
-            Rect cell;
-            if (i < capacity) {
+            Rect cell = null;
+            if (slots.storage()[i] >= 0) {
                 kinds[i] = Kind.STORAGE;
-                cell = layout.cell(i, scroll);
-            } else {
+                cell = layout.cell(slots.storage()[i], scroll);
+            } else if (slots.player()[i] >= 0) {
                 kinds[i] = Kind.INVENTORY;
-                int player = i - capacity;
-                cell = player < 27 ? layout.inventory(player) : layout.hotbar(player - 27);
+                int player = slots.player()[i];
+                cell = player < StorageSlots.MAIN ? layout.inventory(player) : layout.hotbar(player - StorageSlots.MAIN);
+            } else {
+                kinds[i] = Kind.UPGRADE;
             }
             if (cell == null) {
                 EquipmentSlotPlacer.moveOff(menu.slots.get(i));
@@ -113,7 +132,7 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
             minecraft.player.closeContainer();
             return;
         }
-        shell.rebuildIfTabsChanged(minecraft.player, PanelTab.ENDER, this::rebuildWidgets);
+        shell.rebuildIfTabsChanged(minecraft.player, tab, this::rebuildWidgets);
     }
 
     @Override
@@ -138,7 +157,7 @@ public final class EnderStorageScreen extends AbstractContainerScreen<AbstractCo
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        shell.frame(g, leftPos, topPos, imageWidth, imageHeight, PanelTab.ENDER);
+        shell.frame(g, leftPos, topPos, imageWidth, imageHeight, tab);
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, leftPos + 32, topPos + 54, leftPos + 96, topPos + 126, 30, 0.0625F,
                 mouseX, mouseY, minecraft.player);
         EquipmentPanelPainter.heading(g, font, title, leftPos, topPos, EquipmentStorageLayout.GRID_X, 38);
