@@ -258,3 +258,17 @@ Sophisticated Backpacks 3.26.20.2244 + Sophisticated Core 1.5.28.2458 (compile-o
 Trash and rail tokens (0.13.0, Evil Eye Tweaks 0.13.0): the `equipment_storage` menu now carries sort/transfer tokens, which lets the action rail work on the panel's storage tabs (on backpacks Tweaks runs Sophisticated's own sort server-side), and it serves Kind `trash` (36 disposal slots, then the player's) for `StorageTabSource.request("trash")`. When Tweaks did not negotiate the `trash` target, `PanelTrashAction` runs `/trashcan` (Evil Eye Essentials, gated by the command tree) and the old standalone screen opens. With Tweaks 0.12.x the panel's menus give the rail no actions.
 
 EnderChests 1.0: `EnderChests.CURIO_SCANNER` and `IOpenable.Type` BAG / POUCH, used by `PouchOpener.findEnder` (pouch first, else bag) for the tab icon; the storage itself is served by Tweaks' menu.
+
+## EMI 1.1.24 recipe fill surfaces (0.14.0)
+
+- `EmiRecipeFiller.getFirstValidHandler(EmiRecipe, AbstractContainerScreen)` (static, `dev.emi.emi.registry`): handlers by
+  menu type (`InventoryMenu` keyed null), first `supportsRecipe` wins, then `extraHandlers` (the JEI bridge) when none or a
+  coerced handler on a non-inventory screen. Used by `RecipeFillButtonWidget` (constructor: `canCraft`, `getTooltip`) and
+  `performFill`. Mixin target of `EmiRecipeFillerMixin` (RETURN, remap=false).
+- `RecipeFillButtonWidget.mouseClicked`: `performFill(recipe, screen, FILL_BUTTON, NONE, Shift ? Integer.MAX_VALUE : 1)`;
+  `performFill` builds `EmiCraftContext(screen, handler.getInventory(screen), type, destination, amount)`, calls
+  `canCraft` then `craft`, and on true re-opens the screen.
+- `EmiRecipe.getBackingRecipe()` (default `EmiPort.getRecipe(getId())`); JEMI crafting recipes are `EmiCraftingRecipe`s with
+  the JEI registry name as id, category `VanillaEmiRecipeCategories.CRAFTING`.
+- `StandardRecipeHandler.renderMissing(recipe, inventory, widgets, draw)` (static, `@Internal`) for the highlight;
+  `EmiPlayerInventory(List<EmiStack>)` and its public `inventory` map.

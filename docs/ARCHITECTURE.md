@@ -134,7 +134,8 @@ clears the cursor or recipe book). Otherwise Curios behaves as before. The Curio
 dependency: `@Pseudo` string targets, and everything about curio slots comes from Tweaks' description.
 
 EMI's recipe fill (`EquipmentEmiPlugin`) targets the 2x2 grid only, fills from inventory/hotbar (9-44), and
-refuses recipes larger than 2x2. JEI recipe transfer is not implemented (see FEATURES).
+refuses recipes larger than 2x2. It is the fallback: with Tweaks 0.14.0 the fill is owned by the recipe fill below, which
+also serves JEI recipes through EMI's bridge.
 
 ## Panel strip and embedded storage (0.12.0)
 
@@ -287,3 +288,22 @@ exactly when the key would find its target; `StorageTabPolicy` (pure) also hides
 `StorageTabLayout` (pure) puts the tabs in the equipment panel's own tab strip (`inStrip`, right end; the panel's three tabs are icon-only with tooltips so the strip has room). On the inventory it puts the row above the panel flush right, else below it, else nowhere (`place`), clear of `ScreenObstacles.of` (other
 widgets, effects, sidebar) and `ActionRail.areas`. The dependency is one-way: the rail is placed first from `ScreenObstacles`, which
 skips `PlacedAfterRail` widgets (the tabs), and the tabs read the rail's areas. EMI and JEI get the row through `ViewerExclusions`.
+
+## Recipe fill (0.14.0)
+
+`integration/emi/mixin/EmiRecipeFillerMixin` injects at the return of EMI's `EmiRecipeFiller.getFirstValidHandler`, the one
+place every fill path (the "+" widget, its tooltip and highlight, the craft keybinds) asks for a handler, after EMI chose
+its own crafting handler or the JEI bridge's. `CarriedRecipeFillHandler.select` replaces that choice only when the recipe's
+backing id (`RecipeFillRecipes`; never a JEMI/generated display id) is owned: `RecipeFillTweaksBridge.batches` asks Tweaks'
+preview, which answers -1 unless the open menu is a supported grid on a connection that negotiated `recipe_fill` and the
+recipe is an ordinary shaped/shapeless one. The handler keeps the original as delegate:
+
+- `getInventory`: the original's stacks plus Tweaks' carried availability (for highlights and EMI's craftable checks).
+- `canCraft`/`craft` for destination `NONE`: Tweaks' preview batches > 0 and nothing pending; `craft` sends exactly one
+  request (`Recipe`, `Amount` = EMI's amount, `Integer.MAX_VALUE` for Shift). Never `StandardRecipeHandler.craft`.
+- `CURSOR`/`INVENTORY` destinations go to the original handler with its own inventory.
+
+`inventory/recipefill/RecipeFillRequestState` (pure) holds the one pending request per menu and connection, cleared by the
+status, a menu or connection change, or a 2 s timeout, and the last refusal for the tooltip. Status arrives through the
+`recipe_fill_status_v1` sink and refusals go to the action bar. `EmiMixinGate` applies the selector with EMI alone and the
+JEI-bridge slot mixin only with EMI and JEI. Routing rules are pure in `RecipeFillRouting`.

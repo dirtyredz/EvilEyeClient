@@ -1,5 +1,19 @@
 # Decisions
 
+## 2026-11-07 - Client 0.14.0 recipe fill: scoped EMI selector hook, Tweaks owns the transfer
+
+- **Hook the handler selection, not registration.** EMI picks the first registered handler for a menu type (its own
+  crafting handlers register first) and consults the JEI bridge only after; adding another handler cannot take precedence.
+  A RETURN inject on `EmiRecipeFiller.getFirstValidHandler` covers EMI and JEI-through-EMI recipes in one place and only
+  replaces owned recipe/menu pairs. Rejected: a standalone JEI transfer handler (JEI is not the pack's viewer; would
+  compete with the bridge), extending `StandardRecipeHandler` (its `craft` moves items client-side or via EMI's packet).
+- **Ownership comes from Tweaks' preview, not the token.** A spent or pending token refuses; it never falls back to EMI's
+  native fill, so one click is one transfer.
+- **Backing ids only.** JEMI and generated recipes can carry synthetic ids; the request names `getBackingRecipe().id()`.
+- **Viewer variant choice is not sent.** Tweaks keeps the grid's variant, else the most plentiful; the request has no items.
+- **Cursor/inventory crafting keeps EMI's handler.** Only the "+" (destination `NONE`) is owned.
+- Needs Evil Eye Tweaks 0.14.0; with older Tweaks nothing changes.
+
 ## 2026-11-07 - Client 0.13.0 panel rail, Trash Can and scrolling info
 
 - **The action rail sits inside the panel; Sophisticated's native controls are not restored (owner amendment).** The rail was missing on the Backpack/Ender tabs only because Tweaks gave no sort/transfer token there (fixed server-side in Tweaks 0.13.0). Rather than bring back Sophisticated's search/sort/upgrade/settings controls (rejected: they drew outside the frame in 0.12.0), our own rail provides sort and transfer, placed in a column the screen publishes (`EquipmentView.actionArea`). Screens without a free right edge (equipment) keep the outside rail. Side/offset settings do not apply inside.

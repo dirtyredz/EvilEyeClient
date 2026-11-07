@@ -52,6 +52,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/inventory/cosmeticarmor/mixin/` — player renderer wraps; nothing else may live here
 - `…/inventory/gestures/` — mouse drag and wheel gestures: pure policy, drag and wheel planning, the screen adapter
 - `…/inventory/gestures/mixin/` — container-screen accessor; nothing else may live here
+- `…/inventory/recipefill/` — `RecipeFillRequestState` (pure: one pending recipe fill per menu and connection, last refusal)
 - `…/inventory/recipebook/` — recipe-book button hiding and its setting
 - `…/inventory/recipebook/mixin/` — image-button accessor; nothing else may live here
 - `…/inventory/sidebar/` — sidebar buttons beside the inventory: button commands and grid placement (pure), settings, widget, screen adapter
@@ -66,6 +67,9 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/` (written `…/` 
 - `…/options/resourcepacks/` — resource-pack policy (pure parser) and its application
 - `…/options/resourcepacks/mixin/` — pack, repository, options and reload-failure seams; nothing else may live here
 - `…/integration/` — loader-gated adapters, one folder per mod below; `tweaks/` is the inter-mod hand-off to Evil Eye Tweaks (pick-up, food, equipment, equipment storage, cosmetic armour, sort, transfer, refill, settings); `emi/` (exclusion areas, equipment recipe fill; `emi/mixin/` JEI-bridge slot lookup), `jei/`, `enderio/` (screen z-leak guard), `professions/` (JEI villager category) and `thirst/` (Thirst Was Taken overlays) hold the rest
+- `…/integration/tweaks/` — the inter-mod hand-off to Evil Eye Tweaks, one bridge per contract; `RecipeFillTweaksBridge` (0.14.0) takes the recipe fill preview/availability/request callbacks and sends the status sink
+- `…/integration/emi/` — EMI plugins (exclusion areas, `EquipmentEmiPlugin` fallback 2x2 fill) and the recipe fill: `CarriedRecipeFillHandler`, `RecipeFillRecipes` (backing ids), `RecipeFillRouting` (pure), `EmiMixinGate`
+- `…/integration/emi/mixin/` — `JemiRecipeHandlerMixin` (JEI-bridge slot lookup) and `EmiRecipeFillerMixin` (fill handler selection); nothing else may live here
 - `…/integration/` also holds `ViewerExclusions`, the one list of our rectangles EMI and JEI adapters hand to the viewers
 - `…/integration/curios/` — Curios slot stacks for the magnet widget; entry routing from Curios's key and inventory button to the equipment panel (names no Curios type)
 - `…/integration/curios/mixin/` — `@Pseudo` wraps on Curios's key handler and inventory button; nothing else may live here

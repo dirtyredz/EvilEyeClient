@@ -179,3 +179,16 @@ If both a settings save and its rollback fail, the editor rereads and validates 
 ## Cosmetic curios (0.11.2)
 
 - **No cosmetic curio slots is a pack-data fact, not a layout bug.** Curios 9.5.1 gives a slot type cosmetic slots only when its slot data sets `add_cosmetic` (builder default false; none of Curios's own `data/curios/curios/slots/*.json` set it), persisted per player as `HasCosmetic`. Tweaks only creates cosmetic menu slots where `handler.hasCosmetic()`, so the Stable pack's Cosmetics tab has an empty grid. 0.11.2 shows a note (`EquipmentDescription.emptyNoteKey`) instead of bare space. To get slots, enable `add_cosmetic` in the pack's Curios slot data. Existing players keep `HasCosmetic=0` in their saved handlers until Curios re-applies slot data (check the player's `.dat` before blaming the panel).
+
+## Recipe fill (0.14.0)
+
+- **EMI's `getFirstValidHandler` is called with a null screen** when no container screen is open; the selector returns the
+  original choice then.
+- **The selector mixin must not depend on JEI.** `EmiMixinGate` gates `JemiRecipeHandlerMixin` on JEI and everything else on
+  EMI alone; adding a mixin to the EMI config means deciding which gate it needs.
+- **A pending request must refuse, not fall through.** `canCraft` returns false while pending; returning the original handler
+  instead would let EMI's native fill run as a second transfer.
+- **Client mixins are not exercised by GameTests** (dedicated server). Verify with the pack's client transformation audit
+  against pinned EMI 1.1.24 / JEI 19.70.0.464 and in game.
+- **build-host syncs from a mapped directory.** A worktree under `.worktrees/EvilEyeClient/<branch>` is not a mapped root; sync the
+  branch by ref from the main checkout.

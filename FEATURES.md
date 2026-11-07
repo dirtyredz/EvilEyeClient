@@ -176,6 +176,22 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
   when it moved something, after EMI and JEI had their turn.
 - Settings in `[gestures]`. Not ported: other mods' opt-out annotations and the debug switch.
 
+## Recipe fill from carried storage (`integration/emi/`, `inventory/recipefill/`, 0.14.0)
+
+With Evil Eye Tweaks 0.14.0 on the server, EMI's recipe "+" (also for JEI recipes shown through EMI's bridge) fills the
+crafting table, the inventory 2x2 grid and the equipment panel's 2x2 grid from the grid, inventory and hotbar, the
+carried Sophisticated Backpack and the Ender Pouch. Tweaks plans and moves everything on the server, all or nothing.
+- The "+" is enabled when the combined items suffice, including recipes that only the backpack or Pouch can make; the
+  missing-ingredient highlight counts carried items too.
+- "+" adds one batch; Shift fills as many as fit; Ctrl alone is an ordinary "+" (EMI's own amounts). Crafting straight
+  to the cursor or inventory (EMI's craft keys) keeps EMI's own handling.
+- One fill at a time: while a request is pending the "+" refuses (tooltip "Filling the grid..."). A refusal shows on the
+  action bar and in the "+" tooltip: not enough ingredients, no room for the grid's old items, items changed, cannot be
+  filled here.
+- Falls back to EMI's (or JEI's) own fill when Tweaks is older or absent, the server did not negotiate `recipe_fill`,
+  the menu is not one of the three grids, or the recipe is not an ordinary shaped/shapeless crafting recipe.
+- Independent of DankRecipeTransfer.
+
 ## Recipe-book button (`inventory/recipebook/`)
 
 - The vanilla recipe-book button is hidden on crafting screens (crafting table and inventory); if the book
@@ -249,8 +265,8 @@ it (pick-up receipts and food values fall back to vanilla data; the equipment pa
 - Sidebar buttons stay visible; the status-effect HUD widgets stay on the HUD while the panel is open. Quick-move,
   drag and wheel gestures work on the panel; slots on inactive tabs/pages never receive input, and equipment slots are
   never automatic targets unless hovered.
-- EMI's "+" fills the 2x2 grid from the inventory and hotbar and refuses larger recipes. Known gap: JEI recipe
-  transfer is not implemented for the panel (EMI is the pack's viewer).
+- EMI's "+" fills the 2x2 grid and refuses larger recipes. With Evil Eye Tweaks 0.14.0 it also draws on the carried
+  backpack and Ender Pouch and covers JEI recipes shown through EMI (see Recipe fill); otherwise inventory and hotbar only.
 - Not ported: CAR's `/coshat` and `/clearcosarmor` commands and its own screen.
 
 ## Cosmetic armour display (`inventory/cosmeticarmor/`)
