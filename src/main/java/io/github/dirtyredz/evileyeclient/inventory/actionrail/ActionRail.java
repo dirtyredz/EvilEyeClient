@@ -26,7 +26,8 @@ import java.util.*;
 /**
  * Owns only our four controls; capabilities and permission checks remain authoritative. On the equipment panel's
  * screens the panel owns the trash (its own button in the frame's corner), so the rail never shows one there; a
- * panel screen that keeps a column free ({@code EquipmentView.actionArea}) gets the rail inside its frame.
+ * panel screen that keeps a column free ({@code EquipmentView.actionArea}) gets the rail inside its frame, and one that
+ * owns its whole right edge ({@code railInsideOnly}) gets no rail at all when that column has no room.
  */
 public final class ActionRail {
     private static final Map<Screen, State> STATES = new WeakHashMap<>();
@@ -98,6 +99,8 @@ public final class ActionRail {
         // Placed first: nothing placed after the rail (ScreenObstacles.PlacedAfterRail) counts as an obstacle.
         var occupied = ScreenObstacles.of(screen, state.widgets, true).stream().map(ActionRail::rect).toList();
         Rect2i inside = view == null ? null : view.actionArea();
+        // A panel that owns its right edge (the Backpack tab's dock) never sends the rail outside when its column is full.
+        if (inside == null && view != null && view.railInsideOnly()) return;
         var placement = inside != null ? ActionRailLayout.placeInside(rect(inside), count, ClientConfig.actionRail(), occupied)
                 : ActionRailLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
                 new Rect(0, 0, screen.width, screen.height), count, ClientConfig.actionRail(), occupied,

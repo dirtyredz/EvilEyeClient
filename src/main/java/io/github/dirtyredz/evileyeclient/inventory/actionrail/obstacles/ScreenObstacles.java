@@ -1,6 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.actionrail.obstacles;
 
 import io.github.dirtyredz.evileyeclient.hud.effects.ScreenEffects;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.sidebar.InventorySidebar;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -37,7 +38,9 @@ public final class ScreenObstacles {
 
     /**
      * Obstacles on {@code screen}: visible child widgets other than {@code own} and {@link PlacedAfterRail} ones,
-     * {@link #fixedAreas}, and with {@code includeSlots} the active slots (one pixel border included).
+     * {@link #fixedAreas}, the panel's own control reservations ({@code EquipmentView.reservations}: the Backpack tab's
+ * dock and open upgrade tab, which are not vanilla widgets) and with {@code includeSlots} the active slots (one pixel
+ * border included).
      */
     public static List<Rect2i> of(AbstractContainerScreen<?> screen, Collection<? extends AbstractWidget> own, boolean includeSlots) {
         List<Rect2i> out = new ArrayList<>();
@@ -55,6 +58,10 @@ public final class ScreenObstacles {
             }
         }
         out.addAll(fixedAreas(screen));
+        EquipmentView view = EquipmentView.of(screen);
+        if (view != null) {
+            out.addAll(view.reservations());
+        }
         return out;
     }
 }
