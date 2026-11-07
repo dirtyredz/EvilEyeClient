@@ -10,15 +10,18 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Applies the EMI bridge mixin only on the physical client and only when both EMI and JEI are installed
- * (EMI's JEI bridge, the mixin target, is only used then), so the mod still loads without either.
+ * Applies the EMI mixins only on the physical client and only when their target is in use, so the mod still loads
+ * without either viewer: the recipe-fill selector ({@code EmiRecipeFillerMixin}) needs EMI alone; the JEI-bridge slot
+ * lookup ({@code JemiRecipeHandlerMixin}) needs EMI and JEI (EMI's JEI bridge is only used then).
  */
 public final class EmiMixinGate implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         LoadingModList mods = FMLLoader.getLoadingModList();
-        return FMLLoader.getDist() == Dist.CLIENT && mods != null
-                && mods.getModFileById("emi") != null && mods.getModFileById("jei") != null;
+        if (FMLLoader.getDist() != Dist.CLIENT || mods == null || mods.getModFileById("emi") == null) {
+            return false;
+        }
+        return !mixinClassName.endsWith(".JemiRecipeHandlerMixin") || mods.getModFileById("jei") != null;
     }
 
     @Override

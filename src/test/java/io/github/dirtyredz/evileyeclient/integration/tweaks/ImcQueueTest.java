@@ -23,6 +23,9 @@ class ImcQueueTest {
         values.put("transfer_request_v1",(Function<Object,Boolean>)v->true);
         values.put("refill_available_v1",(BooleanSupplier)()->true);
         values.put("refill_preferences_v1",(BiConsumer<Object,Object>)(a,b)->{});
+        values.put("recipe_fill_preview_v1",(Function<Object,Object>)v->-1);
+        values.put("recipe_fill_availability_v1",(Function<Object,Object>)v->null);
+        values.put("recipe_fill_request_v1",(Function<Object,Boolean>)v->false);
         AtomicInteger supplied=new AtomicInteger();
         queue.add(new InterModComms.IMCMessage("untrusted","evileye_client","settings_send_v1",()->{fail("untrusted supplier evaluated");return null;}));
         queue.add(new InterModComms.IMCMessage("evileye_tweaks","evileye_client","settings_send_v1",()->42));
@@ -35,7 +38,9 @@ class ImcQueueTest {
             {"sort_description_v1","SortTweaksBridge","describe"},{"sort_request_v1","SortTweaksBridge","request"},
             {"transfer_description_v1","TransferTweaksBridge","describe"},{"transfer_request_v1","TransferTweaksBridge","request"},
             {"transfer_request_v2","TransferTweaksBridge","requestV2"},
-            {"refill_available_v1","RefillTweaksBridge","available"},{"refill_preferences_v1","RefillTweaksBridge","preferences"}};
+            {"refill_available_v1","RefillTweaksBridge","available"},{"refill_preferences_v1","RefillTweaksBridge","preferences"},
+            {"recipe_fill_preview_v1","RecipeFillTweaksBridge","preview"},{"recipe_fill_availability_v1","RecipeFillTweaksBridge","availability"},
+            {"recipe_fill_request_v1","RecipeFillTweaksBridge","request"}};
         for(var target:targets){var f=Class.forName(getClass().getPackageName()+"."+target[1]).getDeclaredField(target[2]);f.setAccessible(true);assertSame(values.get(target[0]),f.get(null),target[0]);}
         TweaksBridge.process(null);assertEquals(values.size(),supplied.get());
         queues.remove("evileye_client");

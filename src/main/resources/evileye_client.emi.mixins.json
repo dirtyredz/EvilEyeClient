@@ -5,6 +5,7 @@
   "plugin": "io.github.dirtyredz.evileyeclient.integration.emi.EmiMixinGate",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "EmiRecipeFillerMixin",
     "JemiRecipeHandlerMixin"
   ],
   "injectors": {

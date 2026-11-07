@@ -39,6 +39,8 @@ public final class TweaksBridge {
         BiConsumer<Float, Float> food = FoodSnapshotState::accept;
         InterModComms.sendTo(TWEAKS, PICKUP_RECEIPTS, () -> receipts);
         InterModComms.sendTo(TWEAKS, FOOD_SNAPSHOTS, () -> food);
+        Consumer<String> recipeFill = RecipeFillTweaksBridge.statusSink();
+        InterModComms.sendTo(TWEAKS, RecipeFillTweaksBridge.STATUS, () -> recipeFill);
     }
 
     /** Receives everything Tweaks sent this mod, offering each message to the feature bridges in turn. */
@@ -49,7 +51,8 @@ public final class TweaksBridge {
             String method = message.method();
             boolean accepted = TweaksSettingsBridge.accept(method, value) || RefillTweaksBridge.accept(method, value)
                     || TransferTweaksBridge.accept(method, value) || SortTweaksBridge.accept(method, value)
-                    || EquipmentTweaksBridge.accept(method, value) || EquipmentStorageTweaksBridge.accept(method, value);
+                    || EquipmentTweaksBridge.accept(method, value) || EquipmentStorageTweaksBridge.accept(method, value)
+                    || RecipeFillTweaksBridge.accept(method, value);
             if (!accepted) {
                 LOGGER.warn("Ignoring inter-mod message {} from {}", method, message.senderModId());
             }

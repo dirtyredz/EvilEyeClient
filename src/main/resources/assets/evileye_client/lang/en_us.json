@@ -142,5 +142,12 @@
   "key.evileye_client.placement.toggle": "Toggle continuous building",
   "key.categories.evileye_client.placement": "Evil Eye: Placement",
   "message.evileye_client.placement.on": "Continuous building enabled",
-  "message.evileye_client.placement.off": "Continuous building disabled"
+  "message.evileye_client.placement.off": "Continuous building disabled",
+  "evileye_client.recipe_fill.pending": "Filling the grid...",
+  "evileye_client.recipe_fill.missing": "Not enough ingredients in your inventory, backpack or Ender Pouch",
+  "evileye_client.recipe_fill.no_space": "No room in your inventory for the items already in the grid",
+  "evileye_client.recipe_fill.limit": "Too many ingredient choices to arrange; fill it by hand",
+  "evileye_client.recipe_fill.blocked": "An item in the grid cannot be moved",
+  "evileye_client.recipe_fill.stale": "Your items changed; try again",
+  "evileye_client.recipe_fill.unsupported": "This recipe cannot be filled here"
 }
