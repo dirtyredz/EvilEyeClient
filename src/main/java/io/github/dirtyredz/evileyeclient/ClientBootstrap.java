@@ -67,6 +67,9 @@ final class ClientBootstrap {
         modBus.addListener(RegisterClientReloadListenersEvent.class, EnchantmentDescriptions::registerReloadListener);
         modBus.addListener(RegisterClientTooltipComponentFactoriesEvent.class, FoodTooltips::registerFactory);
 
+        // Recipe fill: rebuild EMI's recipe screen when carried availability changes
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, io.github.dirtyredz.evileyeclient.integration.emi.RecipeFillRefreshTick::onClientTick);
+
         // Pick-up log
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, PickupHud::onClientTick);
         NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, PickupHud::onLoggingOut);

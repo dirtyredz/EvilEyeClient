@@ -23,6 +23,7 @@ public final class RecipeFillTweaksBridge {
     public static final String AVAILABILITY = "recipe_fill_availability_v1";
     public static final String REQUEST = "recipe_fill_request_v1";
     public static final String STATUS = "recipe_fill_status_v1";
+    public static final String REVISION = "recipe_fill_revision_v1";
     /** Amount meaning "as many batches as fit" (EMI's Shift fill). */
     public static final int MAX = Integer.MAX_VALUE;
 
@@ -32,6 +33,7 @@ public final class RecipeFillTweaksBridge {
     private static volatile Function<String, Integer> preview;
     private static volatile Function<AbstractContainerMenu, List<ItemStack>> availability;
     private static volatile Function<CompoundTag, Boolean> request;
+    private static volatile java.util.function.Supplier<Integer> revision;
 
     private RecipeFillTweaksBridge() {
     }
@@ -44,6 +46,11 @@ public final class RecipeFillTweaksBridge {
     /** Takes one of Tweaks' recipe fill messages; false when it is not one or mistyped. */
     @SuppressWarnings("unchecked")
     static boolean accept(String method, Object value) {
+        if (REVISION.equals(method)) {
+            if (!(value instanceof java.util.function.Supplier<?> supplier)) return false;
+            revision = (java.util.function.Supplier<Integer>) supplier;
+            return true;
+        }
         if (!(value instanceof Function<?, ?> function)) return false;
         switch (method) {
             case PREVIEW -> preview = (Function<String, Integer>) function;
@@ -54,6 +61,13 @@ public final class RecipeFillTweaksBridge {
             }
         }
         return true;
+    }
+
+    /** Tweaks' availability revision (changes whenever it publishes carried storage), or -1 when it offers none. */
+    public static int revision() {
+        java.util.function.Supplier<Integer> supplier = revision;
+        Integer value = supplier == null ? null : supplier.get();
+        return value == null ? -1 : value;
     }
 
     /**
