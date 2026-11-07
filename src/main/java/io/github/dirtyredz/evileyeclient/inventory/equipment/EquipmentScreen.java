@@ -99,7 +99,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         if(placement.isPresent()){leftPos=placement.get().x();topPos=placement.get().y();}
         info.refresh(minecraft.player);
         page=Math.clamp(page,0,pageCount()-1);
-        shell.install(minecraft.player,leftPos,topPos,PanelTab.of(tab),choice->{
+        shell.install(minecraft.player,leftPos,topPos,imageWidth,imageHeight,PanelTab.of(tab),choice->{
             if(tab!=choice){tab=choice;page=0;closeEditor();rebuildWidgets();}
         },this::addRenderableWidget);
         if(tab==EquipmentTab.COSMETICS)addRenderableWidget(Button.builder(Component.literal("Visibility"),b->openEditor())
@@ -123,8 +123,9 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         resetInput();
     }
 
-    private int pageCount(){return tab==EquipmentTab.INFO?info.pages(imageHeight):grid.pages(shownCurios.size());}
-    private int pageControlY(){return tab==EquipmentTab.INFO?imageHeight-24:32;}
+    /** Curio pages; the info view scrolls its two columns instead of paging. */
+    private int pageCount(){return tab==EquipmentTab.INFO?1:grid.pages(shownCurios.size());}
+    private int pageControlY(){return 32;}
     private Rect fixedRect(int i){return grid.fixed(i,tab);}
 
     /** Drops gesture and vanilla drag state that may point at slots that just moved or went under the editor. */
@@ -174,10 +175,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             return;
         }
         if (tab==EquipmentTab.INFO) {
-            int previousPages=pageCount();
             info.refresh(minecraft.player);
-            page=Math.min(page,pageCount()-1);
-            if(previousPages!=pageCount())rebuildWidgets();
         }
         if (++ticks % 10 == 0) {
             EquipmentDescription next = EquipmentDescription.read(EquipmentTweaksBridge.describe(menu));
@@ -199,7 +197,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             return;
         }
         renderTooltip(g, mouseX, mouseY);
-        if(tab==EquipmentTab.INFO)info.tooltip(g,font,leftPos,topPos,imageWidth,imageHeight,page,mouseX,mouseY);
+        if(tab==EquipmentTab.INFO)info.tooltip(g,font,leftPos,topPos,imageWidth,imageHeight,mouseX,mouseY);
         if (menu.getCarried().isEmpty() && hoveredSlot != null && !hoveredSlot.hasItem()) {
             EquipmentDescription.Curio curio = description.curio(hoveredSlot.index);
             if (curio != null) {
@@ -216,7 +214,7 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
         for(SlotGroup group:groups)SlotGroupPainter.cells(g,leftPos,topPos,group);
         Rect result=fixedRect(0);
         if(result!=null)SlotGroupPainter.arrow(g,leftPos,topPos,result);
-        if(tab==EquipmentTab.INFO)info.render(g,font,leftPos,topPos,imageWidth,imageHeight,page);
+        if(tab==EquipmentTab.INFO)info.render(g,font,shell.theme(),leftPos,topPos,imageWidth,imageHeight);
         else {
             net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(g,
                 leftPos+32,topPos+54,leftPos+96,topPos+126,30,0.0625F,mouseX,mouseY,minecraft.player);
@@ -226,12 +224,12 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             for(SlotGroup group:curioGroups)SlotGroupPainter.cells(g,leftPos,topPos,group);
             for(int i=0;i<shown;i++)
                 frame(g,shownCurios.get(page*grid.capacity()+i).menuIndex(),grid.cell(i));
-            EquipmentPanelPainter.curioHeading(g,font,leftPos,topPos,tab);
+            EquipmentPanelPainter.curioHeading(g,font,shell.theme(),leftPos,topPos,tab);
             String note=description.emptyNoteKey(tab);
             if(note!=null)EquipmentPanelPainter.emptyNote(g,font,leftPos,topPos,imageWidth,note);
         }
         for(SlotGroup group:groups)SlotGroupPainter.outline(g,leftPos,topPos,group);
-        EquipmentPanelPainter.footer(g,font,leftPos,topPos,imageWidth,imageHeight,tab,page,pageCount(),pageControlY());
+        EquipmentPanelPainter.footer(g,font,shell.theme(),leftPos,topPos,imageWidth,imageHeight,tab,page,pageCount(),pageControlY());
     }
 
     private void frame(GuiGraphics g, int menuIndex, Rect r) {
@@ -258,23 +256,30 @@ public final class EquipmentScreen extends AbstractContainerScreen<AbstractConta
             }
             return true;
         }
+        if (tab == EquipmentTab.INFO && button == 0 && info.mouseClicked(leftPos, topPos, imageWidth, imageHeight, mouseX, mouseY)) {
+            return true;
+        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        return editor != null || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return editor != null || info.mouseDragged(leftPos, topPos, imageWidth, imageHeight, mouseY)
+                || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        return editor != null || super.mouseReleased(mouseX, mouseY, button);
+        return editor != null || info.mouseReleased() || super.mouseReleased(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (editor != null) {
             editor.mouseScrolled(scrollY);
+            return true;
+        }
+        if (tab == EquipmentTab.INFO && scrollY != 0 && info.mouseScrolled(leftPos, topPos, imageWidth, imageHeight, mouseX, mouseY, scrollY)) {
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);

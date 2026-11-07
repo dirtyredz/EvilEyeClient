@@ -73,6 +73,24 @@ class PanelTransitionsTest {
     }
 
     @Test
+    void theTrashIsADestinationLikeAStorageTab() {
+        PanelTransitions transitions = new PanelTransitions();
+        transitions.started(PanelTab.TRASH, 0);
+        assertFalse(PanelShell.settle(transitions, "equipment"), "another screen does not end the trash switch");
+        assertTrue(PanelShell.settle(transitions, "trash"), "the Trash Can arriving does");
+        transitions.started(PanelTab.TRASH, 0);
+        transitions.rejected("trash");
+        assertFalse(transitions.pending(), "a refusal frees the strip");
+        assertNull(transitions.takePreferred(), "no equipment view is remembered for the trash");
+        transitions.started(PanelTab.TRASH, 0);
+        transitions.tick(PanelTransitions.TIMEOUT_TICKS + 1);
+        assertFalse(transitions.pending(), "an unanswered request times out");
+        transitions.started(PanelTab.TRASH, 0);
+        transitions.reset();
+        assertFalse(transitions.pending(), "a disconnect forgets it");
+    }
+
+    @Test
     void aScreenForAnotherTargetLeavesTheStripInactiveWhileSwitching() {
         PanelTransitions transitions = new PanelTransitions();
         transitions.started(PanelTab.ENDER, 0);

@@ -64,6 +64,11 @@ public record EquipmentStorageLayout(int width, int height, int visibleRows, int
         return new Rect(GRID_X + column * SLOT, height - 24, SLOT, SLOT);
     }
 
+    /** X where the grid and its scrollbar end (the scrollbar's room is kept whether or not it shows). */
+    public int contentRight() {
+        return GRID_X + COLUMNS * SLOT + 4 + 6;
+    }
+
     /** The scrollbar track beside the grid, or null when every row is visible. */
     public Rect scrollbar() {
         return maxScroll() <= 0 ? null : new Rect(GRID_X + COLUMNS * SLOT + 4, GRID_Y, 6, visibleRows * SLOT);

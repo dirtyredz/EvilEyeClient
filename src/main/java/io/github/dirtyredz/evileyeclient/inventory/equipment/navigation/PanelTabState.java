@@ -35,14 +35,15 @@ public final class PanelTabState {
                 case INFO -> new ItemStack(Items.ENCHANTED_BOOK);
                 case BACKPACK -> backpack.isEmpty() ? new ItemStack(Items.CHEST) : backpack;
                 case ENDER -> ender.isEmpty() ? new ItemStack(Items.ENDER_CHEST) : ender;
+                case TRASH -> ItemStack.EMPTY;
             });
         }
         return icons;
     }
 
-    /** The selected tab's rectangle (panel-relative), for the frame's open join. */
+    /** The selected tab's rectangle (panel-relative), for the frame's open join; null when no strip tab is selected. */
     public static Rect selectedRect(Map<PanelTab, ItemStack> visible, PanelTab selected) {
         int index = new ArrayList<>(visible.keySet()).indexOf(selected);
-        return EquipmentStrip.tab(Math.max(index, 0), true);
+        return index < 0 ? null : EquipmentStrip.tab(index, true);
     }
 }

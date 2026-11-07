@@ -15,7 +15,8 @@ class EquipmentTabPolicyTest {
     void equipmentViewsLeadAndStorageFollows() {
         assertEquals(List.of(PanelTab.EQUIPMENT, PanelTab.COSMETICS, PanelTab.INFO), EquipmentTabPolicy.visible(false, false));
         assertEquals(List.of(PanelTab.EQUIPMENT, PanelTab.COSMETICS, PanelTab.INFO, PanelTab.ENDER), EquipmentTabPolicy.visible(false, true));
-        assertEquals(PanelTab.values().length, EquipmentTabPolicy.visible(true, true).size());
+        assertEquals((int) java.util.Arrays.stream(PanelTab.values()).filter(PanelTab::strip).count(), EquipmentTabPolicy.visible(true, true).size());
+        assertFalse(EquipmentTabPolicy.visible(true, true).contains(PanelTab.TRASH), "the trash is never a strip tab");
     }
 
     @Test
@@ -32,6 +33,9 @@ class EquipmentTabPolicyTest {
         assertTrue(PanelTab.COSMETICS.needsTransition(PanelTab.BACKPACK));
         assertTrue(PanelTab.BACKPACK.needsTransition(PanelTab.ENDER));
         assertTrue(PanelTab.ENDER.needsTransition(PanelTab.INFO));
+        assertTrue(PanelTab.TRASH.needsTransition(PanelTab.EQUIPMENT));
+        assertTrue(PanelTab.BACKPACK.needsTransition(PanelTab.TRASH));
+        assertEquals("trash", PanelTab.TRASH.target());
         for (EquipmentTab tab : EquipmentTab.values()) {
             assertEquals(tab, PanelTab.of(tab).equipmentTab());
         }
@@ -47,7 +51,7 @@ class EquipmentTabPolicyTest {
 
     @Test
     void allFiveTabsFitEveryPanelWidthWithoutOverlap() {
-        int five = PanelTab.values().length;
+        int five = (int) java.util.Arrays.stream(PanelTab.values()).filter(PanelTab::strip).count();
         assertTrue(EquipmentStrip.fits(five, 340), "equipment panel");
         assertTrue(EquipmentStrip.fits(five, 176), "a nine-column backpack screen");
         assertFalse(EquipmentStrip.fits(five, 150));

@@ -89,4 +89,18 @@ class ActionRailLayoutTest {
         occupied.add(rail.bounds()); // saved right-side effects or another mod's button
         assertTrue(ActionRailLayout.place(PANEL,SCREEN,4,ActionRailSettings.DEFAULT,occupied,List.of()).isEmpty());
     }
+    @Test void insidePlacementUsesThePanelColumnFromItsTop() {
+        var area = new Rect(414, 154, 18, 150);
+        var p = ActionRailLayout.placeInside(area, 3, ActionRailSettings.DEFAULT, List.of()).orElseThrow();
+        assertEquals(new Rect(414, 154, 18, 58), p.bounds());
+        for (int i = 0; i < 3; i++) assertEquals(new Rect(414, 154 + i * 20, 18, 18), p.buttons().get(i));
+        var offset = new ActionRailSettings(true, ActionRailSettings.Side.LEFT, 30, 40);
+        assertEquals(p.bounds(), ActionRailLayout.placeInside(area, 3, offset, List.of()).orElseThrow().bounds(), "settings offsets do not move it");
+    }
+    @Test void insidePlacementHidesWhenItDoesNotFitOrIsOccupied() {
+        assertTrue(ActionRailLayout.placeInside(new Rect(0, 0, 18, 30), 2, ActionRailSettings.DEFAULT, List.of()).isEmpty());
+        assertTrue(ActionRailLayout.placeInside(new Rect(0, 0, 16, 100), 1, ActionRailSettings.DEFAULT, List.of()).isEmpty());
+        assertTrue(ActionRailLayout.placeInside(new Rect(0, 0, 18, 100), 2, ActionRailSettings.DEFAULT, List.of(new Rect(0, 25, 18, 18))).isEmpty());
+        assertTrue(ActionRailLayout.placeInside(new Rect(0, 0, 18, 100), 2, new ActionRailSettings(false, ActionRailSettings.Side.RIGHT, 0, 0), List.of()).isEmpty());
+    }
 }

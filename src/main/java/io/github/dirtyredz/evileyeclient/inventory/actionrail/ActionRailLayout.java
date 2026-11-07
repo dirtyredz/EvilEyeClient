@@ -23,6 +23,21 @@ public final class ActionRailLayout {
     public record Placement(Rect bounds, List<Rect> buttons) { }
 
     /**
+     * Places the column inside {@code area} (a column a panel keeps free for the rail, e.g. the equipment panel's storage
+     * tabs), from its top; empty when the buttons do not fit it or something already occupies the spot. Settings
+     * offsets and side do not apply: the panel owns the spot.
+     */
+    public static Optional<Placement> placeInside(Rect area, int count, ActionRailSettings settings, List<Rect> occupied) {
+        if (!settings.enabled() || count <= 0 || count > 4) return Optional.empty();
+        int height = count * (SIZE + GAP) - GAP;
+        Rect bounds = new Rect(area.x(), area.y(), SIZE, height);
+        if (area.width() < SIZE || !area.contains(bounds) || occupied.stream().anyMatch(bounds::overlaps)) return Optional.empty();
+        var buttons = java.util.stream.IntStream.range(0, count)
+                .mapToObj(i -> new Rect(area.x(), area.y() + i * (SIZE + GAP), SIZE, SIZE)).toList();
+        return Optional.of(new Placement(bounds, buttons));
+    }
+
+    /**
      * Places the column. {@code tabs} (tabs a screen attaches to its own edges, e.g. Sophisticated Backpacks' settings tab)
      * are not a reason to hide the rail: the column slides down to sit just below any tab it would cover.
      */

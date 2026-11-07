@@ -8,12 +8,13 @@ package io.github.dirtyredz.evileyeclient.inventory.equipment.menu;
  *       server slot, and no modal editor covers the panel.</li>
  *   <li>Automatic searches (wheel moves, drag gathering) may use the inventory, hotbar, crafting grid and a storage
  *       tab's storage slots only. Armour, offhand, cosmetic armour, curio and storage-upgrade slots take part only
- *       when the player targets them directly, so a gesture never fills a cosmetic slot or strips hidden equipment.</li>
+ *       when the player targets them directly, so a gesture never fills a cosmetic slot or strips hidden equipment.
+ *       The Trash Can's disposal slots are the same: a drag or wheel move never sends items into the trash.</li>
  * </ul>
  */
 public final class EquipmentInteractionPolicy {
     /** What a menu index holds, from the presentation's point of view. */
-    public enum Kind { RESULT, CRAFTING, ARMOR, INVENTORY, OFFHAND, COSMETIC_ARMOR, CURIO, COSMETIC_CURIO, PLACEHOLDER, STORAGE, UPGRADE }
+    public enum Kind { RESULT, CRAFTING, ARMOR, INVENTORY, OFFHAND, COSMETIC_ARMOR, CURIO, COSMETIC_CURIO, PLACEHOLDER, STORAGE, UPGRADE, DISPOSAL }
 
     private EquipmentInteractionPolicy() {
     }

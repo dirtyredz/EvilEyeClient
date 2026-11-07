@@ -1,15 +1,18 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
 
 /**
- * Every tab the panel strip can show. The first three are views of the one equipment menu ({@link EquipmentTab});
- * the storage tabs each open their own server menu, so switching to or from one is a server transition.
+ * Every destination the panel can show. The first three are views of the one equipment menu ({@link EquipmentTab});
+ * the storage tabs each open their own server menu, so switching to or from one is a server transition. {@link #TRASH}
+ * is a destination but never a strip tab: it is reached from the panel's trash button, and while it is open no strip
+ * tab is selected.
  */
 public enum PanelTab {
     EQUIPMENT(EquipmentTab.EQUIPMENT, "equipment"),
     COSMETICS(EquipmentTab.COSMETICS, "equipment"),
     INFO(EquipmentTab.INFO, "equipment"),
     BACKPACK(null, "backpack"),
-    ENDER(null, "ender");
+    ENDER(null, "ender"),
+    TRASH(null, "trash");
 
     private final EquipmentTab equipmentTab;
     private final String target;
@@ -26,6 +29,11 @@ public enum PanelTab {
 
     public boolean storage() {
         return equipmentTab == null;
+    }
+
+    /** True for the tabs that may appear on the strip (every destination but the trash). */
+    public boolean strip() {
+        return this != TRASH;
     }
 
     /** The server menu this tab lives in, as Evil Eye Tweaks' storage request token. */

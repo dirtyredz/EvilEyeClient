@@ -46,6 +46,9 @@ class EquipmentInteractionPolicyTest {
         assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.OFFHAND));
         assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.UPGRADE));
         assertTrue(EquipmentInteractionPolicy.interactable(Kind.UPGRADE, true, false));
+        assertFalse(EquipmentInteractionPolicy.automaticTarget(Kind.DISPOSAL), "a gesture never sends items into the trash");
+        assertTrue(EquipmentInteractionPolicy.interactable(Kind.DISPOSAL, true, false), "but a direct click does");
+        assertFalse(EquipmentInteractionPolicy.interactable(Kind.DISPOSAL, false, false), "off screen, not even that");
     }
 
     @Test

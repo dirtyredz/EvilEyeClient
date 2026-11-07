@@ -2,13 +2,13 @@ package io.github.dirtyredz.evileyeclient.inventory.equipment;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentSlotPlacer;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.StorageSlots;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelPainter;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelStyle;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroupPainter;
 import io.github.dirtyredz.evileyeclient.inventory.gestures.MouseGestures;
@@ -27,13 +27,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Backpack and Ender tabs: Evil Eye Tweaks' embedded storage menus laid out by this mod inside the panel shell. A
+ * The Backpack and Ender tabs and the Trash Can: Evil Eye Tweaks' embedded storage menus laid out by this mod inside
+ * the panel shell. The Trash Can is the same layout in the red {@code PanelTheme} with no strip tab selected; its
+ * storage slots are disposal slots (direct clicks only, never a gesture target). The right edge of the panel holds the
+ * action rail's column (published through {@link EquipmentView#actionArea()}) above the trash button. A
  * {@link StorageSlots} says which menu slot is a storage cell and which a player cell; a backpack's upgrade slots stay
  * off the panel, so neither tab ever shows Sophisticated's own screen. The storage grid grows to the screen and then
  * scrolls whole rows; every slot keeps its server index, scrolling only moves which ones are on the panel. Slots
  * scrolled out of view leave the panel entirely, so nothing can hover, drag or gesture into them. Names no Tweaks,
  * Sophisticated or EnderChests type: capacity and the locked source slot come from the description. No native
- * controls (search, sort, upgrades) are offered here.
+ * Sophisticated controls are offered; sorting and transfers come from this mod's action rail.
  */
 public final class PanelStorageScreen extends AbstractContainerScreen<AbstractContainerMenu> implements EquipmentView.Holder {
     private static final int PLAYER_SLOTS = StorageSlots.PLAYER;
@@ -60,12 +63,21 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
 
     /** The screen for an ender storage menu described by {@code description}; null when the menu does not match it. */
     public static Screen create(AbstractContainerMenu menu, CompoundTag description) {
+        return create(menu, description, PanelTab.ENDER, Component.translatable("evileye_client.equipment.ender"));
+    }
+
+    /** The Trash Can over a trash menu described by {@code description}; null when the menu does not match it. */
+    public static Screen trash(AbstractContainerMenu menu, CompoundTag description) {
+        return create(menu, description, PanelTab.TRASH, Component.translatable("evileye_client.equipment.trash"));
+    }
+
+    /** Storage first, then the 27 main and 9 hotbar slots, as Tweaks orders the ender and trash menus. */
+    private static Screen create(AbstractContainerMenu menu, CompoundTag description, PanelTab tab, Component title) {
         int capacity = description.getInt("Capacity");
         if (capacity < 1 || capacity + PLAYER_SLOTS != menu.slots.size()) {
             return null;
         }
-        return create(menu, PanelTab.ENDER, Component.translatable("evileye_client.equipment.ender"),
-                StorageSlots.ender(capacity), description.getInt("Locked"));
+        return create(menu, tab, title, StorageSlots.ender(capacity), description.getInt("Locked"));
     }
 
     /** The screen for {@code tab} over {@code menu}, its slots classified by {@code slots}; null when they do not match. */
@@ -90,8 +102,10 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
         imageHeight = layout.height();
         super.init();
         scroll = layout.clampScroll(scroll);
-        shell.install(minecraft.player, leftPos, topPos, this::addRenderableWidget);
+        shell.install(minecraft.player, leftPos, topPos, imageWidth, imageHeight, this::addRenderableWidget);
         relocate();
+        Rect rail = PanelActionLayout.rail(imageWidth, imageHeight, EquipmentStorageLayout.GRID_Y, layout.contentRight());
+        view.setActionArea(rail == null ? null : new Rect2i(leftPos + rail.x(), topPos + rail.y(), rail.width(), rail.height()));
     }
 
     /** Puts every slot where the panel draws it; storage rows scrolled out of view leave the panel. */
@@ -101,7 +115,7 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
         for (int i = 0; i < kinds.length; i++) {
             Rect cell = null;
             if (slots.storage()[i] >= 0) {
-                kinds[i] = Kind.STORAGE;
+                kinds[i] = tab == PanelTab.TRASH ? Kind.DISPOSAL : Kind.STORAGE;
                 cell = layout.cell(slots.storage()[i], scroll);
             } else if (slots.player()[i] >= 0) {
                 kinds[i] = Kind.INVENTORY;
@@ -160,7 +174,7 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
         shell.frame(g, leftPos, topPos, imageWidth, imageHeight, tab);
         InventoryScreen.renderEntityInInventoryFollowsMouse(g, leftPos + 32, topPos + 54, leftPos + 96, topPos + 126, 30, 0.0625F,
                 mouseX, mouseY, minecraft.player);
-        EquipmentPanelPainter.heading(g, font, title, leftPos, topPos, EquipmentStorageLayout.GRID_X, 38);
+        EquipmentPanelPainter.heading(g, font, shell.theme(), title, leftPos, topPos, EquipmentStorageLayout.GRID_X, 38);
         List<SlotGroup> groups = new ArrayList<>(storageGroups());
         groups.add(new SlotGroup(EquipmentStorageLayout.GRID_X, imageHeight - 82, 9, 3, 0));
         groups.add(new SlotGroup(EquipmentStorageLayout.GRID_X, imageHeight - 24, 9, 1, 0));
@@ -177,11 +191,9 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
         }
         Rect track = layout.scrollbar();
         if (track != null) {
-            Rect thumb = layout.thumb(scroll);
-            g.fill(leftPos + track.x(), topPos + track.y(), leftPos + track.right(), topPos + track.bottom(), 0xff101618);
-            g.fill(leftPos + thumb.x(), topPos + thumb.y(), leftPos + thumb.right(), topPos + thumb.bottom(), EquipmentPanelStyle.BORDER);
+            EquipmentPanelPainter.scrollbar(g, shell.theme(), track.offset(leftPos, topPos), layout.thumb(scroll).offset(leftPos, topPos));
         }
-        EquipmentPanelPainter.heading(g, font, Component.translatable("container.inventory"), leftPos, topPos,
+        EquipmentPanelPainter.heading(g, font, shell.theme(), Component.translatable("container.inventory"), leftPos, topPos,
                 EquipmentStorageLayout.GRID_X, imageHeight - 94);
     }
 

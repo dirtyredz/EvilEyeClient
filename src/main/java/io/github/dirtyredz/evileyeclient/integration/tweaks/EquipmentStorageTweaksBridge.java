@@ -21,7 +21,9 @@ import java.util.function.Predicate;
  * {@code integration/client/EquipmentStorageClientBridge}). Tweaks owns the storage menus, their payloads and the
  * transitions; this mod owns the screens. Sent: the screen factory and the refusal sink. Received: the description
  * function, the switch request and the availability check. Until all three arrive (no Tweaks, or one older than 0.12.0)
- * embedded storage is unavailable and the storage squares keep opening the native screens.
+ * embedded storage is unavailable and the storage squares keep opening the native screens. From Tweaks 0.13.0 the same
+ * request takes the {@code trash} token (the panel Trash Can, over its own negotiated channel on the Tweaks side); an
+ * older Tweaks answers false and the trash button falls back to {@code /trashcan}.
  */
 public final class EquipmentStorageTweaksBridge {
     public static final String SCREEN_FACTORY = "equipment_storage_screen_v1";
@@ -91,6 +93,7 @@ public final class EquipmentStorageTweaksBridge {
         return switch (tag.getString("Kind")) {
             case "backpack" -> ModList.get().isLoaded(EmbeddedBackpackScreens.MOD_ID) ? EmbeddedBackpackScreens.create(menu) : null;
             case "ender" -> PanelStorageScreen.create(menu, tag);
+            case "trash" -> PanelStorageScreen.trash(menu, tag);
             default -> null;
         };
     }

@@ -1,6 +1,6 @@
 package io.github.dirtyredz.evileyeclient.inventory.storagetabs;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentPanelStyle;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.PanelTheme;
 import io.github.dirtyredz.evileyeclient.inventory.actionrail.obstacles.ScreenObstacles;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -56,9 +56,9 @@ final class StorageTabWidget extends AbstractButton implements ScreenObstacles.P
     @Override
     protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         if (style == StorageTabLayout.Style.STRIP) {
-            int border = isHoveredOrFocused() ? EquipmentPanelStyle.BORDER_HOVER : EquipmentPanelStyle.BORDER;
+            int border = isHoveredOrFocused() ? PanelTheme.DEFAULT.borderHover() : PanelTheme.DEFAULT.border();
             graphics.fill(getX(), getY(), getX() + width, getY() + height, border);
-            graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, EquipmentPanelStyle.PANEL);
+            graphics.fill(getX() + 1, getY() + 1, getX() + width - 1, getY() + height - 1, PanelTheme.DEFAULT.panel());
         } else {
             graphics.fill(getX(), getY(), getX() + width, getY() + height, isHoveredOrFocused() ? HOVER : BACKGROUND);
         }

@@ -4,6 +4,7 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStr
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.EquipmentTabButton;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.PanelTheme;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
@@ -28,20 +29,22 @@ public final class EquipmentPanelTabs {
         return switch (tab) {
             case EQUIPMENT, COSMETICS, INFO -> Component.literal(tab.equipmentTab().label);
             case BACKPACK, ENDER -> icon.getHoverName();
+            case TRASH -> Component.translatable("evileye_client.equipment.trash");
         };
     }
 
     /**
      * The strip's buttons for a panel at ({@code left}, {@code top}); {@code local} switches between equipment views
-     * inside the equipment screen. Buttons are inactive unless {@code active} (a switch is still pending).
+     * inside the equipment screen. Buttons are inactive unless {@code active} (a switch is still pending); they are
+     * painted in {@code theme}.
      */
-    public static List<EquipmentTabButton> buttons(int left, int top, Map<PanelTab, ItemStack> visible, PanelTab selected,
+    public static List<EquipmentTabButton> buttons(PanelTheme theme, int left, int top, Map<PanelTab, ItemStack> visible, PanelTab selected,
                                                    Consumer<EquipmentTab> local, boolean active) {
         List<EquipmentTabButton> buttons = new ArrayList<>();
         int index = 0;
         for (Map.Entry<PanelTab, ItemStack> entry : visible.entrySet()) {
             PanelTab tab = entry.getKey();
-            EquipmentTabButton button = new EquipmentTabButton(left, top, EquipmentStrip.tab(index++, tab == selected),
+            EquipmentTabButton button = new EquipmentTabButton(theme, left, top, EquipmentStrip.tab(index++, tab == selected),
                     entry.getValue(), label(tab, entry.getValue()), tab == selected, () -> select(selected, tab, local));
             button.active = active;
             buttons.add(button);

@@ -23,7 +23,11 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import java.util.*;
 
-/** Owns only our four controls; capabilities and permission checks remain authoritative. */
+/**
+ * Owns only our four controls; capabilities and permission checks remain authoritative. On the equipment panel's
+ * screens the panel owns the trash (its own button in the frame's corner), so the rail never shows one there; a
+ * panel screen that keeps a column free ({@code EquipmentView.actionArea}) gets the rail inside its frame.
+ */
 public final class ActionRail {
     private static final Map<Screen, State> STATES = new WeakHashMap<>();
     private static final class State {
@@ -84,7 +88,7 @@ public final class ActionRail {
                 || !screen.getMenu().getCarried().isEmpty()
                 || ((AbstractContainerScreenAccess) screen).evileye$isQuickCrafting()) return;
         boolean transfer = transferReady(screen);
-        boolean[] applicable = {transfer, transfer, InventorySortInput.railSort(screen, false), trashReady()};
+        boolean[] applicable = {transfer, transfer, InventorySortInput.railSort(screen, false), view == null && trashReady()};
         // Token consumption is temporary unavailability, not a topology change. Keep the
         // same visuals and hit boxes; the press handler still checks the live capability.
         for (int i = 0; i < 3; i++) applicable[i] = state.presence.visible(i,
@@ -93,7 +97,9 @@ public final class ActionRail {
         for (boolean present : applicable) if (present) count++;
         // Placed first: nothing placed after the rail (ScreenObstacles.PlacedAfterRail) counts as an obstacle.
         var occupied = ScreenObstacles.of(screen, state.widgets, true).stream().map(ActionRail::rect).toList();
-        var placement = ActionRailLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
+        Rect2i inside = view == null ? null : view.actionArea();
+        var placement = inside != null ? ActionRailLayout.placeInside(rect(inside), count, ClientConfig.actionRail(), occupied)
+                : ActionRailLayout.place(new Rect(screen.getGuiLeft(), screen.getGuiTop(), screen.getXSize(), screen.getYSize()),
                 new Rect(0, 0, screen.width, screen.height), count, ClientConfig.actionRail(), occupied,
                 SophisticatedTabs.of(screen).stream().map(ActionRail::rect).toList());
         if (placement.isEmpty()) return;
