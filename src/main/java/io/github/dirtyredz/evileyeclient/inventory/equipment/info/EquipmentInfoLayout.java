@@ -11,8 +11,10 @@ public record EquipmentInfoLayout(int width, int height) {
     public static final int CONTENT_TOP = 54;
     public static final int ATTRIBUTE_HEIGHT = 12;
     public static final int EFFECT_HEIGHT = 24;
-    /** Room under the viewports for the footer note and the trash button. */
-    public static final int BOTTOM = 30;
+    /** Room under the viewports: the frame margin only; the trash button is cleared by narrowing the effects column. */
+    public static final int BOTTOM = 8;
+    /** Strip the effects column leaves at the panel's right edge so it clears the trash button in the corner. */
+    public static final int TRASH_STRIP = 22;
     public static final int SCROLLBAR_WIDTH = 4;
     private static final int MIN_THUMB = 8;
 
@@ -26,7 +28,8 @@ public record EquipmentInfoLayout(int width, int height) {
 
     /** The column's viewport. */
     public Rect viewport(boolean effects) {
-        return new Rect(8 + (effects ? columnWidth() + 8 : 0), CONTENT_TOP, columnWidth(), Math.max(rowHeight(effects), height - CONTENT_TOP - BOTTOM));
+        int w = effects ? columnWidth() - TRASH_STRIP : columnWidth();
+        return new Rect(8 + (effects ? columnWidth() + 8 : 0), CONTENT_TOP, w, Math.max(rowHeight(effects), height - CONTENT_TOP - BOTTOM));
     }
 
     /** Largest offset for {@code count} rows (0 when they fit). */

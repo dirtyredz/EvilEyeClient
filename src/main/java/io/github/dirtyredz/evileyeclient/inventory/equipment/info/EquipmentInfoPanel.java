@@ -77,7 +77,6 @@ public final class EquipmentInfoPanel {
         if (effects.isEmpty()) {
             g.drawString(font, "No active effects", left + layout.viewport(true).x(), top + EquipmentInfoLayout.CONTENT_TOP, 0xffa0b9b5, false);
         }
-        g.drawString(font, "Client-known values", left + 8, top + height - 19, 0xffa0b9b5, false);
     }
 
     private static void drawEffect(GuiGraphics g, Font font, MobEffectInstance effect, Rect r) {

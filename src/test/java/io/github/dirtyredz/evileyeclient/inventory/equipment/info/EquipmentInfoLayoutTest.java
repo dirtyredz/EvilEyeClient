@@ -12,14 +12,14 @@ import static org.junit.jupiter.api.Assertions.*;
 class EquipmentInfoLayoutTest {
     private static final boolean[] COLUMNS = {false, true};
 
-    @Test void viewportsStayInsideThePanelClearOfEachOtherTheFooterAndTheTrash() {
+    @Test void viewportsStayInsideThePanelClearOfEachOtherTheAndTheTrash() {
         for (int height : new int[]{236, 272, 344}) {
             var layout = new EquipmentInfoLayout(340, height);
             var trash = PanelActionLayout.trash(340, height);
             for (boolean effects : COLUMNS) {
                 var view = layout.viewport(effects);
                 assertTrue(view.x() >= 8 && view.right() <= 332);
-                assertTrue(view.bottom() <= height - EquipmentInfoLayout.BOTTOM);
+                assertEquals(height - EquipmentInfoLayout.BOTTOM, view.bottom(), "the freed footer room goes to the lists");
                 assertFalse(view.intersects(layout.viewport(!effects)));
                 assertFalse(view.intersects(trash));
             }
