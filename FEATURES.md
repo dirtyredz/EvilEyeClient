@@ -328,6 +328,19 @@ are unchanged.
 
 Needs Evil Eye Tweaks 0.12.0 on both sides. The equipment panel's strip gains a Backpack tab and an Ender tab (icons are the real backpack and Ender Pouch/Bag). The Backpack tab shows the backpack's storage in the same panel grid as the Ender tab (since 0.12.1; no Sophisticated upgrade tabs, buttons or search on the panel). The Ender tab shows the Pouch (else the Bag) as a 9-column grid that grows then scrolls with the wheel; the source slot in your inventory is tinted and locked. Switching tabs keeps the item on your cursor. In survival, **E opens the panel** (and closes it, or any open container, as in vanilla); Esc closes it; the Curios key opens the same panel; creative keeps its own screen. Fallbacks: with older Tweaks or without the storage mods, the panel behaves as 0.11.x (storage squares on its strip, native screens), and if the panel does not open within half a second E opens the vanilla inventory.
 
+## Backpack upgrades and settings on the panel (0.15.0)
+
+The Backpack tab shows Sophisticated Backpacks' own upgrade controls in a dock right of the player inventory, inside the
+frame: a settings button on top, then one row per upgrade slot (its enable switch when the upgrade can be turned off, the
+upgrade slot itself, and a launcher for upgrades with a settings tab). Three rows show at a time; with more upgrade slots
+the arrows below the dock (or the wheel over it) page through them. Empty slots are shown so upgrades can be installed and
+removed with the panel open. A launcher opens that upgrade's native tab (crafting, filters, magnet, feeding, smelting and
+every other registered upgrade) inward over the left of the panel; slots it covers cannot be clicked until it closes, a tab
+taller than the frame scrolls with the wheel, and Escape closes it before the panel. Settings opens Sophisticated's
+settings screen and returns to the tab with the cursor item kept. Native search and sort stay off the panel; the action
+rail (above the dock) sorts and transfers. Tank and battery fluid/energy columns are not drawn on the panel (their tabs
+work).
+
 ## Panel action rail and Trash Can (0.13.0)
 
 Needs Evil Eye Tweaks 0.13.0 for the panel trash and for the rail on the Backpack/Ender menus. On the Backpack and Ender tabs the action rail (move-all, sort, transfer) sits inside the panel, right of the grid and its scrollbar (the `side`/`offset` rail settings do not apply there); the equipment tab keeps the rail outside on the right. Backpack sort runs Sophisticated's own sort on the server. Sophisticated's native search, sort, upgrade and settings controls stay off the panel by owner decision. The rail never shows its trash button on a panel screen: a trash button sits in the panel's bottom-right corner instead, shown while the server offers `/trashcan` (Evil Eye Essentials). With Tweaks 0.13.0 it opens the **Trash Can** inside the panel (36 disposal slots over your inventory, red theme, no tab selected; items left in it are destroyed when you leave); pressing it there returns to the Equipment tab. With older Tweaks it runs `/trashcan` (the standalone screen).

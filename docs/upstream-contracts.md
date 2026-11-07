@@ -251,9 +251,34 @@ Read-only inspection of the Stable cache jars (2026-11-05). Mirrored by reflecti
 ## Embedded storage tabs (0.12.0)
 
 Sophisticated Backpacks 3.26.20.2244 + Sophisticated Core 1.5.28.2458 (compile-only, loader-gated) that `EmbeddedBackpackScreens` depends on:
-- (0.12.1) No `BackpackScreen` is created any more; the panel screen needs only the menu below.
 - `StorageContainerMenuBase.isStorageInventorySlot(int)` to tell storage slots from player slots.
-- `getUpgradeSettingsControl().getTabRectangles()` (the existing `SophisticatedTabs` read) for the action rail and exclusion areas.
+- `getUpgradeSettingsControl().getTabRectangles()` (the existing `SophisticatedTabs` read) for the action rail and exclusion
+  areas on native screens.
+
+Backpack tab host (0.15.0, `PanelBackpackScreen extends StorageScreenBase<BackpackContainer>`), inspected in the pinned jars:
+- Constructor: `StorageScreenBase(S, Inventory, Component)` calls the private `updateDimensionsAndSlotPositions(int)`, which
+  calls the protected `updateStorageSlotsPositions`, `updatePlayerSlotsPositions`, `updateExtraSlotsPositions` and
+  `updateUpgradeSlotsPositions` (overridden; no-ops before `init`) and resets `imageWidth`/`imageHeight`/
+  `inventoryLabelX/Y`. The same private method runs from `resize` and from the upgrade-change listener set in `init`;
+  `render` re-runs the storage, player and extra hooks after `detectSettingsChangeAndReload()`.
+- Protected overrides: `shouldShowSortButtons()` false, `addSearchBox()` no-op, `getStorageSettingsTabTooltip()`,
+  `renderBg`, `renderLabels` (the native storage and upgrade slot draws live there); public `getUpgradeSlotsRectangle()`
+  empty.
+- Mixin `StorageScreenBaseMixin` (HEAD cancel, host only): `addTransferButtons()V`, `updateInventoryScrollPanel()V`,
+  `initUpgradeInventoryControls()V`; `@WrapWithCondition` on `render`'s call
+  `UpgradeSettingsTabControl.render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V`.
+- Accessors: `StorageScreenBase.upgradeSwitches` (`Set<ToggleButton<Boolean>>`, built at x = left - 22,
+  y = top + 8 + 16 * slot; the dock maps each by that position), `modalOverlay`, invoker
+  `renderUpgradeSlots(GuiGraphics,int,int)`; `SettingsTabBase.hideableChildren`, invoker `onTabIconClicked(int)`;
+  `UpgradeSettingsTab` invokers `getContainer()` and `moveSlotsToTab()`.
+- Public API used: `UpgradeSettingsTabControl` children (`StorageSettingsTab` first, then one tab per
+  `getUpgradeContainers()` entry), `getOpenTab()`, `SettingsTabBase.close()`, `WidgetBase.setVisible` (a hidden widget is
+  neither drawn nor hovered nor clicked), `CompositeWidgetBase.setPosition` (moves current children only),
+  `renderInventorySlots(GuiGraphics,int,int,boolean)`, `isTextBoxFocused()`, menu `upgradeSlots`, `getFirstUpgradeSlot`,
+  `getNumberOfUpgradeSlots`, `getTotalSlotsNumber`, `openSettings`, `UpgradeContainerBase.getSlots`, `GuiHelper.ICONS`
+  (settings icon, UV 16,96).
+- Audit: `tools/testing/client_mixin/run.cjs` in the pack, with `defaultRequire: 1`; re-check every descriptor above after
+  any Sophisticated Core bump. Tweaks' `EmbeddedBackpackUpgradeGameTests` (storage contract tests) pin the server side.
 
 Trash and rail tokens (0.13.0, Evil Eye Tweaks 0.13.0): the `equipment_storage` menu now carries sort/transfer tokens, which lets the action rail work on the panel's storage tabs (on backpacks Tweaks runs Sophisticated's own sort server-side), and it serves Kind `trash` (36 disposal slots, then the player's) for `StorageTabSource.request("trash")`. When Tweaks did not negotiate the `trash` target, `PanelTrashAction` runs `/trashcan` (Evil Eye Essentials, gated by the command tree) and the old standalone screen opens. With Tweaks 0.12.x the panel's menus give the rail no actions.
 

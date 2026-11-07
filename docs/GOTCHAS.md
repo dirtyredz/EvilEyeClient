@@ -174,6 +174,17 @@ If both a settings save and its rollback fail, the editor rereads and validates 
 - **`StorageScreens` class-name checks must walk superclasses.** Our subclass lives in our package, so a name-prefix test on the screen's own class misses it; `isSophisticated(Class)` walks up (`SophisticatedTabs` uses it).
 - **`InventoryScreen` opening is intercepted in survival.** Any other mod that opens `InventoryScreen` there also gets the panel (the 10-tick fallback opens vanilla once if no panel appears). Creative is untouched. Sophisticated's buttons on `InventoryScreen` now show only in creative or when the panel is unavailable.
 - **Slots off the panel must be moved off, not just undrawn.** Scrolled-out Ender slots and inactive tabs' slots are repositioned away so hover, drag and wheel gestures cannot reach them.
+- **`StorageScreenBase` calls overridable hooks from its constructor.** The slot-placement hooks run before
+  `PanelBackpackScreen`'s fields exist (they read null); every override checks `layout` first. The same private geometry pass
+  resets `imageWidth`/`imageHeight` on resize and upgrade changes, so the host re-applies its size in every hook.
+- **Native tab state is private and rebuilt.** An upgrade change replaces the settings-tab controller, its tabs and the
+  enable switches (old switches stay in `children()`; the dock removes them). Never cache a tab or container across
+  `sync`; look tabs up by container each layout.
+- **Upgrade slots are not in `menu.slots`.** Sophisticated numbers them after it (`menu.upgradeSlots`, resolved by
+  `menu.getSlot`); anything indexed by slot index must be sized by `getTotalSlotsNumber()`, and gesture code that walks
+  `menu.slots` never sees them.
+- **Moving a widget never moves slots.** `CompositeWidgetBase.setPosition` moves current children only: a closed tab's
+  hideable widgets are not children (shifted by hand) and menu slots stay put (the tab's `moveSlotsToTab` re-runs).
 - **Backpack and Ender tab switches are server switches.** A refused switch comes back as a status token; `PanelTransitions` times out after 40 ticks and resets on logout, so a stuck pending state means the Tweaks side never answered.
 
 ## Cosmetic curios (0.11.2)
