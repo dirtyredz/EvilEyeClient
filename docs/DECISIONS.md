@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-11-07 - Client 0.13.0 panel rail, Trash Can and scrolling info
+
+- **The action rail sits inside the panel; Sophisticated's native controls are not restored (owner amendment).** The rail was missing on the Backpack/Ender tabs only because Tweaks gave no sort/transfer token there (fixed server-side in Tweaks 0.13.0). Rather than bring back Sophisticated's search/sort/upgrade/settings controls (rejected: they drew outside the frame in 0.12.0), our own rail provides sort and transfer, placed in a column the screen publishes (`EquipmentView.actionArea`). Screens without a free right edge (equipment) keep the outside rail. Side/offset settings do not apply inside.
+- **Trash is a destination, not a tab.** The panel's corner button opens it, so the strip holds only tabs the player chose; it appears in no strip, selects no tab and closes the frame's top edge. Rejected: a permanent strip tab (a disposal tab invites accidents and still needs the command-tree gate). With older Tweaks the button runs `/trashcan` instead.
+- **The theme is an immutable per-screen record.** `PanelTheme` DEFAULT/TRASH is chosen once by `PanelShell` and passed down; rejected: a global current theme, which would leak red into the next screen. `EquipmentPanelStyle` was removed.
+- **Attributes & Effects scroll instead of paging.** Paging hid rows behind buttons and a shorter column stuck on its last page; independent per-column scrolling with a scrollbar shows the same rows with less state (`EquipmentInfoLayout` is pure viewport math). Curio paging is unchanged.
+- Needs Evil Eye Tweaks 0.13.0 for the panel trash and the in-panel rail; older Tweaks keeps `/trashcan` and a rail with no actions on the panel's menus.
+
 ## 2026-11-05 - Client 0.12.0 embedded storage tabs and the inventory key
 
 Backpack and Ender tabs now open inside the equipment panel instead of Sophisticated's or EnderChests' own screens. Choices:

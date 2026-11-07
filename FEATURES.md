@@ -14,12 +14,12 @@ Settings have global search, discovered provider/section navigation, cycling cho
 numbers and lists, hover descriptions, and draft-aware Apply/Undo/Done. Background blur runs before text.
 Equipment has Equipment, Cosmetics and Attributes & Effects tabs attached above the frame (0.10.0).
 The selected tab joins the box; other tabs sit lower. Curios slots grow across a grid, then
-down, with pages only beyond available screen space; at 640x360 up to 270 curios fit on one page before
+down, with pages only beyond available screen space (curios only); at 640x360 up to 270 curios fit on one page before
 sidebar reservations. Cosmetics owns the existing Visibility editor. Information includes client-known
 registered attributes and all active mob effects in separate columns. The information tab hides every menu
 slot and uses the former inventory area for content. Effects include modded buffs and effects hidden from
 the HUD, with their MobEffect atlas icons, localized names, numeric levels and live `mm:ss` timers (`∞`
-only for infinite effects). Overflow uses page buttons; a shorter column stays on its last page.
+only for infinite effects). Each column scrolls on its own (mouse wheel over it, or drag its scrollbar) when it overflows (0.13.0; it paged before).
 Hover reveals full names/values. The pause eye uses the same themed vanilla button frame as pause controls.
 
 ## Placement assistance (0.7.0, replaces Pro Placer)
@@ -286,7 +286,7 @@ Client settings are local. Updated Tweaks supplies authoritative Tweaks/Essentia
 
 ## Inventory action rail (0.6.1)
 
-One column outside the panel, with 18-pixel buttons and 2-pixel gaps: move-all to player, move-all to storage, sort, trash. Unsupported actions close up. Sort uses the owned key action's ordering and submission, targeting storage when described, otherwise main inventory. Transfer and sort retain their separate switches, denylist and server capability gates. Trash follows the server command tree independently of the operator sidebar. Creative catalog tabs have no rail. Carried stacks, quick-crafting and equipment modals hide it.
+One column outside the panel, with 18-pixel buttons and 2-pixel gaps: move-all to player, move-all to storage, sort, trash. Unsupported actions close up. Sort uses the owned key action's ordering and submission, targeting storage when described, otherwise main inventory. Transfer and sort retain their separate switches, denylist and server capability gates. Trash follows the server command tree independently of the operator sidebar. Creative catalog tabs have no rail. Carried stacks, quick-crafting and equipment modals hide it. On the equipment panel (0.13.0) the panel owns the trash (its own bottom-right button), so the rail shows no trash there, and on the storage tabs and the Trash Can the column sits inside the panel to the right of the grid.
 
 [actionRail] provides enabled, side (RIGHT default or LEFT), offsetX (extra outward distance) and offsetY (downward from panel top); all are in the settings catalog with descriptions. The rail hides as a whole if clipped or overlapping active slots, visible widgets, effects or sidebar reservations. No automatic side switching, no per-screen offsets and no edits to other mods' buttons. EMI/JEI receive its exact bounding rectangle, including gaps. Inventory effects default left; saved settings are preserved. Sophisticated Core screens (backpacks, storage) attach tabs that are not child widgets; the rail reads their rectangles reflectively and slides down below them rather than hiding or overlapping (0.10.4). Effect widgets never draw on Sophisticated, Dank Storage or EnderChests screens (`StorageScreenPolicy`).
 
@@ -311,6 +311,10 @@ are unchanged.
 ## Backpack and Ender tabs in the equipment panel (0.12.0)
 
 Needs Evil Eye Tweaks 0.12.0 on both sides. The equipment panel's strip gains a Backpack tab and an Ender tab (icons are the real backpack and Ender Pouch/Bag). The Backpack tab shows the backpack's storage in the same panel grid as the Ender tab (since 0.12.1; no Sophisticated upgrade tabs, buttons or search on the panel). The Ender tab shows the Pouch (else the Bag) as a 9-column grid that grows then scrolls with the wheel; the source slot in your inventory is tinted and locked. Switching tabs keeps the item on your cursor. In survival, **E opens the panel** (and closes it, or any open container, as in vanilla); Esc closes it; the Curios key opens the same panel; creative keeps its own screen. Fallbacks: with older Tweaks or without the storage mods, the panel behaves as 0.11.x (storage squares on its strip, native screens), and if the panel does not open within half a second E opens the vanilla inventory.
+
+## Panel action rail and Trash Can (0.13.0)
+
+Needs Evil Eye Tweaks 0.13.0 for the panel trash and for the rail on the Backpack/Ender menus. On the Backpack and Ender tabs the action rail (move-all, sort, transfer) sits inside the panel, right of the grid and its scrollbar (the `side`/`offset` rail settings do not apply there); the equipment tab keeps the rail outside on the right. Backpack sort runs Sophisticated's own sort on the server. Sophisticated's native search, sort, upgrade and settings controls stay off the panel by owner decision. The rail never shows its trash button on a panel screen: a trash button sits in the panel's bottom-right corner instead, shown while the server offers `/trashcan` (Evil Eye Essentials). With Tweaks 0.13.0 it opens the **Trash Can** inside the panel (36 disposal slots over your inventory, red theme, no tab selected; items left in it are destroyed when you leave); pressing it there returns to the Equipment tab. With older Tweaks it runs `/trashcan` (the standalone screen).
 
 ## Storage tabs (`inventory/storagetabs/`, 0.11.0; fallback since 0.12.0)
 

@@ -17,8 +17,7 @@ The existing outer bounds include a 24-pixel top tab strip; the frame begins ben
 under the selected tab. Placement, viewer exclusions and click-outside bounds continue to include tabs.
 Information has no visible menu slots: `EquipmentGridLayout.fixed` returns null and relocation moves all
 slots off-panel. `EquipmentInfoLayout` divides the usable height between separate attribute/effect columns,
-reserving a footer for page controls. A shared page selects each column's page, clamped independently when
-one is shorter. The screen refreshes information each client tick; effect instances supply live durations
+no footer. Each column scrolls independently (0.13.0): `EquipmentInfoLayout` is pure viewport math (offset clamp, a row per wheel notch, visible range, clipped hit test, scrollbar track/thumb, drag offset) and `EquipmentInfoPanel` owns two pixel offsets, re-clamped on every refresh and resize, draws under a scissor and takes wheel, click, drag and release routed by `EquipmentScreen` (which no longer pages the info view; curio paging is unchanged). The screen refreshes information each client tick; effect instances supply live durations
 and `MobEffectTextureManager` supplies icons without optional-mod dependencies or HUD filtering.
 
 Settings composition completes `Screen.renderBackground` before drawing panels, text or renderables.
@@ -139,7 +138,7 @@ refuses recipes larger than 2x2. JEI recipe transfer is not implemented (see FEA
 
 ## Panel strip and embedded storage (0.12.0)
 
-Two screens share one panel and one tab strip: `EquipmentScreen` and `PanelStorageScreen` (`inventory/equipment/`, serving the Backpack and Ender tabs).
+Two screens share one panel and one tab strip: `EquipmentScreen` and `PanelStorageScreen` (`inventory/equipment/`, serving the Backpack, Ender and Trash Can tabs).
 Each composes a `PanelShell` (`navigation/`: strip state and buttons, the `opened` notice, rebuild when the visible-tab set changes, frame paint, gesture cleanup); it is a helper, not a base class. `PanelTabState` resolves the strip from `EquipmentTabPolicy`
 (visible `PanelTab`s: Equipment, Cosmetics, Info always; Backpack and Ender only while the real item exists, with its icon) and
 `EquipmentStrip` places tabs by **visible index**, not enum ordinal, so a hidden tab leaves no gap. Equipment/Cosmetics/Info are
@@ -167,11 +166,19 @@ When embedded storage is unavailable (older Tweaks, no storage mod) the storage 
 **Backpack tab.** Laid out by this mod, exactly like the Ender tab: `EmbeddedBackpackScreens` (loader-gated) reads which slots of the
 `BackpackContainer` are storage (`isStorageInventorySlot`) and which are the player's, and hands a `StorageSlots` to `PanelStorageScreen`.
 Sophisticated's own `BackpackScreen` is never created (0.12.0 subclassed it and its upgrade tabs, buttons and slot geometry drew
-outside the panel); upgrade slots stay off the panel and the native controls (search, sort, upgrade/settings UIs) are not offered.
+outside the panel); upgrade slots stay off the panel and the native controls (search, sort, upgrade/settings UIs) are deliberately not offered (owner amendment, 0.13.0): the action rail provides sort and transfer instead (Tweaks runs Sophisticated's own sort for backpacks).
 
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)
 with stable slot indices: scrolled-out slots are moved off the panel so they get no hover, drag or gesture. The locked source slot is
 tinted. Geometry is pure `EquipmentStorageLayout`. `PouchOpener.findEnder` picks pouch before bag for the tab icon.
+
+## Panel actions, Trash Can and theme (0.13.0)
+
+**Rail inside the panel.** Tweaks gave no sort/transfer token on its storage menus before 0.13.0, so the rail had nothing to show there. A panel screen that keeps its right edge free publishes a screen-coordinate column through `EquipmentView.setActionArea` (`PanelStorageScreen`, from pure `layout/PanelActionLayout.rail`: right of the grid and scrollbar at `EquipmentStorageLayout.contentRight()`, from the grid top down to above the trash button). `ActionRail` places inside it with `ActionRailLayout.placeInside(area, count, settings, occupied)`; side and offset settings do not apply. Where `actionArea()` is unset (the equipment tab, whose curio grid uses the full width) the rail stays outside on the right. On every screen with an `EquipmentView` the rail drops its trash button.
+
+**Trash as a destination.** `PanelTab.TRASH` (target `trash`) is reachable only from the panel's trash button (`PanelShell` installs `paint/PanelActionButton`; logic in `PanelTrashAction`; bottom-right 18x18 from `PanelActionLayout.trash`). It is never in `PanelTab.strip()`; while it is open no strip tab is selected and `PanelTabState.selectedRect` is null, so the frame's top edge closes. The button shows while the command tree offers `trashcan` and always on the Trash Can. A press requests `trash` through `StorageTabSource` (a pending `PanelTransitions` switch) when Tweaks negotiated it, else runs `/trashcan`; on the Trash Can it returns to the Equipment tab. `EquipmentStorageTweaksBridge.createScreen` maps Kind `trash` to `PanelStorageScreen.trash` (Ender layout: 36 disposal slots, then the player's); `EquipmentInteractionPolicy.Kind.DISPOSAL` slots take direct clicks and are never an automatic gesture target.
+
+**Theme.** `paint/PanelTheme` (panel, border, borderHover, tabIdle, heading, track) is an immutable record: DEFAULT (teal) and TRASH (red), `PanelTheme.of(PanelTab)`. `PanelShell` picks it once per screen (`shell.theme()`) and passes it to the painter, tab buttons, action button and info view. There is no global mutable theme, so the next screen after leaving the trash is teal again.
 
 ## Cosmetic armour display
 
@@ -232,7 +239,7 @@ The screen uses GuiGraphics and owned widgets, without Modern UI. Pause placemen
 
 ## Action rail (0.6.1)
 
-inventory/actionrail owns the pure column layout, settings snapshot and screen adapter. The adapter refreshes capabilities and collision bounds before rendering and viewer queries. Both ScreenAreas plugins expose the same actual bounding rectangle. InventorySortInput shares its existing sorting submission with the rail; no server protocol changes. The sidebar keeps operator commands and lends its trash widget to the rail. Effects remain independently configured and are collision reservations. The layout takes a `tabs` input: tab rectangles a screen attaches to its own edges (Sophisticated Core screens, read reflectively by `integration/storage/sophisticated/SophisticatedTabs`) are not child widgets, so the column slides below them instead of overlapping. Effect widgets are never drawn on known storage screens (`hud/effects/StorageScreenPolicy`, fed by `integration/storage/StorageScreens`), beside the panel or in the HUD.
+inventory/actionrail owns the pure column layout, settings snapshot and screen adapter. The adapter refreshes capabilities and collision bounds before rendering and viewer queries. Both ScreenAreas plugins expose the same actual bounding rectangle. InventorySortInput shares its existing sorting submission with the rail; no server protocol changes. The sidebar keeps operator commands and lends its trash widget to the rail, except on panel screens (`EquipmentView` present), where the panel owns the trash and, where it publishes `actionArea`, the rail is placed inside it by `ActionRailLayout.placeInside` (0.13.0). Effects remain independently configured and are collision reservations. The layout takes a `tabs` input: tab rectangles a screen attaches to its own edges (Sophisticated Core screens, read reflectively by `integration/storage/sophisticated/SophisticatedTabs`) are not child widgets, so the column slides below them instead of overlapping. Effect widgets are never drawn on known storage screens (`hud/effects/StorageScreenPolicy`, fed by `integration/storage/StorageScreens`), beside the panel or in the HUD.
 
 0.7.1 separates menu-lifetime button presence from request readiness. Known sort/transfer controls
 remain visually stable during token consumption; each press still rechecks the live bridge. Settings,

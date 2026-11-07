@@ -134,6 +134,14 @@ not plain storage. Trash permission is independent of storage negotiation; if tr
 missing, check the command tree, saved rail/effects settings and available screen space.
 
 
+## Panel rail, Trash Can and info scroll (0.13.0)
+
+- The rail is inside the panel only where the screen set `EquipmentView.actionArea` (storage screens). Elsewhere it is outside on the right; do not assume the `side`/`offset` settings apply on a storage tab.
+- The rail never shows its own trash button on a panel screen (`EquipmentView` present); the panel's corner button does that job. If neither shows, check the command tree for `trashcan`.
+- Items left in the Trash Can are destroyed when you leave it; it is a menu of disposal slots, not storage. Disposal slots take direct clicks but are never an automatic gesture target.
+- `PanelTab.TRASH` is not in `PanelTab.strip()`; code that builds the strip must use `strip()`, not all `PanelTab` values. No strip tab is selected while it is open.
+- The info columns draw under a GUI scissor; anything added inside them must go through the viewport math or it is clipped, and the hit test counts only the visible rectangle.
+
 ## Settings editing
 
 Use ConfigValue.getRaw() only for editable stored values; get() may intentionally retain an effective value until restart. ListValueSpec.test() does not enforce its size range in this NeoForge version: explicitly check getSizeRange() as well. spec.save() fires the reload event; do not fire a duplicate. Heart palettes require resources to reload. GameTests validate common-side loading and save behavior, not rendered widgets or cross-process packet exchange. When a pause menu has no collision-free rectangle, use the mod-list config entry.
