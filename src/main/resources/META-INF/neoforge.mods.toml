@@ -91,3 +91,7 @@ config="${mod_id}.curios.mixins.json"
 
 [[mixins]]
 config="evileye_client.interstellaris.mixins.json"
+
+# Sophisticated Core seams for the panel's Backpack tab: client only, gated on sophisticatedcore.
+[[mixins]]
+config="evileye_client.sophisticated.mixins.json"

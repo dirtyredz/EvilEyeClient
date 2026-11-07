@@ -164,10 +164,28 @@ the panel (`EquipmentEntry.tryOpen`); a second press while waiting is swallowed.
 small all stay vanilla. E with a container open and E/Esc in the panel close as in vanilla; the Curios key opens the same panel.
 When embedded storage is unavailable (older Tweaks, no storage mod) the storage squares of 0.11.x remain on the panel's strip.
 
-**Backpack tab.** Laid out by this mod, exactly like the Ender tab: `EmbeddedBackpackScreens` (loader-gated) reads which slots of the
-`BackpackContainer` are storage (`isStorageInventorySlot`) and which are the player's, and hands a `StorageSlots` to `PanelStorageScreen`.
-Sophisticated's own `BackpackScreen` is never created (0.12.0 subclassed it and its upgrade tabs, buttons and slot geometry drew
-outside the panel); upgrade slots stay off the panel and the native controls (search, sort, upgrade/settings UIs) are deliberately not offered (owner amendment, 0.13.0): the action rail provides sort and transfer instead (Tweaks runs Sophisticated's own sort for backpacks).
+**Backpack tab (0.15.0).** `EmbeddedBackpackScreens` (loader-gated) builds `PanelBackpackScreen`
+(`integration/storage/sophisticated/panel/`), a native-compatible `StorageScreenBase<BackpackContainer>` that keeps
+Sophisticated's lifecycle (settings-tab controller, upgrade-change listener, crafting UI part, enable switches, error
+overlay, slot clicks) and owns geometry and presentation:
+- Sophisticated's protected placement hooks (constructor, resize, upgrade change, settings reload) place the panel's way
+  and do nothing before `init` (the constructor runs them before the subclass's fields exist).
+- Frame, model, storage and inventory blocks come from `paint/PanelStoragePainter`, slots from
+  `menu/PanelStorageSlotPlacer` (shared with `PanelStorageScreen`, which now serves Ender and Trash only). Geometry is the
+  pure `layout/BackpackControlsLayout` (dock, rail column, viewport).
+- Two slot collections: `menu.slots` (storage, player) and `menu.upgradeSlots` (installation slots, then every upgrade
+  tab's slots) numbered after it; `EquipmentView` is keyed by `Slot.index` and sized by `getTotalSlotsNumber()`. Upgrade
+  slots are `UPGRADE` kind: direct clicks only, never gesture targets (gestures read `menu.slots` only).
+- `BackpackUpgradeControls`: the dock (settings, launchers that click the native tab icon, pager) and Sophisticated's enable
+  switches moved into it. `BackpackUpgradeViewport`: every native tab at one origin, only the open one visible, clipped,
+  scrolled by moving it; a widget move never moves slots, so the tab's own `moveSlotsToTab` re-runs after each move.
+  `BackpackUpgradeSlots`: installation slots in the dock, the open tab's slots kept only when wholly visible.
+- `PanelBackpackScreen.sync` lays everything out again whenever the controller, open tab, its size, scrolls or page change
+  (upgrade changes, settings return, resize). Mouse input over a clipped part of the open tab never reaches the tab.
+- Scoped seams (`integration/storage/sophisticated/mixin/`, gated by `SophisticatedMixinGate`) act only on
+  `BackpackPanelHost`.
+- The rail keeps the right edge above the dock (`setActionArea(area, true)`: no room means no rail, never outside);
+  `EquipmentView.reservations()` (dock, open tab) feed `ScreenObstacles`. Native search and sort stay absent.
 
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)
 with stable slot indices: scrolled-out slots are moved off the panel so they get no hover, drag or gesture. The locked source slot is

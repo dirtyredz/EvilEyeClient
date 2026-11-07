@@ -3,7 +3,9 @@ package io.github.dirtyredz.evileyeclient.inventory.equipment.menu;
 /**
  * Which menu slot is which in an embedded storage menu, so one screen can lay out Ender and Backpack menus alike:
  * per menu index its position in the storage grid (-1 if none) and in the player block (0-26 main, 27-35 hotbar; -1
- * if none). A slot in neither (a backpack's upgrade slots) is not shown on the panel.
+ * if none). Indexed by position in {@code menu.slots}; an entry in neither is unreachable. A Sophisticated backpack's
+ * upgrade and upgrade-tab slots are not in {@code menu.slots} at all (its menu keeps them in a separate list numbered
+ * after it), so they never appear here; the Backpack tab places them itself.
  */
 public record StorageSlots(int capacity, int[] storage, int[] player) {
     public static final int MAIN = 27;

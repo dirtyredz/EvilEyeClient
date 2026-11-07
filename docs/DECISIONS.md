@@ -1,5 +1,32 @@
 # Decisions
 
+## 2026-11-07 - Client 0.15.0 Backpack tab upgrade dock: a real StorageScreenBase host
+
+Supersedes the 0.12.1/0.13.0 decisions only for upgrade slots, upgrade tabs and settings; native search and sort stay off
+the panel (the panel's action rail sorts and transfers).
+- **Owner requirement: Sophisticated's side controls in the empty space right of the player inventory, inside the frame.**
+  The dock holds the settings button, then one row per upgrade slot (enable switch, the slot, the tab launcher), three
+  rows a page with arrows left of the trash button. The rail keeps the right edge above the dock and hides rather than
+  move outside when there is no room (`EquipmentView.setActionArea(area, true)`).
+- **The host is a real `StorageScreenBase`, not a `BackpackScreen` subclass and not a hidden second screen.** The upgrade
+  tab factories (`UpgradeGuiManager.getTab`, `UpgradeSettingsTabControl`) need the screen they draw in; reusing them keeps
+  every registered upgrade UI, its packets, enable switches and rejection feedback Sophisticated's own. Rejected:
+  reimplementing upgrade UIs (dozens, each with server contracts); patching `BackpackScreen` geometry again (0.12.0 failed:
+  private sizing and tabs attached to its own edges).
+- **Geometry through Sophisticated's protected hooks; four scoped seams for the rest.** The slot-placement hooks, search and
+  sort are protected overrides. A mixin skips, for the host only: transfer buttons, the storage scroll panel, the
+  inventory-column controls (tank/battery columns), and the controller's draw before the frame (the host draws it after).
+  Accessors move the native switches and tabs. Tradeoff: coupling to pinned Core internals, guarded by
+  `defaultRequire: 1`, the pack's client transformation audit and `docs/upstream-contracts.md`.
+- **Upgrade tabs open inward.** All native tabs share one origin top-left inside the frame; only the open one is visible.
+  It covers the player model first and the storage grid when wider, never the dock; covered storage/player slots leave the
+  panel until it closes; a tab taller than the frame scrolls (wheel) and only wholly visible slots stay reachable. Escape
+  closes the tab before the panel. Rejected: opening outward like native tabs (outside the frame).
+- **Settings use the existing round trip** (`menu.openSettings()`; Tweaks' `BackpackSettingsReturn` reopens this tab with
+  the cursor); no new protocol. Tweaks stays 0.14.0 (test-only additions).
+- Known gap: tank and battery inventory columns (and the mob-catcher storage overlay) are not drawn on the panel; their
+  tabs work.
+
 ## 2026-11-07 - Client 0.14.0 recipe fill: scoped EMI selector hook, Tweaks owns the transfer
 
 - **Hook the handler selection, not registration.** EMI picks the first registered handler for a menu type (its own

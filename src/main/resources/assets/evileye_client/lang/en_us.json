@@ -149,5 +149,9 @@
   "evileye_client.recipe_fill.limit": "Too many ingredient choices to arrange; fill it by hand",
   "evileye_client.recipe_fill.blocked": "An item in the grid cannot be moved",
   "evileye_client.recipe_fill.stale": "Your items changed; try again",
-  "evileye_client.recipe_fill.unsupported": "This recipe cannot be filled here"
+  "evileye_client.recipe_fill.unsupported": "This recipe cannot be filled here",
+  "evileye_client.backpack.settings": "Backpack settings",
+  "evileye_client.backpack.upgrade.open": "Open %s",
+  "evileye_client.backpack.upgrade.close": "Close %s",
+  "evileye_client.backpack.upgrade.page": "Upgrades, page %s of %s"
 }
