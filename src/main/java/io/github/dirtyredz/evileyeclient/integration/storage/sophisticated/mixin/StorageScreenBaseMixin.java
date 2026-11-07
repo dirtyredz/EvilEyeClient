@@ -1,6 +1,6 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin;
 
-import com.llamalad7.mixinextras.injector.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel.BackpackPanelHost;
 import net.minecraft.client.gui.GuiGraphics;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.StorageScreenBase;
