@@ -79,7 +79,7 @@ public final class EquipmentStorageTweaksBridge {
     }
 
     /** The storage description of {@code menu} ({@code {Protocol, Kind, Session, Container, Capacity, Locked}}), or null. */
-    public static CompoundTag describe(AbstractContainerMenu menu) {
+    private static CompoundTag describe(AbstractContainerMenu menu) {
         Function<AbstractContainerMenu, CompoundTag> function = description;
         return function == null ? null : function.apply(menu);
     }
@@ -92,9 +92,14 @@ public final class EquipmentStorageTweaksBridge {
         }
         return switch (tag.getString("Kind")) {
             case "backpack" -> ModList.get().isLoaded(EmbeddedBackpackScreens.MOD_ID) ? EmbeddedBackpackScreens.create(menu) : null;
-            case "ender" -> PanelStorageScreen.create(menu, tag);
-            case "trash" -> PanelStorageScreen.trash(menu, tag);
+            case "ender" -> PanelStorageScreen.create(menu, panelDescription(tag));
+            case "trash" -> PanelStorageScreen.trash(menu, panelDescription(tag));
             default -> null;
         };
+    }
+
+    /** Decodes the {@code Capacity} and {@code Locked} wire fields; the panel screen never sees the tag. */
+    private static PanelStorageScreen.Description panelDescription(CompoundTag tag) {
+        return new PanelStorageScreen.Description(tag.getInt("Capacity"), tag.getInt("Locked"));
     }
 }

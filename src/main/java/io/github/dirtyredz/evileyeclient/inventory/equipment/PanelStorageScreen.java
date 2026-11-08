@@ -15,7 +15,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -55,23 +54,27 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
         this.shell = new PanelShell(tab);
     }
 
+    /** What the panel needs of a Tweaks storage description: the storage cell count and the locked source slot. */
+    public record Description(int capacity, int locked) {
+    }
+
     /** The screen for an ender storage menu described by {@code description}; null when the menu does not match it. */
-    public static Screen create(AbstractContainerMenu menu, CompoundTag description) {
+    public static Screen create(AbstractContainerMenu menu, Description description) {
         return create(menu, description, PanelTab.ENDER, Component.translatable("evileye_client.equipment.ender"));
     }
 
     /** The Trash Can over a trash menu described by {@code description}; null when the menu does not match it. */
-    public static Screen trash(AbstractContainerMenu menu, CompoundTag description) {
+    public static Screen trash(AbstractContainerMenu menu, Description description) {
         return create(menu, description, PanelTab.TRASH, Component.translatable("evileye_client.equipment.trash"));
     }
 
     /** Storage first, then the 27 main and 9 hotbar slots, as Tweaks orders the ender and trash menus. */
-    private static Screen create(AbstractContainerMenu menu, CompoundTag description, PanelTab tab, Component title) {
-        int capacity = description.getInt("Capacity");
+    private static Screen create(AbstractContainerMenu menu, Description description, PanelTab tab, Component title) {
+        int capacity = description.capacity();
         if (capacity < 1 || capacity + PLAYER_SLOTS != menu.slots.size()) {
             return null;
         }
-        return create(menu, tab, title, StorageSlots.ender(capacity), description.getInt("Locked"));
+        return create(menu, tab, title, StorageSlots.ender(capacity), description.locked());
     }
 
     /** The screen for {@code tab} over {@code menu}, its slots classified by {@code slots}; null when they do not match. */
