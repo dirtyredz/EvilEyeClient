@@ -27,6 +27,8 @@ public final class RecipeFillTweaksBridge {
     /** Amount meaning "as many batches as fit" (EMI's Shift fill). */
     public static final int MAX = Integer.MAX_VALUE;
 
+    private static final org.slf4j.Logger LOGGER = org.slf4j.LoggerFactory.getLogger("evileye_client/recipe_fill");
+
     /** The one pending fill and last refusal; read by the EMI handler. */
     public static final RecipeFillRequestState REQUESTS = new RecipeFillRequestState();
 
@@ -46,6 +48,9 @@ public final class RecipeFillTweaksBridge {
     /** Takes one of Tweaks' recipe fill messages; false when it is not one or mistyped. */
     @SuppressWarnings("unchecked")
     static boolean accept(String method, Object value) {
+        if (REVISION.equals(method) || PREVIEW.equals(method) || AVAILABILITY.equals(method) || REQUEST.equals(method)) {
+            LOGGER.info("Received Tweaks recipe fill message {}", method);
+        }
         if (REVISION.equals(method)) {
             if (!(value instanceof java.util.function.Supplier<?> supplier)) return false;
             revision = (java.util.function.Supplier<Integer>) supplier;
@@ -104,17 +109,25 @@ public final class RecipeFillTweaksBridge {
     public static boolean send(ResourceLocation recipe, int amount) {
         var client = Minecraft.getInstance();
         Function<CompoundTag, Boolean> sender = request;
-        if (sender == null || client.player == null || amount < 1) return false;
-        if (!REQUESTS.begin(client.player.containerMenu, client.getConnection(), System.nanoTime())) return false;
+        if (sender == null || client.player == null || amount < 1) {
+            LOGGER.info("Fill of {} not sent: {}", recipe, sender == null ? "no Tweaks request function" : client.player == null ? "no player" : "bad amount");
+            return false;
+        }
+        if (!REQUESTS.begin(client.player.containerMenu, client.getConnection(), System.nanoTime())) {
+            LOGGER.info("Fill of {} not sent: a previous request is still pending", recipe);
+            return false;
+        }
         CompoundTag action = new CompoundTag();
         action.putString("Recipe", recipe.toString());
         action.putInt("Amount", amount);
         if (Boolean.TRUE.equals(sender.apply(action))) return true;
+        LOGGER.info("Fill of {} not sent: Tweaks refused to send it", recipe);
         REQUESTS.cancel();
         return false;
     }
 
     private static void onStatus(String status) {
+        LOGGER.info("Recipe fill status from Tweaks: {}", status);
         REQUESTS.resolve(status);
         var player = Minecraft.getInstance().player;
         if (player != null && !RecipeFillRequestState.FILLED.equals(status)) {

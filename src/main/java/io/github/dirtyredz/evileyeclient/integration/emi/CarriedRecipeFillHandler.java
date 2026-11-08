@@ -42,7 +42,19 @@ public final class CarriedRecipeFillHandler<T extends AbstractContainerMenu> imp
                                                                                 EmiRecipeHandler<T> selected) {
         if (screen == null || selected instanceof CarriedRecipeFillHandler<?>) return selected;
         ResourceLocation id = RecipeFillRecipes.backingId(recipe);
-        if (id == null || !RecipeFillRouting.owned(RecipeFillTweaksBridge.batches(id))) return selected;
+        AbstractContainerMenu menu = screen.getMenu();
+        String label = recipe == null ? "null recipe" : String.valueOf(recipe.getId());
+        String original = selected == null ? "none" : selected.getClass().getSimpleName();
+        if (id == null) {
+            RecipeFillDiagnostics.verdict(menu, menu.containerId, label, "kept " + original + " (no backing crafting recipe id)");
+            return selected;
+        }
+        int batches = RecipeFillTweaksBridge.batches(id);
+        if (!RecipeFillRouting.owned(batches)) {
+            RecipeFillDiagnostics.verdict(menu, menu.containerId, id.toString(), "kept " + original + " (Tweaks does not own it, preview " + batches + ")");
+            return selected;
+        }
+        RecipeFillDiagnostics.verdict(menu, menu.containerId, id.toString(), "Tweaks fill over " + original + ", " + batches + " batches");
         return new CarriedRecipeFillHandler<>(selected, id);
     }
 
