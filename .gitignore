@@ -26,3 +26,5 @@ Desktop.ini
 .structure-review-pending*
 .structure-review-paused
 .docket/
+# Agent scratch
+.tmp/
