@@ -1,6 +1,12 @@
-package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
+package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import java.util.List;
 
 /** Pure full-height Backpack dock geometry; widgets, slots, painting and input share these rectangles. */

@@ -3,7 +3,7 @@ package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.pane
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.EmbeddedBackpackScreens;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.SettingsTabBaseAccess;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.UpgradeSettingsTabAccess;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.BackpackControlsLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackControlsLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.PanelTheme;
 import net.minecraft.client.Minecraft;

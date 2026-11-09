@@ -1,11 +1,11 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.BackpackControlsLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.BackpackControlsLayout.Viewport;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackControlsLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackControlsLayout.Viewport;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentSlotPlacer;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.PanelStorageSlotPlacer;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.SlotClassification;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.StorageSlots;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -61,7 +61,7 @@ final class BackpackUpgradeSlots {
      * {@code viewport} (null when no tab is open), recording each in {@code out}.
      */
     static void place(StorageContainerMenuBase<?> menu, BackpackControlsLayout dock, int page, Viewport viewport,
-                      UpgradeContainerBase<?, ?> open, PanelStorageSlotPlacer.Classification out) {
+                      UpgradeContainerBase<?, ?> open, SlotClassification out) {
         int installed = menu.getNumberOfUpgradeSlots();
         List<Slot> upgradeSlots = menu.upgradeSlots;
         Set<Slot> openSlots = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -71,7 +71,7 @@ final class BackpackUpgradeSlots {
         for (int i = 0; i < upgradeSlots.size(); i++) {
             Slot slot = upgradeSlots.get(i);
             if (i < installed) {
-                out.put(slot.index, Kind.UPGRADE, PanelStorageSlotPlacer.put(slot, dock.slotCell(i, page)));
+                out.place(slot, Kind.UPGRADE, dock.slotCell(i, page));
             } else if (openSlots.contains(slot) && slot.x != NATIVE_HIDDEN_X) {
                 boolean shown = viewport.shows(new Rect(slot.x - 1, slot.y - 1, BackpackControlsLayout.SIZE, BackpackControlsLayout.SIZE));
                 if (!shown) {

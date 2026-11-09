@@ -1,10 +1,22 @@
-package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
+package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import org.junit.jupiter.api.Test;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import java.util.ArrayList;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import java.util.List;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BackpackVerticalDockTest {

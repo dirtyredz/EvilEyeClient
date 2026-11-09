@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
+package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 

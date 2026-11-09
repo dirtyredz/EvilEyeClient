@@ -171,13 +171,13 @@ overlay, slot clicks) and owns geometry and presentation:
 - Sophisticated's protected placement hooks (constructor, resize, upgrade change, settings reload) place the panel's way
   and do nothing before `init` (the constructor runs them before the subclass's fields exist).
 - Frame, model, storage and inventory blocks come from `paint/PanelStoragePainter`, slots from
-  `menu/PanelStorageSlotPlacer` (shared with `PanelStorageScreen`, which now serves Ender and Trash only). Geometry is the
-  pure `layout/BackpackControlsLayout` (dock, rail column, viewport).
+  `menu/PanelStorageSlotPlacer` (the storage-list mapping, shared with `PanelStorageScreen`, which now serves Ender and Trash only) over the generic `menu/SlotClassification` and `EquipmentSlotPlacer.put`, which the upgrade slots and the settings ghost slots use too. Geometry is the
+  pure `layout/backpack/BackpackControlsLayout` (dock, rail column, viewport).
 - Two slot collections: `menu.slots` (storage, player) and `menu.upgradeSlots` (installation slots, then every upgrade
   tab's slots) numbered after it; `EquipmentView` is keyed by `Slot.index` and sized by `getTotalSlotsNumber()`. Upgrade
   slots are `UPGRADE` kind: direct clicks only, never gesture targets (gestures read `menu.slots` only).
 - `BackpackUpgradeControls`: the dock (settings, launchers that click the native tab icon, pager) and Sophisticated's enable
-  switches moved into it. The dock is a full-height single column (0.15.3): settings, then vertically stacked slot/switch/launcher groups, with height-based paging and individual slot frames. `BackpackUpgradeViewport`: every native tab at one origin, only the open one visible, clipped,
+  switches moved into it. The dock is a full-height single column (0.15.3): settings, then vertically stacked slot/switch/launcher groups, with height-based paging and individual slot frames. `BackpackUpgradeViewport` (over the shared `TabControllerViewport`): every native tab at one origin, only the open one visible, clipped,
   scrolled by moving it; a widget move never moves slots, so the tab's own `moveSlotsToTab` re-runs after each move.
   `BackpackUpgradeSlots`: installation slots in the dock, the open tab's slots kept only when wholly visible.
 - `PanelBackpackScreen.sync` lays everything out again whenever the controller, open tab, its size, scrolls or page change
@@ -190,8 +190,11 @@ overlay, slot clicks) and owns geometry and presentation:
 **Backpack settings (0.15.4).** `EmbeddedBackpackScreens` intercepts only an explicitly requested native
 settings screen whose source panel, connection and contents UUID match `BackpackSettingsTransition`.
 The replacement `PanelBackpackSettingsScreen` holds the same server-opened settings menu. Native
-categories, ghost slots and templates retain their packet handlers; `BackpackSettingsLayout` provides
-independent category/grid viewports and a template footer. The dock stacks tabs with their expanded
+categories, ghost slots and templates retain their packet handlers; `layout/backpack/BackpackSettingsLayout` provides
+independent category/grid viewports and a template footer. The screen only composes lifecycle and native callbacks:
+`SettingsDockViewport` owns the category dock and `SettingsGhostSlots` the ghost grid; both tab hosts (this dock and the
+upgrade tab's `BackpackUpgradeViewport`) share `TabControllerViewport` for detached-child movement, clipped drawing and
+visibility-scoped input. The dock stacks tabs with their expanded
 height, moves closed tabs' detached children too, clips drawing/input/tooltips and scrolls overflow.
 Settings ghost slots are classified UPGRADE (direct input only), and the action rail is suppressed.
 Escape/native return uses Sophisticated's packet and Tweaks' existing cursor-preserving return.

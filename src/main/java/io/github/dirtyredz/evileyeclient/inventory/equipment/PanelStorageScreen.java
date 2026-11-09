@@ -6,6 +6,7 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionL
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.PanelStorageSlotPlacer;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.SlotClassification;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.StorageSlots;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.PanelStoragePainter;
@@ -107,7 +108,7 @@ public final class PanelStorageScreen extends AbstractContainerScreen<AbstractCo
 
     /** Puts every slot where the panel draws it; storage rows scrolled out of view leave the panel. */
     private void relocate() {
-        PanelStorageSlotPlacer.Classification placed = new PanelStorageSlotPlacer.Classification(menu.slots.size());
+        SlotClassification placed = new SlotClassification(menu.slots.size());
         PanelStorageSlotPlacer.place(menu.slots, slots, layout, scroll, tab == PanelTab.TRASH ? Kind.DISPOSAL : Kind.STORAGE,
                 cell -> false, placed);
         view.update(new Rect2i(leftPos, topPos, imageWidth, imageHeight), placed.kinds(), placed.onScreen(), false);

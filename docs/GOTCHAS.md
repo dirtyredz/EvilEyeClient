@@ -214,7 +214,7 @@ moving or un-nesting that class silently breaks Dank fills; change DankRecipeTra
 ## Vertical Backpack dock (0.15.3)
 
 The dock is not a contiguous slot grid: switches and launchers sit between installation slots.
-Paint one SlotGroup per visible slot, using BackpackControlsLayout.slotCell for painting and placement.
+Paint one SlotGroup per visible slot, using layout/backpack/BackpackControlsLayout.slotCell for painting and placement.
 Include the slot outline when checking collisions. Keep the column right of the storage scrollbar,
 not merely right of the inventory. The native settings button still opens a separate server menu;
 its ghost slots and settings containers cannot be hosted on the current BackpackContainer.

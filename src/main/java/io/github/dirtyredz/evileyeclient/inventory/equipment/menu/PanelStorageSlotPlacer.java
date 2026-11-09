@@ -5,46 +5,17 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentSto
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import net.minecraft.world.inventory.Slot;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Predicate;
 
 /**
- * Places a storage tab's storage and player slots where the panel draws them and records what each one is, keyed by
- * the slot's authoritative {@code Slot.index} (a Sophisticated menu numbers its upgrade slots after {@code menu.slots},
- * so the record is sized by the caller and other slots can be added with {@link Classification#put}). Storage rows
- * scrolled out of view and cells a panel overlay covers leave the panel: never drawn, hovered or clicked.
+ * Maps a storage tab's storage and player slots to the cells the panel draws them in, recording each in a
+ * {@link SlotClassification}. Storage rows scrolled out of view and cells a panel overlay covers leave the panel: never
+ * drawn, hovered or clicked. The generic classify/move mechanics are {@link SlotClassification} and
+ * {@link EquipmentSlotPlacer#put}; only the storage-list mapping lives here.
  */
 public final class PanelStorageSlotPlacer {
     private PanelStorageSlotPlacer() {
-    }
-
-    /** Kind and on-screen state per slot index; indices nobody classified stay unreachable placeholders. */
-    public static final class Classification {
-        private final Kind[] kinds;
-        private final boolean[] onScreen;
-
-        public Classification(int size) {
-            kinds = new Kind[size];
-            onScreen = new boolean[size];
-            Arrays.fill(kinds, Kind.PLACEHOLDER);
-        }
-
-        /** Records {@code index}; out-of-range indices are ignored (a menu that changed under the caller). */
-        public void put(int index, Kind kind, boolean shown) {
-            if (index >= 0 && index < kinds.length) {
-                kinds[index] = kind;
-                onScreen[index] = shown;
-            }
-        }
-
-        public Kind[] kinds() {
-            return kinds;
-        }
-
-        public boolean[] onScreen() {
-            return onScreen;
-        }
     }
 
     /**
@@ -53,7 +24,7 @@ public final class PanelStorageSlotPlacer {
      * {@code covered} says its cell is under something else.
      */
     public static void place(List<Slot> menuSlots, StorageSlots mapping, EquipmentStorageLayout layout, int scroll,
-                             Kind storageKind, Predicate<Rect> covered, Classification out) {
+                             Kind storageKind, Predicate<Rect> covered, SlotClassification out) {
         for (int i = 0; i < menuSlots.size(); i++) {
             Slot slot = menuSlots.get(i);
             Kind kind = Kind.PLACEHOLDER;
@@ -69,17 +40,7 @@ public final class PanelStorageSlotPlacer {
             if (cell != null && covered.test(cell)) {
                 cell = null;
             }
-            out.put(slot.index, kind, put(slot, cell));
+            out.place(slot, kind, cell);
         }
-    }
-
-    /** Puts {@code slot} into {@code cell}, or off the panel when null; true when it is on the panel. */
-    public static boolean put(Slot slot, Rect cell) {
-        if (cell == null) {
-            EquipmentSlotPlacer.moveOff(slot);
-            return false;
-        }
-        EquipmentSlotPlacer.move(slot, cell);
-        return true;
     }
 }

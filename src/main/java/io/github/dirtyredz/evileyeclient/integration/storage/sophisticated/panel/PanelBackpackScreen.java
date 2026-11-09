@@ -3,12 +3,13 @@ package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.pane
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.StorageScreenBaseAccess;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.UpgradeSettingsTabAccess;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.BackpackControlsLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackControlsLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.EquipmentInteractionPolicy.Kind;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.PanelStorageSlotPlacer;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.menu.SlotClassification;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.navigation.PanelShell;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.paint.PanelStoragePainter;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
@@ -185,7 +186,7 @@ public final class PanelBackpackScreen extends StorageScreenBase<BackpackContain
 
     /** Puts every storage, player and upgrade slot where the panel draws it and publishes what input may reach. */
     private void relocate() {
-        PanelStorageSlotPlacer.Classification placed = new PanelStorageSlotPlacer.Classification(menu.getTotalSlotsNumber());
+        SlotClassification placed = new SlotClassification(menu.getTotalSlotsNumber());
         PanelStorageSlotPlacer.place(menu.slots, BackpackUpgradeSlots.storageSlots(menu), layout, scroll, Kind.STORAGE,
                 viewport::covers, placed);
         UpgradeSettingsTab<?> open = BackpackUpgradeViewport.open(getUpgradeSettingsControl());

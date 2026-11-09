@@ -68,6 +68,16 @@ public final class EquipmentSlotPlacer {
         ((SlotPositionAccess) slot).evileye$setY(frame.y() + 1);
     }
 
+    /** Puts {@code slot} into {@code cell}, or off the panel when null; true when it is on the panel. */
+    public static boolean put(Slot slot, Rect cell) {
+        if (cell == null) {
+            moveOff(slot);
+            return false;
+        }
+        move(slot, cell);
+        return true;
+    }
+
     /** Takes {@code slot} off the panel: never drawn, hovered or clicked. */
     public static void moveOff(Slot slot) {
         ((SlotPositionAccess) slot).evileye$setX(OFF_PANEL);

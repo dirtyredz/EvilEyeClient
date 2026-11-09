@@ -1,4 +1,4 @@
-package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
+package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;

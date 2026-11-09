@@ -9,14 +9,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The classification a storage tab publishes, keyed by authoritative slot index: a Sophisticated menu's upgrade
+ * The classification a panel screen publishes (storage tabs, upgrade dock, settings ghost slots), keyed by authoritative slot index: a Sophisticated menu's upgrade
  * slots are numbered after {@code menu.slots}, so the record must hold indices beyond that list and leave unclassified
  * indices unreachable.
  */
-class PanelStorageSlotPlacerTest {
+class SlotClassificationTest {
     @Test
     void unclassifiedIndicesAreUnreachablePlaceholders() {
-        PanelStorageSlotPlacer.Classification placed = new PanelStorageSlotPlacer.Classification(4);
+        SlotClassification placed = new SlotClassification(4);
         for (int i = 0; i < 4; i++) {
             assertEquals(Kind.PLACEHOLDER, placed.kinds()[i]);
             assertFalse(placed.onScreen()[i]);
@@ -27,7 +27,7 @@ class PanelStorageSlotPlacerTest {
     @Test
     void upgradeIndicesBeyondTheMenuListAreRecordedAsDirectOnlyTargets() {
         int menuSlots = 63;
-        PanelStorageSlotPlacer.Classification placed = new PanelStorageSlotPlacer.Classification(menuSlots + 3 + 10);
+        SlotClassification placed = new SlotClassification(menuSlots + 3 + 10);
         placed.put(menuSlots, Kind.UPGRADE, true);
         placed.put(menuSlots + 4, Kind.UPGRADE, false);
         assertEquals(Kind.UPGRADE, placed.kinds()[menuSlots]);
@@ -39,7 +39,7 @@ class PanelStorageSlotPlacerTest {
 
     @Test
     void indicesOutsideTheRecordAreIgnoredNotThrown() {
-        PanelStorageSlotPlacer.Classification placed = new PanelStorageSlotPlacer.Classification(2);
+        SlotClassification placed = new SlotClassification(2);
         placed.put(-1, Kind.STORAGE, true);
         placed.put(2, Kind.STORAGE, true);
         assertArrayEquals(new Kind[]{Kind.PLACEHOLDER, Kind.PLACEHOLDER}, placed.kinds());

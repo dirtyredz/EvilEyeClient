@@ -1,16 +1,32 @@
-package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
+package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.BackpackControlsLayout.Viewport;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackControlsLayout.Viewport;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import org.junit.jupiter.api.Test;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import java.util.ArrayList;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import java.util.List;
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The Backpack tab's dock, rail column and upgrade-tab viewport. */
