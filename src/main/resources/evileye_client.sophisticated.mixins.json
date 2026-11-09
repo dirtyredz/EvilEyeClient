@@ -5,6 +5,8 @@
   "plugin": "io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SophisticatedMixinGate",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "SettingsScreenAccess",
+    "SettingsScreenMixin",
     "SettingsTabBaseAccess",
     "StorageScreenBaseAccess",
     "StorageScreenBaseMixin",

@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel;
 
+import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.EmbeddedBackpackScreens;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.SettingsTabBaseAccess;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.UpgradeSettingsTabAccess;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.BackpackControlsLayout;
@@ -75,7 +76,8 @@ final class BackpackUpgradeControls {
         launchers.clear();
         switchSlots.clear();
         settings = new DockButton(theme, (g, b) -> g.blit(GuiHelper.ICONS, b.getX() + 1, b.getY() + 1, 16, 96, 16, 16, 256, 256),
-                () -> Component.translatable("evileye_client.backpack.settings"), () -> false, menu::openSettings);
+                () -> Component.translatable("evileye_client.backpack.settings"), () -> false,
+                () -> EmbeddedBackpackScreens.openSettings(menu));
         add.accept(settings);
         for (int i = 0; i < dock.upgradeSlots(); i++) {
             int slot = i;

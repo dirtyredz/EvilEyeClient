@@ -2,6 +2,7 @@ package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixi
 
 import net.p3pp3rf1y.sophisticatedcore.client.gui.SettingsTabBase;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.controls.WidgetBase;
+import net.p3pp3rf1y.sophisticatedcore.client.gui.utils.Dimension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
@@ -14,6 +15,9 @@ import java.util.List;
  */
 @Mixin(value = SettingsTabBase.class, remap = false)
 public interface SettingsTabBaseAccess {
+    @Accessor("openTabDimension")
+    Dimension evileye$openDimension();
+
     @Accessor("hideableChildren")
     List<WidgetBase> evileye$hideableChildren();
 

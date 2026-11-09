@@ -24,7 +24,7 @@ class SophisticatedSeamsTest {
         assertTrue(config.contains("\"defaultRequire\": 1"));
         assertTrue(config.contains("\"client\""));
         assertFalse(config.contains("\"mixins\""), "client only: a dedicated server never loads Sophisticated screens");
-        for (String mixin : new String[]{"SettingsTabBaseAccess", "StorageScreenBaseAccess", "StorageScreenBaseMixin", "UpgradeSettingsTabAccess"}) {
+        for (String mixin : new String[]{"SettingsScreenAccess", "SettingsScreenMixin", "SettingsTabBaseAccess", "StorageScreenBaseAccess", "StorageScreenBaseMixin", "UpgradeSettingsTabAccess"}) {
             assertTrue(config.contains("\"" + mixin + "\""), mixin + " is listed");
             assertTrue(Files.exists(MIXINS.resolve(mixin + ".java")), mixin + " exists");
         }
@@ -41,5 +41,8 @@ class SophisticatedSeamsTest {
         int scoped = mixin.split("instanceof BackpackPanelHost", -1).length - 1;
         assertEquals(4, injections);
         assertEquals(injections, scoped, "each seam checks the host before changing anything");
+        String settings = Files.readString(MIXINS.resolve("SettingsScreenMixin.java"));
+        assertEquals(4, settings.split("@Inject\\(|@WrapWithCondition\\(", -1).length - 1);
+        assertEquals(4, settings.split("instanceof BackpackSettingsPanelHost", -1).length - 1);
     }
 }

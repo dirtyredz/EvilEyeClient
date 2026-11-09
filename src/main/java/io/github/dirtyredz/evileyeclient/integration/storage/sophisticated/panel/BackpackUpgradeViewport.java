@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.renderer.Rect2i;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.SettingsTabBase;
+import net.p3pp3rf1y.sophisticatedcore.client.gui.SettingsTabControl;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.Tab;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.UpgradeSettingsTab;
 import net.p3pp3rf1y.sophisticatedcore.client.gui.UpgradeSettingsTabControl;
@@ -138,7 +139,7 @@ final class BackpackUpgradeViewport {
     }
 
     /** Moves the controller (its children shift with it; closed tabs' hideable widgets are shifted by hand). */
-    private static void moveControl(UpgradeSettingsTabControl control, int x, int y) {
+    static void moveControl(SettingsTabControl<?, ?> control, int x, int y) {
         int dx = x - control.getX();
         int dy = y - control.getY();
         if (dx == 0 && dy == 0) {
@@ -155,7 +156,7 @@ final class BackpackUpgradeViewport {
     }
 
     /** Moves one tab to ({@code x}, {@code y}) with every widget it owns, open or closed. */
-    private static void moveTab(Tab tab, int x, int y) {
+    static void moveTab(Tab tab, int x, int y) {
         int dx = x - tab.getX();
         int dy = y - tab.getY();
         if (dx == 0 && dy == 0) {
