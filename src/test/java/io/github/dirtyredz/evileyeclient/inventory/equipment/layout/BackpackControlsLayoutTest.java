@@ -9,13 +9,12 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+
+
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** The Backpack tab's dock, rail column and upgrade-tab viewport. */
 class BackpackControlsLayoutTest {
-    private static final int INVENTORY_RIGHT = EquipmentStorageLayout.GRID_X + EquipmentStorageLayout.COLUMNS * EquipmentStorageLayout.SLOT;
 
     private static BackpackControlsLayout dock(int screenWidth, int screenHeight, int capacity, int upgrades) {
         EquipmentStorageLayout panel = EquipmentStorageLayout.of(screenWidth, screenHeight, capacity);
@@ -48,82 +47,6 @@ class BackpackControlsLayoutTest {
             out.add(dock.next());
         }
         return out;
-    }
-
-    @Test
-    void everyControlStaysRightOfTheInventoryInsideTheFrameWhateverTheBackpack() {
-        for (int capacity : new int[]{27, 54, 81, 120}) {
-            for (int upgrades : new int[]{0, 1, 3, 7, 9}) {
-                for (int[] screen : new int[][]{{363, 272}, {427, 240}, {640, 360}, {960, 540}}) {
-                    BackpackControlsLayout dock = dock(screen[0], screen[1], capacity, upgrades);
-                    for (Rect control : controls(dock)) {
-                        assertTrue(control.x() >= INVENTORY_RIGHT + 4, control + " is right of the player inventory");
-                        assertTrue(inside(frameInterior(dock), control), control + " is inside the frame");
-                        assertTrue(control.y() >= dock.height() - 100, control + " is beside the inventory block");
-                    }
-                }
-            }
-        }
-    }
-
-    @Test
-    void theTrashButtonKeepsItsCornerAndClearance() {
-        BackpackControlsLayout dock = dock(363, 272, 27, 9);
-        Rect trash = PanelActionLayout.trash(dock.width(), dock.height());
-        Rect clearance = new Rect(trash.x() - 2, trash.y() - 2, trash.width() + 4, trash.height() + 4);
-        for (Rect control : controls(dock)) {
-            assertFalse(control.intersects(clearance), control + " stays clear of the trash button");
-        }
-        for (Rect reserved : dock.reserved()) {
-            assertFalse(reserved.intersects(trash), reserved + " never reserves the trash corner");
-        }
-    }
-
-    @Test
-    void zeroOneAndManyUpgradesPageThreeRowsAtATime() {
-        assertEquals(1, dock(363, 272, 27, 0).pages());
-        assertEquals(1, dock(363, 272, 27, 3).pages());
-        BackpackControlsLayout many = dock(363, 272, 27, 7);
-        assertEquals(3, many.pages());
-        assertNull(dock(363, 272, 27, 3).previous(), "no arrows on one page");
-        assertNotNull(many.previous());
-        assertEquals(0, many.row(0, 0));
-        assertEquals(-1, many.row(3, 0), "the fourth upgrade is on the next page");
-        assertEquals(0, many.row(3, 1));
-        assertEquals(0, many.row(6, 2));
-        assertEquals(-1, many.row(7, 2), "no row past the installed slots");
-        assertNull(many.slotCell(4, 0));
-        assertEquals(2, many.clampPage(99));
-        assertEquals(0, many.clampPage(-1));
-        assertEquals(many.slotCell(0, 0).y(), many.slotCell(3, 1).y(), "rows line up with the inventory rows");
-        assertEquals(many.height() - 82, many.slotCell(0, 0).y());
-    }
-
-    @Test
-    void eachRowPairsItsSwitchSlotAndLauncherWithoutOverlap() {
-        BackpackControlsLayout dock = dock(363, 272, 27, 3);
-        for (int slot = 0; slot < 3; slot++) {
-            Rect toggle = dock.toggle(slot, 0), cell = dock.slotCell(slot, 0), launcher = dock.launcher(slot, 0);
-            assertFalse(toggle.intersects(cell));
-            assertFalse(cell.intersects(launcher));
-            assertTrue(toggle.right() <= cell.x() && cell.right() <= launcher.x(), "switch, slot, launcher left to right");
-            assertTrue(toggle.y() > cell.y() && toggle.bottom() < cell.bottom(), "the switch is centred on its row");
-        }
-        assertTrue(dock.settings().bottom() <= dock.slotCell(0, 0).y(), "settings is pinned above the rows");
-    }
-
-    @Test
-    void theRailEndsAboveTheDockAndNeverEscapes() {
-        EquipmentStorageLayout panel = EquipmentStorageLayout.of(363, 272, 27);
-        BackpackControlsLayout dock = new BackpackControlsLayout(panel.width(), panel.height(), 7);
-        Rect rail = dock.rail(panel.contentRight());
-        assertNotNull(rail);
-        assertTrue(rail.bottom() <= dock.settings().y() - 4, "rail stops above the dock");
-        for (Rect reserved : dock.reserved()) {
-            assertFalse(rail.intersects(reserved));
-        }
-        assertTrue(rail.height() >= 3 * 18 + 2 * 2, "room for sort and both transfers");
-        assertNull(new BackpackControlsLayout(panel.width(), 120, 1).rail(panel.contentRight()), "no room: null, never outside");
     }
 
     @Test

@@ -1,5 +1,23 @@
 # Decisions
 
+## 2026-11-09 - Client 0.15.3 full-height vertical Backpack dock
+
+Supersedes the 0.15.0 dock geometry and the earlier bottom-left request in dk-e9886624:
+the current owner brief asks for one full-height column. Keep it between the storage scrollbar
+and the action rail, so inventory positions and the player model stay intact. Stack each installation
+slot, native enable switch and launcher vertically. Reserve paging controls before computing capacity;
+more upgrades remain reachable by arrows and wheel, and resize clamps the page. Paint separate slot
+frames from the same rectangles used for slot placement; a contiguous grid would paint over controls.
+
+In-panel settings (dk-c0b7b6e5) remain open. Inspection of pinned upstream bytecode confirms
+BackpackContainer.openSettings sends a server action, and the server opens a different menu.
+SettingsScreen requires SettingsContainerMenu (ghost slots and settings-category containers);
+StorageSettingsTabControlBase requires that SettingsScreen. Our embedded factory accepts only
+BackpackContainer. Reusing those widgets with the current menu is unsafe: slot indices and packets
+would target the storage menu. A follow-up needs a panel host for the real settings menu and reliable
+identification of the embedded settings transition, preserving cursor/return handling. The existing
+native settings round trip remains functional; this patch does not claim embedded settings support.
+
 ## 2026-11-08 - Client 0.15.2 recipe fill: empty Tweaks preview is delegated to the original handler
 
 Amends the 0.14.0 entry below ("Tweaks owns the transfer", "never falls back").

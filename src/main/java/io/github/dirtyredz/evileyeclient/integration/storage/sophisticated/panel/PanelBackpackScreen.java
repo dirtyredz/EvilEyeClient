@@ -237,16 +237,14 @@ public final class PanelBackpackScreen extends StorageScreenBase<BackpackContain
             PanelStoragePainter.doll(g, leftPos, topPos, mouseX, mouseY, minecraft.player);
         }
         PanelStoragePainter.storage(g, font, shell.theme(), leftPos, topPos, layout, scroll, capacity, title);
-        int rows = 0;
+        List<SlotGroup> upgradeCells = new ArrayList<>();
         for (int slot = 0; slot < dock.upgradeSlots(); slot++) {
-            if (dock.row(slot, controls.page()) >= 0) {
-                rows++;
+            Rect cell = dock.slotCell(slot, controls.page());
+            if (cell != null) {
+                upgradeCells.add(new SlotGroup(cell.x(), cell.y(), 1, 1, slot));
             }
         }
-        if (rows > 0) {
-            Rect first = dock.slotCell(controls.page() * BackpackControlsLayout.ROWS, controls.page());
-            PanelStoragePainter.groups(g, leftPos, topPos, List.of(new SlotGroup(first.x(), first.y(), 1, rows, 0)));
-        }
+        PanelStoragePainter.groups(g, leftPos, topPos, upgradeCells);
     }
 
     /**

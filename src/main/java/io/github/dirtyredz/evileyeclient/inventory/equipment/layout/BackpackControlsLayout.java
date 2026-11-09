@@ -1,121 +1,85 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
-
-import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Geometry of the Backpack tab's own controls, relative to a panel laid out by {@link EquipmentStorageLayout}. Pure.
- *
- * <ul>
- *   <li>The <b>dock</b> sits in the empty space right of the player inventory, inside the frame, whatever the backpack's
- *       size: the settings button on top (level with the gap above the inventory heading), then one row per upgrade
- *       slot level with the inventory rows: the slot's enable switch, the upgrade slot itself and the launcher of its
- *       upgrade tab. {@value #ROWS} rows show at a time; more upgrade slots page, with the page arrows in the hotbar row
- *       left of the trash button (the trash keeps its corner and clearance).</li>
- *   <li>The <b>rail</b> column keeps the right edge beside the storage grid and ends above the dock.</li>
- *   <li>The <b>viewport</b> is where an open upgrade tab shows: anchored top-left inside the frame, over the player model
- *       first and the storage grid when it is wider, never over the dock; a tab taller than the frame scrolls.</li>
- * </ul>
- */
+/** Pure full-height Backpack dock geometry; widgets, slots, painting and input share these rectangles. */
 public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
     public static final int SIZE = 18;
-    /** Upgrade rows on one dock page (the three inventory rows). */
-    public static final int ROWS = 3;
-    /** Left edge of the dock: four pixels right of the player inventory. */
-    public static final int X = EquipmentStorageLayout.GRID_X + EquipmentStorageLayout.COLUMNS * EquipmentStorageLayout.SLOT + 4;
+    /** Clear of the storage scrollbar (ends at 284), including the slot's one-pixel outline. */
+    public static final int X = 289;
     public static final int SWITCH_WIDTH = 6;
     public static final int SWITCH_HEIGHT = 12;
-    public static final int SLOT_X = X + SWITCH_WIDTH + 1;
-    public static final int LAUNCHER_X = SLOT_X + SIZE + 2;
-    public static final int PAGER_WIDTH = 14;
-    /** Width of the attached-tab edge Sophisticated draws left of a tab. */
     public static final int TAB_EDGE = 3;
     private static final int GAP = 4;
     private static final int MARGIN = PanelActionLayout.MARGIN;
+    private static final int TOP = EquipmentTab.FRAME_TOP + GAP;
+    private static final int UPGRADE_HEIGHT = SIZE + GAP + SWITCH_HEIGHT + GAP + SIZE + GAP;
+    private static final int PAGER_HEIGHT = SIZE * 2 + GAP;
 
-    /** The settings button, pinned above the upgrade rows. */
     public Rect settings() {
-        return new Rect(X, height - 100, SIZE, SIZE);
+        return new Rect(X, TOP, SIZE, SIZE);
+    }
+
+    /** Reserve the pager before counting groups so adding the first overflow slot cannot cause an overlap. */
+    public int rows() {
+        return Math.max(1, (height - MARGIN - TOP - SIZE - GAP - PAGER_HEIGHT - GAP) / UPGRADE_HEIGHT);
     }
 
     public int pages() {
-        return Math.max(1, (Math.max(upgradeSlots, 0) + ROWS - 1) / ROWS);
+        return Math.max(1, (Math.max(upgradeSlots, 0) + rows() - 1) / rows());
     }
 
     public int clampPage(int page) {
         return Math.clamp(page, 0, pages() - 1);
     }
 
-    /** Dock row of upgrade slot {@code slot} on {@code page}, or -1 when it is on another page. */
     public int row(int slot, int page) {
-        int row = slot - clampPage(page) * ROWS;
-        return slot < 0 || slot >= upgradeSlots || row < 0 || row >= ROWS ? -1 : row;
+        int row = slot - clampPage(page) * rows();
+        return slot < 0 || slot >= upgradeSlots || row < 0 || row >= rows() ? -1 : row;
     }
 
     private int rowY(int row) {
-        return height - 82 + row * SIZE;
+        return settings().bottom() + GAP + row * UPGRADE_HEIGHT;
     }
 
-    /** The cell of upgrade slot {@code slot} (its item draws one pixel in), or null off this page. */
     public Rect slotCell(int slot, int page) {
         int row = row(slot, page);
-        return row < 0 ? null : new Rect(SLOT_X, rowY(row), SIZE, SIZE);
+        return row < 0 ? null : new Rect(X, rowY(row), SIZE, SIZE);
     }
 
-    /** The launcher of upgrade slot {@code slot}'s tab, or null off this page. */
-    public Rect launcher(int slot, int page) {
-        int row = row(slot, page);
-        return row < 0 ? null : new Rect(LAUNCHER_X, rowY(row), SIZE, SIZE);
-    }
-
-    /** The enable switch of upgrade slot {@code slot} (Sophisticated's 6 x 12 toggle), or null off this page. */
     public Rect toggle(int slot, int page) {
         int row = row(slot, page);
-        return row < 0 ? null : new Rect(X, rowY(row) + (SIZE - SWITCH_HEIGHT) / 2, SWITCH_WIDTH, SWITCH_HEIGHT);
+        return row < 0 ? null : new Rect(X + (SIZE - SWITCH_WIDTH) / 2,
+                rowY(row) + SIZE + GAP, SWITCH_WIDTH, SWITCH_HEIGHT);
     }
 
-    /** The previous-page arrow, or null when everything fits one page. */
+    public Rect launcher(int slot, int page) {
+        int row = row(slot, page);
+        return row < 0 ? null : new Rect(X, rowY(row) + SIZE + GAP + SWITCH_HEIGHT + GAP, SIZE, SIZE);
+    }
+
     public Rect previous() {
-        return pages() > 1 ? new Rect(X, height - MARGIN - SIZE, PAGER_WIDTH, SIZE) : null;
+        return pages() > 1 ? new Rect(X, height - MARGIN - PAGER_HEIGHT, SIZE, SIZE) : null;
     }
 
-    /** The next-page arrow, or null when everything fits one page. */
     public Rect next() {
-        return pages() > 1 ? new Rect(X + PAGER_WIDTH + 2, height - MARGIN - SIZE, PAGER_WIDTH, SIZE) : null;
+        return pages() > 1 ? new Rect(X, height - MARGIN - SIZE, SIZE, SIZE) : null;
     }
 
-    /** Settings and upgrade rows: the area the dock reserves (the wheel pages the dock anywhere inside it). */
+    /** Full frame height, including the slot outlines; the wheel pages anywhere in this column. */
     public Rect dock() {
-        int top = settings().y();
-        return new Rect(X, top, LAUNCHER_X + SIZE - X, rowY(ROWS) - top);
+        return new Rect(X - 1, TOP, SIZE + 2, height - MARGIN - TOP);
     }
 
-    /** What the dock reserves inside the panel: {@link #dock()} and, with several pages, the arrows. */
     public List<Rect> reserved() {
-        List<Rect> out = new ArrayList<>();
-        out.add(dock());
-        if (pages() > 1) {
-            out.add(new Rect(X, previous().y(), next().right() - X, SIZE));
-        }
-        return out;
+        return List.of(dock());
     }
 
-    /**
-     * The action rail's column on a panel whose content ends at {@code contentRight}: the right edge from the storage
-     * grid's top down to above the dock; null when that leaves no room for a button (the rail then hides, never moving
-     * outside the panel).
-     */
+    /** The independent action rail stays to the right of the full-height dock. */
     public Rect rail(int contentRight) {
-        Rect column = PanelActionLayout.rail(width, height, EquipmentStorageLayout.GRID_Y, contentRight);
-        if (column == null) {
-            return null;
-        }
-        int bottom = settings().y() - GAP;
-        return bottom - column.y() < SIZE ? null : new Rect(column.x(), column.y(), column.width(), bottom - column.y());
+        return PanelActionLayout.rail(width, height, EquipmentStorageLayout.GRID_Y, Math.max(contentRight, dock().right()));
     }
-
     /** The area an open upgrade tab may cover: inside the frame, left of the dock. */
     public Rect stage() {
         int top = EquipmentTab.FRAME_TOP + GAP;

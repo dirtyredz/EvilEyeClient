@@ -177,14 +177,14 @@ overlay, slot clicks) and owns geometry and presentation:
   tab's slots) numbered after it; `EquipmentView` is keyed by `Slot.index` and sized by `getTotalSlotsNumber()`. Upgrade
   slots are `UPGRADE` kind: direct clicks only, never gesture targets (gestures read `menu.slots` only).
 - `BackpackUpgradeControls`: the dock (settings, launchers that click the native tab icon, pager) and Sophisticated's enable
-  switches moved into it. `BackpackUpgradeViewport`: every native tab at one origin, only the open one visible, clipped,
+  switches moved into it. The dock is a full-height single column (0.15.3): settings, then vertically stacked slot/switch/launcher groups, with height-based paging and individual slot frames. `BackpackUpgradeViewport`: every native tab at one origin, only the open one visible, clipped,
   scrolled by moving it; a widget move never moves slots, so the tab's own `moveSlotsToTab` re-runs after each move.
   `BackpackUpgradeSlots`: installation slots in the dock, the open tab's slots kept only when wholly visible.
 - `PanelBackpackScreen.sync` lays everything out again whenever the controller, open tab, its size, scrolls or page change
   (upgrade changes, settings return, resize). Mouse input over a clipped part of the open tab never reaches the tab.
 - Scoped seams (`integration/storage/sophisticated/mixin/`, gated by `SophisticatedMixinGate`) act only on
   `BackpackPanelHost`.
-- The rail keeps the right edge above the dock (`setActionArea(area, true)`: no room means no rail, never outside);
+- The rail keeps the right edge beside the dock (`setActionArea(area, true)`: no room means no rail, never outside);
   `EquipmentView.reservations()` (dock, open tab) feed `ScreenObstacles`. Native search and sort stay absent.
 
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)

@@ -34,7 +34,7 @@ import java.util.function.Consumer;
  * The Backpack tab's dock widgets and the native controls placed in it: the settings button (Sophisticated's own
  * {@code openSettings}, whose round trip Tweaks turns back into this tab), one launcher per upgrade slot whose upgrade
  * has a tab (it clicks the native tab's icon, so opening, closing, the open-tab id and the one-open-tab rule stay
- * Sophisticated's), the page arrows, and Sophisticated's own enable switches moved into each row. The registered tabs
+ * Sophisticated's), the page arrows, and Sophisticated's own enable switches moved into each vertical group. The registered tabs
  * are looked up through their containers, so any upgrade with a tab gets a launcher, not a fixed list.
  */
 final class BackpackUpgradeControls {
@@ -84,8 +84,8 @@ final class BackpackUpgradeControls {
             launchers.add(launcher);
             add.accept(launcher);
         }
-        previous = new DockButton(theme, (g, b) -> arrow(g, b, "<"), this::pageLabel, () -> false, () -> turn(-1));
-        next = new DockButton(theme, (g, b) -> arrow(g, b, ">"), this::pageLabel, () -> false, () -> turn(1));
+        previous = new DockButton(theme, (g, b) -> arrow(g, b, "↑"), this::pageLabel, () -> false, () -> turn(-1));
+        next = new DockButton(theme, (g, b) -> arrow(g, b, "↓"), this::pageLabel, () -> false, () -> turn(1));
         add.accept(previous);
         add.accept(next);
     }

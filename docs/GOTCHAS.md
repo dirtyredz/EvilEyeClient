@@ -210,3 +210,11 @@ DankRecipeTransfer (separate mod, no compile dependency) recognises our EMI hand
 `io.github.dirtyredz.evileyeclient.integration.emi.EquipmentEmiPlugin$Handler` (its `EquipmentEmiCompatibility`). Renaming,
 moving or un-nesting that class silently breaks Dank fills; change DankRecipeTransfer in the same step.
 `DankRecipeTransferContractTest` guards the name.
+
+## Vertical Backpack dock (0.15.3)
+
+The dock is not a contiguous slot grid: switches and launchers sit between installation slots.
+Paint one SlotGroup per visible slot, using BackpackControlsLayout.slotCell for painting and placement.
+Include the slot outline when checking collisions. Keep the column right of the storage scrollbar,
+not merely right of the inventory. The native settings button still opens a separate server menu;
+its ghost slots and settings containers cannot be hosted on the current BackpackContainer.
