@@ -329,7 +329,7 @@ are unchanged.
 
 Needs Evil Eye Tweaks 0.12.0 on both sides. The equipment panel's strip gains a Backpack tab and an Ender tab (icons are the real backpack and Ender Pouch/Bag). The Backpack tab shows the backpack's storage in the same panel grid as the Ender tab (since 0.12.1; the upgrade and settings controls this omitted are superseded by 0.15.0 below). The Ender tab shows the Pouch (else the Bag) as a 9-column grid that grows then scrolls with the wheel; the source slot in your inventory is tinted and locked. Switching tabs keeps the item on your cursor. In survival, **E opens the panel** (and closes it, or any open container, as in vanilla); Esc closes it; the Curios key opens the same panel; creative keeps its own screen. Fallbacks: with older Tweaks or without the storage mods, the panel behaves as 0.11.x (storage squares on its strip, native screens), and if the panel does not open within half a second E opens the vanilla inventory.
 
-## Backpack upgrades and settings on the panel (0.15.3)
+## Backpack upgrades and settings on the panel (0.15.4)
 
 The Backpack tab shows Sophisticated Backpacks' controls in one full-height vertical column between the storage
 scrollbar and the action rail. Settings stays at the top, followed by each upgrade's installation slot, enable switch
@@ -337,8 +337,7 @@ scrollbar and the action rail. Settings stays at the top, followed by each upgra
 up/down arrows at the bottom (or the wheel over the column) page through overflow upgrades. Empty slots are shown so upgrades can be installed and
 removed with the panel open. A launcher opens that upgrade's native tab (crafting, filters, magnet, feeding, smelting and
 every other registered upgrade) inward over the left of the panel; slots it covers cannot be clicked until it closes, a tab
-taller than the frame scrolls with the wheel, and Escape closes it before the panel. Settings opens Sophisticated's
-settings screen and returns to the tab with the cursor item kept. This is the one place the panel's upgrade and settings controls are described; the older 0.12.x and 0.13.0 notes that
+taller than the frame scrolls with the wheel, and Escape closes it before the panel. Settings opens inside the panel over Sophisticated's real settings menu. Native categories stack vertically in a scrolling dock beside the ghost-slot grid; wheel over either region scrolls it independently. Templates remain below, and Escape or the native return tab goes back to storage with the cursor item kept. Shift-wheel pans unusually wide category controls. This is the one place the panel's upgrade and settings controls are described; the older 0.12.x and 0.13.0 notes that
 omit them are superseded. Native search and sort stay off the panel; the action
 rail (to the right of the dock) sorts and transfers. Tank and battery fluid/energy columns are not drawn on the panel (their tabs
 work).

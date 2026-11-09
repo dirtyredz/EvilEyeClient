@@ -187,6 +187,15 @@ overlay, slot clicks) and owns geometry and presentation:
 - The rail keeps the right edge beside the dock (`setActionArea(area, true)`: no room means no rail, never outside);
   `EquipmentView.reservations()` (dock, open tab) feed `ScreenObstacles`. Native search and sort stay absent.
 
+**Backpack settings (0.15.4).** `EmbeddedBackpackScreens` intercepts only an explicitly requested native
+settings screen whose source panel, connection and contents UUID match `BackpackSettingsTransition`.
+The replacement `PanelBackpackSettingsScreen` holds the same server-opened settings menu. Native
+categories, ghost slots and templates retain their packet handlers; `BackpackSettingsLayout` provides
+independent category/grid viewports and a template footer. The dock stacks tabs with their expanded
+height, moves closed tabs' detached children too, clips drawing/input/tooltips and scrolls overflow.
+Settings ghost slots are classified UPGRADE (direct input only), and the action rail is suppressed.
+Escape/native return uses Sophisticated's packet and Tweaks' existing cursor-preserving return.
+
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)
 with stable slot indices: scrolled-out slots are moved off the panel so they get no hover, drag or gesture. The locked source slot is
 tinted. Geometry is pure `EquipmentStorageLayout`. `PouchOpener.findEnder` picks pouch before bag for the tab icon.

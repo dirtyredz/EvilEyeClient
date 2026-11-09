@@ -1,5 +1,24 @@
 # Upstream contracts
 
+## Embedded backpack settings (0.15.4)
+
+Pinned Backpacks 3.26.20.2244 / Core 1.5.28.2458, inspected locally with javap:
+- `BackpackSettingsScreen(SettingsContainerMenu<?>, Inventory, Component)` is subclassable;
+  its category factory and item-display provider remain native. Escape calls the protected
+  `sendStorageInventoryScreenOpenMessage()`, which sends `BackpackOpenPayload()`.
+- `SettingsContainerMenu.ghostSlots` holds authoritative view-only slot indices; `menu.slots` is
+  not that grid. Retain native `slotClicked`, `findSlot`, `renderInventorySlots` and overlay methods.
+- `IStorageWrapper.getContentsUuid()` supplies transition identity. Replacement also requires
+  the exact source screen/connection and a live pending request.
+- Host-only settings seams: private `SettingsScreen.updateInventoryScrollPanel()V` is skipped;
+  the `render` calls to `StorageSettingsTabControlBase.render(GuiGraphics,int,int,float)` and
+  `TemplatePersistanceControl.render(GuiGraphics,int,int,float)` move after the frame. The call to
+  `StorageSettingsTabControlBase.renderTooltip(Screen,GuiGraphics,int,int)` is gated by the viewport.
+- Accessors: `SettingsScreen.templatePersistanceControl:TemplatePersistanceControl` and
+  `SettingsTabBase.openTabDimension:Dimension`, plus the existing detached-child accessor.
+- Core-only installations use a marker interface with no Backpacks references in settings mixins.
+  Recheck these descriptors in the client transformation audit after either pin changes.
+
 ## CozyUI+ v1.11 slot backgrounds (0.10.1)
 
 Read-only inspection of Stable's resource pack `CozyUI+_v1.11_no-fonts.zip` (not a mod jar), SHA-256

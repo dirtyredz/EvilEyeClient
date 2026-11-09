@@ -1,5 +1,23 @@
 # Decisions
 
+## 2026-11-09 - Client 0.15.4 embeds the real backpack settings menu
+
+Resolves the settings deferral below. `PanelBackpackSettingsScreen` subclasses the pinned native
+`BackpackSettingsScreen`, retaining category factories, ghost-slot click/overlay behavior, templates,
+preview provider and return packet. The settings dock stacks the native tabs vertically; its viewport
+and the ghost grid scroll independently. Templates occupy a bottom band. Upgrade installation
+controls belong to the storage menu and return with it.
+
+Only a dock click from the exact `PanelBackpackScreen` arms replacement: source screen identity,
+connection identity, backpack contents UUID and a 40-tick deadline must match the arriving settings
+menu. Any intervening screen, mismatched menu or logout clears the request. Duplicate clicks are
+ignored while pending. Tweaks' existing `BackpackSettingsReturn` owns the server return and cursor.
+No new payload or Tweaks change is needed. Native settings opened outside the panel stay native.
+
+Scoped Core seams skip native grid scrolling and pre-frame control drawing, and clip category
+tooltips. Protected overrides own geometry and labels. Tradeoff: pinned private API coupling, as
+with the storage host; client transformation and visual acceptance remain in the owner/pipeline gate.
+
 ## 2026-11-09 - Client 0.15.3 full-height vertical Backpack dock
 
 Supersedes the 0.15.0 dock geometry and the earlier bottom-left request in dk-e9886624:

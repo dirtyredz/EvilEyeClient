@@ -218,3 +218,14 @@ Paint one SlotGroup per visible slot, using BackpackControlsLayout.slotCell for 
 Include the slot outline when checking collisions. Keep the column right of the storage scrollbar,
 not merely right of the inventory. The native settings button still opens a separate server menu;
 its ghost slots and settings containers cannot be hosted on the current BackpackContainer.
+
+## Embedded backpack settings (0.15.4)
+
+The settings host must use the arriving SettingsContainerMenu, never a locally fabricated menu.
+Its slots live in `ghostSlots`, not vanilla `menu.slots`; preserve their indices for packets and overlays.
+SettingsScreen initializes controls from its constructor and resets dimensions before resize: measure
+and apply panel geometry in init. Closed tabs have detached hideable children that must also move.
+Native category tooltip methods ignore parent visibility; the host-only tooltip seam enforces the clip.
+Hide individual tabs during out-of-viewport input dispatch, not merely their parent controller.
+Template text inputs extend beyond the template widget's nominal 18-pixel width: reserve the whole
+footer. The settings dock uses native categories; storage upgrade slots are available after returning.
