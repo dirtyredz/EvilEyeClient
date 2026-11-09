@@ -190,7 +190,8 @@ carried Sophisticated Backpack and the Ender Pouch. Tweaks plans and moves every
   filled here.
 - Falls back to EMI's (or JEI's) own fill when Tweaks is older or absent, the server did not negotiate `recipe_fill`,
   the menu is not one of the three grids, or the recipe is not an ordinary shaped/shapeless crafting recipe.
-- Independent of DankRecipeTransfer.
+- Since 0.15.2, a recipe Tweaks previews as 0 batches is left to the original handler (e.g. DankRecipeTransfer's) so Dank
+  fills work; a Dank supply and a backpack/pouch supply are not combined in one fill.
 
 ## Recipe-book button (`inventory/recipebook/`)
 

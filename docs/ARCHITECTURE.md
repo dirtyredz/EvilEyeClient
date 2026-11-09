@@ -317,8 +317,13 @@ preview, which answers -1 unless the open menu is a supported grid on a connecti
 recipe is an ordinary shaped/shapeless one. The handler keeps the original as delegate:
 
 - `getInventory`: the original's stacks plus Tweaks' carried availability (for highlights and EMI's craftable checks).
-- `canCraft`/`craft` for destination `NONE`: Tweaks' preview batches > 0 and nothing pending; `craft` sends exactly one
-  request (`Recipe`, `Amount` = EMI's amount, `Integer.MAX_VALUE` for Shift). Never `StandardRecipeHandler.craft`.
+- `canCraft`/`craft` for destination `NONE`, routed by `RecipeFillRouting.owned` (since 0.15.2): a positive Tweaks preview
+  means Tweaks owns the "+" (`canCraft` needs nothing pending; `craft` sends exactly one request: `Recipe`, `Amount` =
+  EMI's amount, `Integer.MAX_VALUE` for Shift; never `StandardRecipeHandler.craft`). A zero-batch preview with an original
+  handler and nothing pending is delegated to the original (e.g. DankRecipeTransfer's handler, which Tweaks cannot see
+  into), so Dank-only ingredients still fill. A pending request, or no original handler, keeps it with Tweaks. The route is
+  re-read at click time, so one click never sends both protocols. Limitation: a Dank supply and a backpack/pouch supply
+  are not combined in one fill.
 - `CURSOR`/`INVENTORY` destinations go to the original handler with its own inventory.
 
 `inventory/recipefill/RecipeFillRequestState` (pure) holds the one pending request per menu and connection, cleared by the

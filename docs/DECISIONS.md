@@ -1,5 +1,15 @@
 # Decisions
 
+## 2026-11-08 - Client 0.15.2 recipe fill: empty Tweaks preview is delegated to the original handler
+
+Amends the 0.14.0 entry below ("Tweaks owns the transfer", "never falls back").
+- **Routing (`RecipeFillRouting.owned`).** A positive Tweaks preview: Tweaks owns the "+". A zero-batch preview with an
+  original handler and nothing pending: delegated to the original (e.g. DankRecipeTransfer's handler). A pending request,
+  or no original handler: Tweaks. The route is re-checked at click time and one click never sends both protocols.
+- **Why.** Tweaks cannot see Dank storage, so it previews 0 batches for Dank-only ingredients and the "+" did nothing.
+- **Limitation.** A Dank supply and a backpack/pouch supply are not combined in one fill. Rejected: sending both
+  protocols (double transfer risk).
+
 ## 2026-11-07 - Client 0.15.0 Backpack tab upgrade dock: a real StorageScreenBase host
 
 Supersedes the 0.12.1/0.13.0 decisions only for upgrade slots, upgrade tabs and settings; native search and sort stay off
