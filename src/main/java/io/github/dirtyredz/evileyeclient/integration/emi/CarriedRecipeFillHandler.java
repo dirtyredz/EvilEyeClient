@@ -23,8 +23,8 @@ import java.util.List;
 /**
  * EMI's fill for a recipe Evil Eye Tweaks owns on the open crafting menu: ingredients may also come from the carried
  * backpack and Ender Pouch. The "+" (destination {@code NONE}) sends exactly one request to Tweaks, which plans and
- * moves everything on the server; EMI's own client fill never runs for it. Crafting straight to the cursor or inventory
- * keeps the original handler. Installed by {@code EmiRecipeFillerMixin} in place of the handler EMI selected (its own or
+ * moves everything on the server. Exactly one protocol runs per click: an emptied preview is handed to the original
+ * handler at click time. Crafting straight to the cursor or inventory keeps the original handler. Installed by {@code EmiRecipeFillerMixin} in place of the handler EMI selected (its own or
  * the JEI bridge's), so plugin registration order does not matter. Never extends {@code StandardRecipeHandler}: its
  * {@code craft} would move items itself.
  */

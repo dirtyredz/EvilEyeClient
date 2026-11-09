@@ -203,3 +203,10 @@ If both a settings save and its rollback fail, the editor rereads and validates 
   against pinned EMI 1.1.24 / JEI 19.70.0.464 and in game.
 - **build-host syncs from a mapped directory.** A worktree under `.worktrees/EvilEyeClient/<branch>` is not a mapped root; sync the
   branch by ref from the main checkout.
+
+## Load-bearing for DankRecipeTransfer
+
+DankRecipeTransfer (separate mod, no compile dependency) recognises our EMI handler by the string
+`io.github.dirtyredz.evileyeclient.integration.emi.EquipmentEmiPlugin$Handler` (its `EquipmentEmiCompatibility`). Renaming,
+moving or un-nesting that class silently breaks Dank fills; change DankRecipeTransfer in the same step.
+`DankRecipeTransferContractTest` guards the name.
