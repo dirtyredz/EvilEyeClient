@@ -50,7 +50,12 @@ public final class CarriedRecipeFillHandler<T extends AbstractContainerMenu> imp
             return selected;
         }
         int batches = RecipeFillTweaksBridge.batches(id);
-        if (!RecipeFillRouting.owned(batches)) {
+        boolean pending = RecipeFillTweaksBridge.pending();
+        if (RecipeFillRouting.delegatedEmpty(batches, pending, selected != null)) {
+            RecipeFillDiagnostics.verdict(menu, menu.containerId, id.toString(), "delegated to " + original + " (Tweaks supports it but has 0 batches)");
+            return selected;
+        }
+        if (batches < 0) {
             RecipeFillDiagnostics.verdict(menu, menu.containerId, id.toString(), "kept " + original + " (Tweaks does not own it, preview " + batches + ")");
             return selected;
         }
@@ -85,7 +90,12 @@ public final class CarriedRecipeFillHandler<T extends AbstractContainerMenu> imp
         if (RecipeFillRouting.delegates(context.getDestination() == EmiCraftContext.Destination.NONE)) {
             return original != null && original.canCraft(recipe, originalContext(context));
         }
-        return RecipeFillRouting.canFill(RecipeFillTweaksBridge.batches(recipeId), RecipeFillTweaksBridge.pending());
+        int batches = RecipeFillTweaksBridge.batches(recipeId);
+        boolean pending = RecipeFillTweaksBridge.pending();
+        if (!RecipeFillRouting.owned(batches, pending, original != null)) {
+            return original != null && original.canCraft(recipe, originalContext(context));
+        }
+        return RecipeFillRouting.canFill(batches, pending);
     }
 
     @Override
@@ -93,7 +103,11 @@ public final class CarriedRecipeFillHandler<T extends AbstractContainerMenu> imp
         if (RecipeFillRouting.delegates(context.getDestination() == EmiCraftContext.Destination.NONE)) {
             return original != null && original.craft(recipe, originalContext(context));
         }
-        // Exactly one request; a pending or refused send never falls through to another transfer path.
+        // Route re-read at click time: a stale positive preview that is now empty goes to the original handler instead.
+        // Exactly one protocol per click; a pending or refused send never falls through to another transfer path.
+        if (!RecipeFillRouting.owned(RecipeFillTweaksBridge.batches(recipeId), RecipeFillTweaksBridge.pending(), original != null)) {
+            return original != null && original.craft(recipe, originalContext(context));
+        }
         return RecipeFillTweaksBridge.send(recipeId, Math.max(1, context.getAmount()));
     }
 

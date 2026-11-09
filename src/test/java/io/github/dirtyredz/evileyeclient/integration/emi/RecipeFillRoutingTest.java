@@ -22,10 +22,27 @@ class RecipeFillRoutingTest {
     }
 
     @Test
-    void ownershipFollowsTheTweaksPreviewNotTheToken() {
-        assertFalse(RecipeFillRouting.owned(-1), "no negotiation, unsupported menu or recipe: native handler");
-        assertTrue(RecipeFillRouting.owned(0), "owned even when nothing can be filled: never falls back");
-        assertTrue(RecipeFillRouting.owned(5));
+    void positivePreviewIsTweaksAndUnsupportedIsNative() {
+        assertFalse(RecipeFillRouting.owned(-1, false, true), "no negotiation, unsupported menu or recipe: native handler");
+        assertFalse(RecipeFillRouting.owned(-1, true, true));
+        assertTrue(RecipeFillRouting.owned(5, false, true));
+        assertTrue(RecipeFillRouting.owned(1, true, true), "pending positive stays Tweaks");
+    }
+
+    @Test
+    void zeroBatchPreviewWithDankHandlerStaysWithTheOriginal() {
+        assertFalse(RecipeFillRouting.owned(0, false, true), "Dank-only ingredients: Tweaks cannot see them, Dank's handler fills");
+        assertTrue(RecipeFillRouting.delegatedEmpty(0, false, true));
+        assertFalse(RecipeFillRouting.delegatedEmpty(3, false, true));
+        assertFalse(RecipeFillRouting.delegatedEmpty(-1, false, true));
+    }
+
+    @Test
+    void zeroBatchWhilePendingOrWithoutOriginalStaysTweaks() {
+        assertTrue(RecipeFillRouting.owned(0, true, true), "a refreshed empty preview must not start a second transfer");
+        assertTrue(RecipeFillRouting.owned(0, false, false), "nothing to delegate to: Tweaks shows the missing tooltip");
+        assertFalse(RecipeFillRouting.delegatedEmpty(0, true, true));
+        assertFalse(RecipeFillRouting.delegatedEmpty(0, false, false));
     }
 
     @Test
