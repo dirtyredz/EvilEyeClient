@@ -330,7 +330,7 @@ are unchanged.
 Needs Evil Eye Tweaks 0.12.0 on both sides. The equipment panel's strip gains a Backpack tab and an Ender tab (icons are the real backpack and Ender Pouch/Bag). The Backpack tab shows the backpack's storage in the same panel grid as the Ender tab (since 0.12.1; the upgrade and settings controls this omitted are superseded by 0.15.0 below). The Ender tab shows the Pouch (else the Bag) as a 9-column grid that grows then scrolls with the wheel; the source slot in your inventory is tinted and locked. Switching tabs keeps the item on your cursor. In survival, **E opens the panel** (and closes it, or any open container, as in vanilla); Esc closes it; the Curios key opens the same panel; creative keeps its own screen. Fallbacks: with older Tweaks or without the storage mods, the panel behaves as 0.11.x (storage squares on its strip, native screens), and if the panel does not open within half a second E opens the vanilla inventory.
 
 ## Backpack upgrades and settings on the panel (0.15.4)
-
+The Backpack tab shows Sophisticated Backpacks' controls in one full-height vertical column between the storage
 scrollbar and the action rail. Settings stays at the top, followed by each upgrade's installation slot, enable switch
 scrollbar and the action rail. Settings stays at the top, followed by one contiguous block of every upgrade installation slot on the page (empty slots included); an enable switch (when supported) and a launcher form a narrow strip attached beside each slot row. Taller panels fit more upgrades;
 up/down arrows at the bottom (or the wheel over the column) page through overflow upgrades. Empty slots are shown so upgrades can be installed and
