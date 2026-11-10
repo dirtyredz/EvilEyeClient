@@ -199,6 +199,13 @@ height, moves closed tabs' detached children too, clips drawing/input/tooltips a
 Settings ghost slots are classified UPGRADE (direct input only), and the action rail is suppressed.
 Escape/native return uses Sophisticated's packet and Tweaks' existing cursor-preserving return.
 
+**Settings return (0.15.7).** Leaving panel settings sends Sophisticated's open-backpack request, which makes the server
+open a native `BackpackContainer` (the client builds a native `BackpackScreen`) before Tweaks reopens the embedded menu. `PanelBackpackSettingsScreen` records the exit
+(`EmbeddedBackpackScreens.settingsLeaving`), and `EmbeddedBackpackScreens` swaps that one native `BackpackScreen` for a
+`PanelBackpackScreen` over the native menu in `ScreenEvent.Opening`. The swap is guarded separately by the same
+`BackpackSettingsTransition` check: same connection and contents UUID, within 40 ticks, once per exit. So no native frame
+draws, and Tweaks' embedded menu replaces the stand-in when it arrives.
+
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)
 with stable slot indices: scrolled-out slots are moved off the panel so they get no hover, drag or gesture. The locked source slot is
 tinted. Geometry is pure `EquipmentStorageLayout`. `PouchOpener.findEnder` picks pouch before bag for the tab icon.
