@@ -24,6 +24,8 @@ final class SettingsDockViewport {
     private static final int TAB_INSET = 4;
     private static final int SCROLL_STEP = 18;
     private static final int DEFAULT_TAB_WIDTH = 100;
+    /** More than the 11 deep {@code SettingsTabControl} draws closed tabs at, so they land in front of the panel frame. */
+    private static final float FRAME_CLEARANCE = 12.0F;
 
     private final TabControllerViewport viewport = new TabControllerViewport();
     private Rect bounds;
@@ -91,7 +93,12 @@ final class SettingsDockViewport {
         boolean inside = viewport.inClip(mouseX, mouseY);
         viewport.renderClipped(g, () -> {
             tabs.forEach(tab -> tab.setVisible(true));
+            // Sophisticated draws closed tabs 11 deep so the native screen's frame covers their inner edge; the panel
+            // paints this after its own frame, where that depth hid every category behind it.
+            g.pose().pushPose();
+            g.pose().translate(0.0F, 0.0F, FRAME_CLEARANCE);
             control.render(g, inside ? mouseX : -10000, inside ? mouseY : -10000, partialTick);
+            g.pose().popPose();
             tabs.forEach(tab -> tab.setVisible(inside));
         });
         if (contentHeight > bounds.height()) {

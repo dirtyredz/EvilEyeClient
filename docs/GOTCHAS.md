@@ -213,9 +213,10 @@ moving or un-nesting that class silently breaks Dank fills; change DankRecipeTra
 
 ## Vertical Backpack dock (0.15.3)
 
-The dock is not a contiguous slot grid: switches and launchers sit between installation slots.
-Paint one SlotGroup per visible slot, using layout/backpack/BackpackControlsLayout.slotCell for painting and placement.
-Include the slot outline when checking collisions. Keep the column right of the storage scrollbar,
+The dock is one contiguous 18 px slot column (0.15.6; 0.15.3-0.15.5 stacked slot, switch and launcher per upgrade, 60 px apart,
+which scattered the slots). Each slot's enable switch (6x12) and tab launcher (6x6 chevron) are a strip attached to the slot's right edge.
+Paint `BackpackControlsLayout.slotBlock(page)` as one SlotGroup; the strip overlaps the outline's last pixel on purpose (the action rail at x 314 needs the dock to end by 310).
+Sophisticated's settings glyph (UV 16,96) is dark grey: it needs a light button face (0.15.5 drew it on the dark one and it vanished). Keep the column right of the storage scrollbar,
 not merely right of the inventory. The native settings button still opens a separate server menu;
 its ghost slots and settings containers cannot be hosted on the current BackpackContainer.
 
@@ -229,5 +230,8 @@ Native category tooltip methods ignore parent visibility; the host-only tooltip 
 Hide individual tabs during out-of-viewport input dispatch, not merely their parent controller.
 Template text inputs extend beyond the template widget's nominal 18-pixel width: reserve the whole
 footer. The settings dock uses native categories; storage upgrade slots are available after returning.
+`SettingsContainerMenu` has no player slots, so the settings view never shows the inventory or hotbar (native does not either).
+`SettingsTabControl` draws closed tabs at z -11 (behind the native frame); painted after our frame they vanished until lifted (0.15.6: +12 in `SettingsDockViewport.render`).
+`BackpackSettingsLayout` height follows `EquipmentStorageLayout.verticalMargin` like the storage tabs (0.15.6; it kept 4 px in 0.15.4-0.15.5).
 
 - Storage panel height: it is centred by vanilla, so the bottom margin equals the top one. Anything that adds height must go through `EquipmentStorageLayout.verticalMargin`, or the hotbar row slides under the HUD hotbar and EMI's bottom bar (0.15.5).

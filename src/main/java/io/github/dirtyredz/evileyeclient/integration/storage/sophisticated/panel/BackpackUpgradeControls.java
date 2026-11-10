@@ -34,12 +34,13 @@ import java.util.function.Consumer;
 /**
  * The Backpack tab's dock widgets and the native controls placed in it: the settings button (Sophisticated's own
  * {@code openSettings}, whose round trip Tweaks turns back into this tab), one launcher per upgrade slot whose upgrade
- * has a tab (it clicks the native tab's icon, so opening, closing, the open-tab id and the one-open-tab rule stay
+ * has a tab (a small chevron under its enable switch; it clicks the native tab's icon, so opening, closing, the open-tab id and the one-open-tab rule stay
  * Sophisticated's), the page arrows, and Sophisticated's own enable switches moved into each vertical group. The registered tabs
  * are looked up through their containers, so any upgrade with a tab gets a launcher, not a fixed list.
  */
 final class BackpackUpgradeControls {
     private static final int OFF_PANEL = -10000;
+    private static final int SETTINGS_FACE = 0xffc6c6c6;
     /** Where {@code StorageScreenBase.addUpgradeSwitches} puts switch {@code slot}: x = left - 22, y = top + 8 + 16 * slot. */
     private static final int NATIVE_SWITCH_X = -22;
     private static final int NATIVE_SWITCH_TOP = 8;
@@ -75,13 +76,13 @@ final class BackpackUpgradeControls {
         page = dock.clampPage(page);
         launchers.clear();
         switchSlots.clear();
-        settings = new DockButton(theme, (g, b) -> g.blit(GuiHelper.ICONS, b.getX() + 1, b.getY() + 1, 16, 96, 16, 16, 256, 256),
+        settings = new DockButton(theme, BackpackUpgradeControls::settingsIcon,
                 () -> Component.translatable("evileye_client.backpack.settings"), () -> false,
                 () -> EmbeddedBackpackScreens.openSettings(menu));
         add.accept(settings);
         for (int i = 0; i < dock.upgradeSlots(); i++) {
             int slot = i;
-            DockButton launcher = new DockButton(theme, (g, b) -> g.renderItem(upgrade(slot), b.getX() + 1, b.getY() + 1),
+            DockButton launcher = new DockButton(theme, BackpackUpgradeControls::chevron,
                     () -> launcherLabel(slot), () -> tabs.get(slot) != null && tabs.get(slot) == openTab, () -> toggle(slot));
             launchers.add(launcher);
             add.accept(launcher);
@@ -206,6 +207,24 @@ final class BackpackUpgradeControls {
 
     private Component pageLabel() {
         return Component.translatable("evileye_client.backpack.upgrade.page", page + 1, dock == null ? 1 : dock.pages());
+    }
+
+    /**
+     * Sophisticated's settings glyph is dark grey and meant for its light button face; on the panel's dark button it
+     * vanished, so it is drawn on a light face of its own.
+     */
+    private static void settingsIcon(GuiGraphics g, DockButton button) {
+        g.fill(button.getX() + 1, button.getY() + 1, button.getX() + button.getWidth() - 1, button.getY() + button.getHeight() - 1,
+                SETTINGS_FACE);
+        g.blit(GuiHelper.ICONS, button.getX() + 1, button.getY() + 1, 16, 96, 16, 16, 256, 256);
+    }
+
+    /** A small right-pointing chevron on the 6 x 6 launcher: the slot's upgrade tab opens from it. */
+    private static void chevron(GuiGraphics g, DockButton button) {
+        int x = button.getX() + 2, y = button.getY() + 1;
+        g.fill(x, y, x + 1, y + 1, 0xffffffff);
+        g.fill(x + 1, y + 1, x + 2, y + 2, 0xffffffff);
+        g.fill(x, y + 2, x + 1, y + 3, 0xffffffff);
     }
 
     private static void arrow(GuiGraphics g, DockButton button, String text) {

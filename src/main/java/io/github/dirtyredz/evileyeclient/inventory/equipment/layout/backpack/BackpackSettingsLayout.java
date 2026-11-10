@@ -1,12 +1,18 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
 
-/** Independent scrolling regions for native settings categories and authoritative ghost slots. Pure. */
+/**
+ * Independent scrolling regions for native settings categories and authoritative ghost slots. Pure. The panel is as tall
+ * as the storage tabs' (the screen less {@link EquipmentStorageLayout#verticalMargin}), so it never reaches the HUD hotbar or
+ * the recipe viewer's bottom bar. The settings menu has no player slots, so no inventory or hotbar is shown here.
+ */
 public record BackpackSettingsLayout(int width, int height, int dockWidth, int capacity) {
     public static BackpackSettingsLayout of(int screenWidth, int screenHeight, int tabWidth, int capacity) {
         int width = Math.max(340, Math.min(screenWidth - 8, Math.max(340, tabWidth + 184)));
-        return new BackpackSettingsLayout(width, Math.max(236, screenHeight - 8),
+        int height = Math.max(EquipmentStorageLayout.MIN_HEIGHT, screenHeight - 2 * EquipmentStorageLayout.verticalMargin(screenHeight));
+        return new BackpackSettingsLayout(width, height,
                 Math.clamp(tabWidth + 8, 100, width - 44), Math.max(0, capacity));
     }
 

@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-09 - Client 0.15.6 contiguous Backpack dock and visible settings
+
+The dock shows the settings button, then all upgrade slots as one column with switch and launcher beside each slot. The launcher shrank from an 18 px button to a 6x6 chevron because the panel has only 25 px between the scrollbar and the action rail. The settings screen keeps the storage tabs' vertical margin and draws its category tabs in front of the frame. **Rejected:** widening the panel (shared 340 px width, 363 px screens), a launcher column (no room beside the rail), showing the inventory in settings (the menu has no player slots).
+
 ## 2026-11-09 - Client 0.15.5 clamps the storage panel above the HUD hotbar
 
 `EquipmentStorageLayout` sized the panel to the screen less 4 px, centred, so on tall windows its hotbar row sat under the vanilla hotbar and EMI's bottom bar. The height now leaves `VERTICAL_MARGIN` (28 GUI px) above and below (symmetric because vanilla centres the screen); extra rows scroll. Below the point where the 236 px minimum panel needs the room the margin shrinks to as little as 4 px. Rejected: moving `topPos` up to dodge only the bottom (fights the vanilla/Sophisticated centring and hides the tab strip).

@@ -1,35 +1,53 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 import java.util.List;
 
-/** Pure full-height Backpack dock geometry; widgets, slots, painting and input share these rectangles. */
+/**
+ * Pure full-height Backpack dock geometry; widgets, slots, painting and input share these rectangles. Top to bottom: the
+ * settings button, then every upgrade installation slot of the page as one contiguous 18 px column (the same pitch as the
+ * storage grid, empty slots included). Each slot's enable switch and tab launcher are a 6 px strip attached to the
+ * slot's right edge, on the slot's own row (the switch on top, the launcher below it), so a row never grows taller than
+ * its slot. The page arrows sit at the bottom, and only when the slots overflow one page.
+ */
 public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
     public static final int SIZE = 18;
-    /** Clear of the storage scrollbar (ends at 284), including the slot's one-pixel outline. */
-    public static final int X = 289;
+    /**
+     * The slot column's x. The column's outline starts one pixel left of it, clear of the storage scrollbar (ends at 284);
+     * the strip ends {@value #STRIP_RIGHT} pixels right of it, early enough that the action rail (x 314) keeps its place.
+     */
+    public static final int X = 286;
     public static final int SWITCH_WIDTH = 6;
     public static final int SWITCH_HEIGHT = 12;
     public static final int TAB_EDGE = 3;
+    /** From {@link #X}: the right end of the switch and launcher strip. */
+    public static final int STRIP_RIGHT = SIZE + SWITCH_WIDTH;
     private static final int GAP = 4;
     private static final int MARGIN = PanelActionLayout.MARGIN;
     private static final int TOP = EquipmentTab.FRAME_TOP + GAP;
-    private static final int UPGRADE_HEIGHT = SIZE + GAP + SWITCH_HEIGHT + GAP + SIZE + GAP;
     private static final int PAGER_HEIGHT = SIZE * 2 + GAP;
 
     public Rect settings() {
         return new Rect(X, TOP, SIZE, SIZE);
     }
 
-    /** Reserve the pager before counting groups so adding the first overflow slot cannot cause an overlap. */
+    /** Where the contiguous slot column starts: below the settings button. */
+    private int slotsTop() {
+        return settings().bottom() + GAP;
+    }
+
+    /**
+     * Slots per page. When every slot fits one page the pager is not reserved; otherwise the pager is reserved before
+     * counting rows so adding the first overflow slot cannot cause an overlap.
+     */
     public int rows() {
-        return Math.max(1, (height - MARGIN - TOP - SIZE - GAP - PAGER_HEIGHT - GAP) / UPGRADE_HEIGHT);
+        int room = height - MARGIN - slotsTop();
+        int all = Math.max(1, room / SIZE);
+        return upgradeSlots <= all ? all : Math.max(1, (room - PAGER_HEIGHT - GAP) / SIZE);
     }
 
     public int pages() {
@@ -46,7 +64,12 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
     }
 
     private int rowY(int row) {
-        return settings().bottom() + GAP + row * UPGRADE_HEIGHT;
+        return slotsTop() + row * SIZE;
+    }
+
+    /** How many slots {@code page} shows. */
+    public int visibleSlots(int page) {
+        return Math.clamp(upgradeSlots - clampPage(page) * rows(), 0, rows());
     }
 
     public Rect slotCell(int slot, int page) {
@@ -54,15 +77,22 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
         return row < 0 ? null : new Rect(X, rowY(row), SIZE, SIZE);
     }
 
-    public Rect toggle(int slot, int page) {
-        int row = row(slot, page);
-        return row < 0 ? null : new Rect(X + (SIZE - SWITCH_WIDTH) / 2,
-                rowY(row) + SIZE + GAP, SWITCH_WIDTH, SWITCH_HEIGHT);
+    /** The page's slots as one painted block (null when the page shows none): contiguous cells, one outline. */
+    public SlotGroup slotBlock(int page) {
+        int count = visibleSlots(page);
+        return count == 0 ? null : new SlotGroup(X, slotsTop(), 1, count, 0);
     }
 
+    /** The slot's enable switch: a small tab on the slot's right edge, top of its row. */
+    public Rect toggle(int slot, int page) {
+        int row = row(slot, page);
+        return row < 0 ? null : new Rect(X + SIZE, rowY(row), SWITCH_WIDTH, SWITCH_HEIGHT);
+    }
+
+    /** The slot's upgrade-tab launcher: the rest of the strip below its switch. */
     public Rect launcher(int slot, int page) {
         int row = row(slot, page);
-        return row < 0 ? null : new Rect(X, rowY(row) + SIZE + GAP + SWITCH_HEIGHT + GAP, SIZE, SIZE);
+        return row < 0 ? null : new Rect(X + SIZE, rowY(row) + SWITCH_HEIGHT, SWITCH_WIDTH, SIZE - SWITCH_HEIGHT);
     }
 
     public Rect previous() {
@@ -73,9 +103,9 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
         return pages() > 1 ? new Rect(X, height - MARGIN - SIZE, SIZE, SIZE) : null;
     }
 
-    /** Full frame height, including the slot outlines; the wheel pages anywhere in this column. */
+    /** Full frame height, including the slot outlines and the strip; the wheel pages anywhere in this column. */
     public Rect dock() {
-        return new Rect(X - 1, TOP, SIZE + 2, height - MARGIN - TOP);
+        return new Rect(X - 1, TOP, STRIP_RIGHT + 1, height - MARGIN - TOP);
     }
 
     public List<Rect> reserved() {
