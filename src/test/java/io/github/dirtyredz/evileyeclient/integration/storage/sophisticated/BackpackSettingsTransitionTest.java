@@ -38,4 +38,19 @@ class BackpackSettingsTransitionTest {
         assertTrue(state.begin(source, connection, backpack, 91), "timeout allows retry");
         assertTrue(state.consume(source, connection, backpack, 92));
     }
+
+    /** Settings -> back: the native stand-in menu opens a tick or two after the request and is swapped for the panel once. */
+    @Test void settingsReturnSwapsTheNativeOpeningOnceWithinTheWindow() {
+        Object key = new Object(), connection = new Object();
+        UUID backpack = UUID.randomUUID();
+        var state = new BackpackSettingsTransition();
+        assertFalse(state.consume(key, connection, backpack, 0), "a native opening with no settings exit is left alone");
+        assertTrue(state.begin(key, connection, backpack, 100));
+        assertTrue(state.consume(key, connection, backpack, 102), "the native screen is replaced before it renders");
+        assertFalse(state.consume(key, connection, backpack, 103), "a later native opening is not touched");
+        state.begin(key, connection, backpack, 200);
+        assertFalse(state.consume(key, connection, UUID.randomUUID(), 201), "another backpack's native screen is not touched");
+        state.begin(key, connection, backpack, 300);
+        assertFalse(state.consume(key, connection, backpack, 341), "a stale request expires");
+    }
 }

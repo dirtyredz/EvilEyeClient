@@ -235,3 +235,12 @@ footer. The settings dock uses native categories; storage upgrade slots are avai
 `BackpackSettingsLayout` height follows `EquipmentStorageLayout.verticalMargin` like the storage tabs (0.15.6; it kept 4 px in 0.15.4-0.15.5).
 
 - Storage panel height: it is centred by vanilla, so the bottom margin equals the top one. Anything that adds height must go through `EquipmentStorageLayout.verticalMargin`, or the hotbar row slides under the HUD hotbar and EMI's bottom bar (0.15.5).
+
+## Settings back flash (0.15.7)
+
+Back/Escape on the panel's settings screen sends Sophisticated's `BackpackOpenPayload`; the server opens a plain native
+`BackpackContainer` and Evil Eye Tweaks (`BackpackSettingsReturn`) swaps in the embedded menu in a server task, so the
+client first builds a native `BackpackScreen`. `EmbeddedBackpackScreens.opening` replaces that screen with a
+`PanelBackpackScreen` over the native menu, only within 40 ticks of the settings screen's own exit request
+(`settingsLeaving`); the embedded menu's arrival then swaps in the final screen. Do not rely on `mc.screen` there:
+the server's container-close packet has already cleared it.

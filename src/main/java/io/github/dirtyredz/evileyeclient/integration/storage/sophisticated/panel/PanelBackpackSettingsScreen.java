@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel;
 
+import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.EmbeddedBackpackScreens;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.SettingsScreenAccess;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackSettingsLayout;
@@ -138,6 +139,7 @@ public final class PanelBackpackSettingsScreen extends BackpackSettingsScreen
     @Override protected void sendStorageInventoryScreenOpenMessage() {
         if (!returning) {
             returning = true;
+            EmbeddedBackpackScreens.settingsLeaving(menu.getStorageWrapper().getContentsUuid().orElse(null));
             super.sendStorageInventoryScreenOpenMessage();
         }
     }
