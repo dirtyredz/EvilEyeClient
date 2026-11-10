@@ -1,5 +1,6 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated;
 
+import io.github.dirtyredz.evileyeclient.integration.storage.StorageScreens;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SettingsReturnPolicy.Origin;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SettingsReturnPolicy.Verdict;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel.PanelBackpackScreen;
@@ -18,9 +19,10 @@ import java.util.UUID;
  * Settings -> back: replaces the native {@link BackpackScreen} that opens between the settings screen and Evil Eye
  * Tweaks' embedded menu with the panel's Backpack screen over the same native menu, so no native frame draws. The
  * decision is {@link SettingsReturnPolicy}; this class reads the screens, applies it and writes one INFO line per
- * decision (prefix {@value #TAG}). It keeps no timer and no per-tick work: the settings screen being the current screen
- * when the native one opens is the whole signal, whichever control (Escape, the Back tab, the open-backpack key) sent
- * the request. Loader-gated: touched only through {@link EmbeddedBackpackScreens}.
+ * decision (prefix {@value #TAG}). It does no per-tick work: the settings screen being the current screen when the
+ * native one opens is the whole signal, whichever control (Escape, the Back tab, the open-backpack key) sent the
+ * request. Its only time state is a diagnostic closed-screen window ({@link SettingsReturnPolicy#WINDOW_TICKS}) that
+ * reports, never swaps. Loader-gated: touched only through {@link EmbeddedBackpackScreens}.
  */
 public final class SettingsReturnSwap {
     static final String TAG = "[EvilEye/settings-return]";
@@ -62,7 +64,7 @@ public final class SettingsReturnSwap {
         PanelBackpackSettingsScreen settings = current instanceof PanelBackpackSettingsScreen s ? s : null;
         Origin origin = settings != null ? Origin.CURRENT_SCREEN : window ? Origin.CLOSED_EARLIER : Origin.NONE;
         if (origin == Origin.NONE) return next;
-        if (!isSophisticated(next)) {
+        if (!StorageScreens.isSophisticated(next.getClass())) {
             LOGGER.info("{} opening screen={}{} current={}: ignored, not a Sophisticated screen", TAG, name(next), menuSuffix(next), name(current));
             return next;
         }
@@ -103,12 +105,6 @@ public final class SettingsReturnSwap {
         standInClosed = false;
         swappedFrom = null;
         closedSettings = null;
-    }
-
-    private static boolean isSophisticated(Screen screen) {
-        if (screen instanceof AbstractContainerScreen<?> container
-                && container.getMenu().getClass().getName().startsWith("net.p3pp3rf1y.")) return true;
-        return screen.getClass().getName().startsWith("net.p3pp3rf1y.");
     }
 
     private static String name(Screen screen) {

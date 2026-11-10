@@ -250,7 +250,10 @@ client first builds a native `BackpackScreen`. Facts that bit, from the decompil
   posts `ScreenEvent.Opening(current=settings, new=native)` and calls `settings.removed()` only afterwards. The 0.15.7 note
   that the close packet had already cleared it was wrong. `SettingsReturnSwap` therefore swaps when `event.getCurrentScreen()`
   is the panel settings screen and the new screen is a native `BackpackScreen` over an exact `BackpackContainer` with the same
-  contents UUID (`SettingsReturnPolicy`); no timer, no armed state.
+  contents UUID (`SettingsReturnPolicy`); no armed state. The only time state is diagnostic: `SettingsReturnSwap` records the tick the
+  settings screen closed without a swap and, for `SettingsReturnPolicy.WINDOW_TICKS` (40) afterwards, reports a Sophisticated
+  opening as `CLOSED_EARLIER` (logged, never swapped); the policy owns the constant, the swap owns the closed-screen state.
+  Whether a screen is Sophisticated comes from `StorageScreens.isSophisticated` (class and superclasses), not a local check.
 - The stand-in `PanelBackpackScreen` is replaced when the embedded menu arrives (a different menu from Tweaks' screen factory).
 - If a future Sophisticated sends the close first, the settings screen is closed before the opening: the log then says
   `origin=CLOSED_EARLIER ... rejected` (reported, not swapped).
