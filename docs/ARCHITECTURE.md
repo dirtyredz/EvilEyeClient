@@ -185,7 +185,7 @@ overlay, slot clicks) and owns geometry and presentation:
 - Scoped seams (`integration/storage/sophisticated/mixin/`, gated by `SophisticatedMixinGate`) act only on
   `BackpackPanelHost`.
 - The rail keeps the right edge beside the dock (`setActionArea(area, true)`: no room means no rail, never outside);
-  `EquipmentView.reservations()` (dock, open tab) feed `ScreenObstacles`. Native search and sort stay absent.
+  `EquipmentView.reservations()` (dock, the separately placed settings button (0.15.9), open tab) feed `ScreenObstacles`. Native search and sort stay absent.
 
 **Backpack settings (0.15.4).** `EmbeddedBackpackScreens` intercepts only an explicitly requested native
 settings screen whose source panel, connection and contents UUID match `BackpackSettingsTransition`.
