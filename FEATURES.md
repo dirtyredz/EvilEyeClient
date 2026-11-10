@@ -331,9 +331,8 @@ Needs Evil Eye Tweaks 0.12.0 on both sides. The equipment panel's strip gains a 
 
 ## Backpack upgrades and settings on the panel (0.15.4)
 
-The Backpack tab shows Sophisticated Backpacks' controls in one full-height vertical column between the storage
 scrollbar and the action rail. Settings stays at the top, followed by each upgrade's installation slot, enable switch
-(when supported) and launcher, stacked vertically with clearance around slot frames. Taller panels fit more upgrades;
+scrollbar and the action rail. Settings stays at the top, followed by one contiguous block of every upgrade installation slot on the page (empty slots included); an enable switch (when supported) and a launcher form a narrow strip attached beside each slot row. Taller panels fit more upgrades;
 up/down arrows at the bottom (or the wheel over the column) page through overflow upgrades. Empty slots are shown so upgrades can be installed and
 removed with the panel open. A launcher opens that upgrade's native tab (crafting, filters, magnet, feeding, smelting and
 every other registered upgrade) inward over the left of the panel; slots it covers cannot be clicked until it closes, a tab

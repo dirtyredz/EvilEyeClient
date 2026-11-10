@@ -4,7 +4,6 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLay
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 import java.util.List;
 
 /**
@@ -77,10 +76,10 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
         return row < 0 ? null : new Rect(X, rowY(row), SIZE, SIZE);
     }
 
-    /** The page's slots as one painted block (null when the page shows none): contiguous cells, one outline. */
-    public SlotGroup slotBlock(int page) {
+    /** Bounds of the page's contiguous slot block (null when the page shows none): one cell wide, {@link #SIZE} per slot. */
+    public Rect slotBlock(int page) {
         int count = visibleSlots(page);
-        return count == 0 ? null : new SlotGroup(X, slotsTop(), 1, count, 0);
+        return count == 0 ? null : new Rect(X, slotsTop(), SIZE, count * SIZE);
     }
 
     /** The slot's enable switch: a small tab on the slot's right edge, top of its row. */

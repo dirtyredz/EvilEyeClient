@@ -3,7 +3,6 @@ package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
-import io.github.dirtyredz.evileyeclient.inventory.equipment.slotgrid.SlotGroup;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -69,7 +68,7 @@ class BackpackVerticalDockTest {
                 BackpackControlsLayout dock = new BackpackControlsLayout(340, height, count);
                 for (int page = 0; page < dock.pages(); page++) {
                     Rect settings = dock.settings();
-                    SlotGroup block = dock.slotBlock(page);
+                    Rect block = dock.slotBlock(page);
                     int shown = dock.visibleSlots(page);
                     if (shown == 0) {
                         assertNull(block);
@@ -90,8 +89,8 @@ class BackpackVerticalDockTest {
                         previous = cell;
                     }
                     assertEquals(shown, cells);
-                    assertEquals(1, block.columns());
-                    assertEquals(shown, block.rows(), "one block paints every cell, empty ones too");
+                    assertEquals(BackpackControlsLayout.SIZE, block.width());
+                    assertEquals(shown * BackpackControlsLayout.SIZE, block.height(), "one block covers every cell, empty ones too");
                     assertEquals(dock.slotCell(page * dock.rows(), page).y(), block.y());
                     if (dock.previous() != null) {
                         assertTrue(previous.bottom() < dock.previous().y(), "slots stay clear of the pager");
