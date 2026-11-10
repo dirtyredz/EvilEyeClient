@@ -22,3 +22,9 @@ Push review 2026-11-10 (abstraction-lens, Sol) on Client 0.15.9, P2:
 Why: a change to the storage geometry has to update two separate calculations.
 
 Direction: derive the dock X from `EquipmentStorageLayout`'s content or scrollbar edge, and keep only `SCROLLBAR_GAP` as policy.
+
+## Notes
+
+### 2026-11-10T16:47:17.110Z · open · agent
+
+Sign-off addition (Opus, 0.15.9): `STAGE_RIGHT = 282` (BackpackControlsLayout:38) is now a second loose number beside X, and `SLOTS_TOP` still carries the removed settings button's height (TOP + SIZE + GAP). Derive X, the stage edge and the column top together from the scrollbar edge (EquipmentStorageLayout GRID_X + COLUMNS*SLOT + 10) plus SCROLLBAR_GAP.
