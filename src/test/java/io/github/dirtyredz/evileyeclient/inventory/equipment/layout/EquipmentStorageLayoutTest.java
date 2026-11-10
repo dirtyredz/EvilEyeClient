@@ -76,4 +76,38 @@ class EquipmentStorageLayoutTest {
         }
         assertEquals(track.bottom(), layout.thumb(layout.maxScroll()).bottom());
     }
+
+    @Test
+    void theCentredPanelStaysClearOfTheHotbarAndTheViewerBarAtEveryGuiScale() {
+        // Window heights of 1078 and 1440 px, 720 and 1080 at GUI scales 1-4, plus odd sizes.
+        int[] screenHeights = {1078, 719, 539, 359, 269, 1079 / 3, 1079 / 2, 480, 360, 300, 292, 293};
+        for (int height : screenHeights) {
+            for (int capacity : new int[]{9, 27, 54, 108}) {
+                EquipmentStorageLayout layout = EquipmentStorageLayout.of(640, height, capacity);
+                int margin = EquipmentStorageLayout.verticalMargin(height);
+                int top = (height - layout.height()) / 2;
+                if (height >= EquipmentStorageLayout.MIN_HEIGHT + 2 * EquipmentStorageLayout.VERTICAL_MARGIN) {
+                    assertTrue(top + layout.height() <= height - EquipmentStorageLayout.VERTICAL_MARGIN,
+                            "bottom " + (top + layout.height()) + " clears the hotbar on a " + height + " px screen");
+                    assertTrue(top >= EquipmentStorageLayout.VERTICAL_MARGIN);
+                }
+                assertTrue(layout.height() <= Math.max(EquipmentStorageLayout.MIN_HEIGHT, height - 2 * margin));
+                assertTrue(layout.visibleRows() >= 1);
+                // Scrolling absorbs the rest: the inventory block is always whole.
+                assertEquals(layout.height() - 82, layout.inventory(0).y());
+            }
+        }
+    }
+
+    @Test
+    void theMarginShrinksOnlyWhenTheMinimumPanelNeedsTheRoom() {
+        assertEquals(EquipmentStorageLayout.VERTICAL_MARGIN, EquipmentStorageLayout.verticalMargin(1078));
+        assertEquals(EquipmentStorageLayout.VERTICAL_MARGIN, EquipmentStorageLayout.verticalMargin(292));
+        assertEquals(17, EquipmentStorageLayout.verticalMargin(270));
+        assertEquals(4, EquipmentStorageLayout.verticalMargin(244));
+        assertEquals(EquipmentStorageLayout.MIN_HEIGHT, EquipmentStorageLayout.of(640, 270, 108).height());
+        EquipmentStorageLayout tall = EquipmentStorageLayout.of(640, 359, 108);
+        assertTrue(tall.maxScroll() > 0, "a big bag on a 359 px screen scrolls instead of growing into the hotbar");
+        assertEquals(8, tall.visibleRows());
+    }
 }

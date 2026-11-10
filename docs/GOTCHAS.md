@@ -229,3 +229,5 @@ Native category tooltip methods ignore parent visibility; the host-only tooltip 
 Hide individual tabs during out-of-viewport input dispatch, not merely their parent controller.
 Template text inputs extend beyond the template widget's nominal 18-pixel width: reserve the whole
 footer. The settings dock uses native categories; storage upgrade slots are available after returning.
+
+- Storage panel height: it is centred by vanilla, so the bottom margin equals the top one. Anything that adds height must go through `EquipmentStorageLayout.verticalMargin`, or the hotbar row slides under the HUD hotbar and EMI's bottom bar (0.15.5).

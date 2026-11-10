@@ -4,7 +4,7 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLay
 
 /**
  * Geometry of the Ender storage tab, relative to the panel: a 9-column storage grid level with the inventory below it
- * (x {@value #GRID_X}), growing a row at a time until the screen is full and scrolling whole rows after that; the
+ * (x {@value #GRID_X}), growing a row at a time until the screen (less {@value #VERTICAL_MARGIN} px above and below) is full and scrolling whole rows after that; the
  * inventory and hotbar keep the equipment panel's positions ({@code h-82}, {@code h-24}) so switching tabs never moves
  * them. Pure.
  */
@@ -19,13 +19,27 @@ public record EquipmentStorageLayout(int width, int height, int visibleRows, int
     public static final int INVENTORY_BLOCK = 94;
     private static final int GAP = 6;
     private static final int SCREEN_MARGIN = 4;
+    /**
+     * Clear space kept above and below the panel when the screen allows it: the vanilla hotbar and the recipe viewer's
+     * bottom bar (search field, buttons) occupy the bottom ~24 scaled pixels, so a taller panel would draw its hotbar
+     * row under them.
+     */
+    public static final int VERTICAL_MARGIN = 28;
 
     public static EquipmentStorageLayout of(int screenWidth, int screenHeight, int capacity) {
         int totalRows = Math.max(1, (Math.max(capacity, 0) + COLUMNS - 1) / COLUMNS);
-        int room = screenHeight - 2 * SCREEN_MARGIN - GRID_Y - GAP - INVENTORY_BLOCK;
+        int room = screenHeight - 2 * verticalMargin(screenHeight) - GRID_Y - GAP - INVENTORY_BLOCK;
         int rows = Math.max(1, Math.min(totalRows, room / SLOT));
         int height = Math.max(MIN_HEIGHT, GRID_Y + rows * SLOT + GAP + INVENTORY_BLOCK);
         return new EquipmentStorageLayout(WIDTH, height, rows, totalRows);
+    }
+
+    /**
+     * The margin kept above and below the centred panel: {@value #VERTICAL_MARGIN}, shrinking toward the bare screen
+     * margin only when the screen is too short to give the panel its minimum height (the panel never gets smaller).
+     */
+    public static int verticalMargin(int screenHeight) {
+        return Math.clamp((screenHeight - MIN_HEIGHT) / 2, SCREEN_MARGIN, VERTICAL_MARGIN);
     }
 
     /** True when the panel fits the screen with its margins (otherwise the tab cannot be shown). */

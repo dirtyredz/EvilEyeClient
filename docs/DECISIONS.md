@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-09 - Client 0.15.5 clamps the storage panel above the HUD hotbar
+
+`EquipmentStorageLayout` sized the panel to the screen less 4 px, centred, so on tall windows its hotbar row sat under the vanilla hotbar and EMI's bottom bar. The height now leaves `VERTICAL_MARGIN` (28 GUI px) above and below (symmetric because vanilla centres the screen); extra rows scroll. Below the point where the 236 px minimum panel needs the room the margin shrinks to as little as 4 px. Rejected: moving `topPos` up to dodge only the bottom (fights the vanilla/Sophisticated centring and hides the tab strip).
+
 ## 2026-11-09 - Client 0.15.4 embeds the real backpack settings menu
 
 Resolves the settings deferral below. `PanelBackpackSettingsScreen` subclasses the pinned native
