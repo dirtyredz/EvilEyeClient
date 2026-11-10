@@ -10,8 +10,10 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLay
 public final class PanelActionLayout {
     /** Button size, the action rail's and the sidebar's. */
     public static final int SIZE = 18;
-    /** Distance from the frame's right and bottom edges. */
+    /** Distance from the frame's bottom edge. */
     public static final int MARGIN = 8;
+    /** Distance from the frame's right edge (0.15.9: 5, so the Backpack dock has room beside the scrollbar). */
+    public static final int RIGHT_MARGIN = 5;
     private static final int GAP = 4;
 
     private PanelActionLayout() {
@@ -19,7 +21,7 @@ public final class PanelActionLayout {
 
     /** The trash button of a {@code width} x {@code height} panel. */
     public static Rect trash(int width, int height) {
-        return new Rect(width - MARGIN - SIZE, height - MARGIN - SIZE, SIZE, SIZE);
+        return new Rect(width - RIGHT_MARGIN - SIZE, height - MARGIN - SIZE, SIZE, SIZE);
     }
 
     /**
@@ -28,7 +30,7 @@ public final class PanelActionLayout {
      */
     public static Rect rail(int width, int height, int top, int contentRight) {
         Rect trash = trash(width, height);
-        int x = width - MARGIN - SIZE;
+        int x = width - RIGHT_MARGIN - SIZE;
         int bottom = trash.y() - GAP;
         if (x < contentRight + GAP || bottom - top < SIZE) {
             return null;

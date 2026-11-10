@@ -78,7 +78,11 @@ class BackpackControlsLayoutTest {
         Viewport widest = dock.viewport(1000, 100, 0);
         assertTrue(widest.clip().right() <= BackpackControlsLayout.X - 4, "never over the dock");
         for (Rect control : controls(dock)) {
-            assertFalse(widest.covers(control));
+            if (control.equals(dock.settings())) {
+                assertTrue(widest.covers(control), "an open tab hides the settings button (the screen hides it too)");
+            } else {
+                assertFalse(widest.covers(control));
+            }
         }
     }
 

@@ -7,19 +7,23 @@ import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionL
 import java.util.List;
 
 /**
- * Pure full-height Backpack dock geometry; widgets, slots, painting and input share these rectangles. Top to bottom: the
- * settings button, then every upgrade installation slot of the page as one contiguous 18 px column (the same pitch as the
- * storage grid, empty slots included). Each slot's enable switch and tab launcher are a 6 px strip attached to the
+ * Pure full-height Backpack dock geometry; widgets, slots, painting and input share these rectangles. The dock is every
+ * upgrade installation slot of the page as one contiguous 18 px column (the same pitch as the storage grid, empty slots
+ * included), starting at y 50 (below the frame top and the old button row). The settings button is not in the column: it sits left of the storage grid,
+ * level with the grid's top. Each slot's enable switch and tab launcher are a 6 px strip attached to the
  * slot's right edge, on the slot's own row (the switch on top, the launcher below it), so a row never grows taller than
  * its slot. The page arrows sit at the bottom, and only when the slots overflow one page.
  */
 public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
     public static final int SIZE = 18;
     /**
-     * The slot column's x. The column's outline starts one pixel left of it, clear of the storage scrollbar (ends at 284);
-     * the strip ends {@value #STRIP_RIGHT} pixels right of it, early enough that the action rail (x 314) keeps its place.
+     * The slot column's x. The column's outline starts one pixel left of it, {@value #SCROLLBAR_GAP} pixels clear of the
+     * storage scrollbar (ends at 284); the strip ends {@value #STRIP_RIGHT} pixels right of it, early enough that the
+     * action rail (x 317, {@link PanelActionLayout#RIGHT_MARGIN} from the frame) keeps its own gap.
      */
-    public static final int X = 286;
+    public static final int X = 289;
+    /** Clear pixels between the storage scrollbar and the slot column's outline. */
+    public static final int SCROLLBAR_GAP = 4;
     public static final int SWITCH_WIDTH = 6;
     public static final int SWITCH_HEIGHT = 12;
     public static final int TAB_EDGE = 3;
@@ -28,15 +32,19 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
     private static final int GAP = 4;
     private static final int MARGIN = PanelActionLayout.MARGIN;
     private static final int TOP = EquipmentTab.FRAME_TOP + GAP;
+    /** Where the slot column starts: unchanged since 0.15.6 (it used to sit under the settings button). */
+    private static final int SLOTS_TOP = TOP + SIZE + GAP;
+    /** The upgrade tab stage's right edge: unchanged by the dock's x. */
+    private static final int STAGE_RIGHT = 282;
     private static final int PAGER_HEIGHT = SIZE * 2 + GAP;
 
+    /** The settings button: left of the storage grid, its top level with the grid's top. */
     public Rect settings() {
-        return new Rect(X, TOP, SIZE, SIZE);
+        return new Rect(EquipmentStorageLayout.GRID_X - GAP - SIZE, EquipmentStorageLayout.GRID_Y, SIZE, SIZE);
     }
 
-    /** Where the contiguous slot column starts: below the settings button. */
     private int slotsTop() {
-        return settings().bottom() + GAP;
+        return SLOTS_TOP;
     }
 
     /**
@@ -102,13 +110,13 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
         return pages() > 1 ? new Rect(X, height - MARGIN - SIZE, SIZE, SIZE) : null;
     }
 
-    /** Full frame height, including the slot outlines and the strip; the wheel pages anywhere in this column. */
+    /** The slot column's full height, including the slot outlines and the strip; the wheel pages anywhere in it. */
     public Rect dock() {
-        return new Rect(X - 1, TOP, STRIP_RIGHT + 1, height - MARGIN - TOP);
+        return new Rect(X - 1, SLOTS_TOP, STRIP_RIGHT + 1, height - MARGIN - SLOTS_TOP);
     }
 
     public List<Rect> reserved() {
-        return List.of(dock());
+        return List.of(dock(), settings());
     }
 
     /** The independent action rail stays to the right of the full-height dock. */
@@ -118,7 +126,7 @@ public record BackpackControlsLayout(int width, int height, int upgradeSlots) {
     /** The area an open upgrade tab may cover: inside the frame, left of the dock. */
     public Rect stage() {
         int top = EquipmentTab.FRAME_TOP + GAP;
-        return new Rect(MARGIN, top, X - GAP - MARGIN, height - MARGIN - top);
+        return new Rect(MARGIN, top, STAGE_RIGHT - MARGIN, height - MARGIN - top);
     }
 
     /**

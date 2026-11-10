@@ -1,6 +1,7 @@
 package io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack;
 
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentLayout.Rect;
+import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentStorageLayout;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.EquipmentTab;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.PanelActionLayout;
 import org.junit.jupiter.api.Test;
@@ -13,18 +14,19 @@ import static org.junit.jupiter.api.Assertions.*;
 class BackpackVerticalDockTest {
     private static final int[] HEIGHTS = {236, 264, 360, 540};
     private static final int[] COUNTS = {0, 1, 3, 5, 7, 9, 100};
+    /** The first upgrade slot's top since 0.15.6; 0.15.9 moves the settings button away without moving the column. */
+    private static final int UPGRADE_TOP = 50;
 
     @Test
     void fullHeightColumnKeepsControlsAndSlotOutlinesDisjointOnEveryPage() {
         for (int height : HEIGHTS) {
             for (int count : COUNTS) {
                 BackpackControlsLayout dock = new BackpackControlsLayout(340, height, count);
-                assertEquals(EquipmentTab.FRAME_TOP + 4, dock.dock().y());
+                assertEquals(UPGRADE_TOP, dock.dock().y(), "the dock starts at the first slot");
                 assertEquals(height - PanelActionLayout.MARGIN, dock.dock().bottom());
                 int seen = 0;
                 for (int page = 0; page < dock.pages(); page++) {
                     List<Rect> visible = new ArrayList<>();
-                    visible.add(dock.settings());
                     if (dock.previous() != null) {
                         visible.add(dock.previous());
                         visible.add(dock.next());
@@ -34,7 +36,7 @@ class BackpackVerticalDockTest {
                         if (cell == null) continue;
                         seen++;
                         visible.add(cell);
-                        assertEquals(dock.settings().x(), cell.x());
+                        assertEquals(BackpackControlsLayout.X, cell.x());
                         visible.add(dock.toggle(slot, page));
                         visible.add(dock.launcher(slot, page));
                     }
@@ -42,9 +44,12 @@ class BackpackVerticalDockTest {
                     assertNotNull(rail, "the action rail keeps its place beside the dock");
                     visible.add(rail);
                     visible.add(PanelActionLayout.trash(340, height));
+                    visible.add(dock.settings());
+                    Rect scrollbar = EquipmentStorageLayout.of(1000, height, 500).scrollbar();
+                    visible.add(scrollbar);
                     for (int i = 0; i < visible.size(); i++) {
                         Rect r = visible.get(i);
-                        assertTrue(r.x() >= BackpackControlsLayout.X - 1 && r.right() < 340, r.toString());
+                        assertTrue(r.x() > 0 && r.right() < 340, r.toString());
                         assertTrue(r.y() > EquipmentTab.FRAME_TOP && r.bottom() < height, r.toString());
                         for (int j = i + 1; j < visible.size(); j++) {
                             assertFalse(r.intersects(visible.get(j)), r + " overlaps " + visible.get(j));
@@ -81,7 +86,7 @@ class BackpackVerticalDockTest {
                         if (cell == null) continue;
                         cells++;
                         if (previous == null) {
-                            assertEquals(settings.bottom() + 4, cell.y(), "the column starts right under the settings button");
+                            assertEquals(UPGRADE_TOP, cell.y(), "the column's first slot has not moved since 0.15.8");
                         } else {
                             assertEquals(previous.bottom(), cell.y(), "slot " + slot + " touches the one above (no gap, no controls between)");
                         }
@@ -146,8 +151,40 @@ class BackpackVerticalDockTest {
             assertEquals(18, settings.height());
             assertTrue(settings.x() > 0 && settings.right() < 340);
             assertTrue(settings.y() > EquipmentTab.FRAME_TOP && settings.bottom() < height);
-            assertTrue(dock.dock().y() <= settings.y(), "it is the top of the dock");
-            assertEquals(settings.x(), dock.slotCell(0, 0).x(), "and lines up with the slot column");
+        }
+    }
+
+    @Test
+    void theSlotColumnKeepsAClearGapFromTheScrollbarAndTheRail() {
+        for (int height : HEIGHTS) {
+            Rect scrollbar = EquipmentStorageLayout.of(1000, height, 500).scrollbar();
+            assertNotNull(scrollbar);
+            BackpackControlsLayout dock = new BackpackControlsLayout(340, height, 7);
+            Rect block = dock.slotBlock(0);
+            assertTrue(block.x() - scrollbar.right() >= 4, "slot block starts " + (block.x() - scrollbar.right()) + " px right of the scrollbar");
+            assertTrue(dock.dock().x() - scrollbar.right() >= 4, "the outline column too");
+            assertEquals(scrollbar.right() + BackpackControlsLayout.SCROLLBAR_GAP + 1, block.x());
+            Rect rail = dock.rail(EquipmentStorageLayout.of(340, height, 500).contentRight());
+            assertNotNull(rail);
+            assertTrue(rail.x() - dock.dock().right() >= 4, "the rail keeps 4 px from the strip");
+            assertTrue(rail.right() < 340);
+        }
+    }
+
+    /** 0.15.8 put the button above the column, higher than the grid; the owner wants it left of the grid, level with its top. */
+    @Test
+    void theSettingsButtonSitsLeftOfTheStorageGridLevelWithItsTop() {
+        for (int height : HEIGHTS) {
+            for (int count : COUNTS) {
+                BackpackControlsLayout dock = new BackpackControlsLayout(340, height, count);
+                Rect settings = dock.settings();
+                EquipmentStorageLayout storage = EquipmentStorageLayout.of(1000, height, 100);
+                assertEquals(storage.cell(0, 0).y(), settings.y(), "top level with the storage grid's top");
+                assertTrue(settings.right() < storage.cell(0, 0).x(), "left of the grid");
+                assertTrue(settings.x() >= 1 && settings.y() > EquipmentTab.FRAME_TOP && settings.bottom() < height);
+                assertFalse(settings.intersects(dock.dock()));
+                assertTrue(dock.reserved().contains(settings), "EMI etc. keep off it");
+            }
         }
     }
 

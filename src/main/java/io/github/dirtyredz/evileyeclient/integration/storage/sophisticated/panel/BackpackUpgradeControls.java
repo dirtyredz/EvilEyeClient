@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 /**
  * The Backpack tab's dock widgets and the native controls placed in it: the settings button (Sophisticated's own
@@ -111,13 +112,14 @@ final class BackpackUpgradeControls {
      * Reads the controller's tabs (by upgrade slot) and places every dock widget and native switch for a panel at
      * ({@code left}, {@code top}). {@code switches} is the screen's live switch set; {@code remove} drops a widget from
      * the screen (switches the native listener replaced stay in the screen's children otherwise).
+     * {@code coveredByOpenTab} says which part of the panel an open upgrade tab hides; the settings button hides with it.
      */
     void place(UpgradeSettingsTabControl control, int left, int top, Set<ToggleButton<Boolean>> switches,
-               Consumer<GuiEventListener> remove) {
+               Consumer<GuiEventListener> remove, Predicate<Rect> coveredByOpenTab) {
         tabs = tabsBySlot(control);
         openTab = BackpackUpgradeViewport.open(control);
         page = dock.clampPage(page);
-        put(settings, dock.settings(), left, top, true);
+        put(settings, dock.settings(), left, top, !coveredByOpenTab.test(dock.settings()));
         for (int slot = 0; slot < launchers.size(); slot++) {
             put(launchers.get(slot), dock.launcher(slot, page), left, top, tabs.get(slot) != null);
         }

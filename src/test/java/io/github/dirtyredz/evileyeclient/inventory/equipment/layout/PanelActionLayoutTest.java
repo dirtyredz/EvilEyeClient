@@ -14,7 +14,7 @@ class PanelActionLayoutTest {
     void trashSitsInsideTheBottomRightCorner() {
         for (int height : new int[]{224, 236, 344, 500}) {
             Rect trash = PanelActionLayout.trash(340, height);
-            assertEquals(340 - 8, trash.right());
+            assertEquals(340 - PanelActionLayout.RIGHT_MARGIN, trash.right());
             assertEquals(height - 8, trash.bottom());
             assertTrue(trash.x() > 0 && trash.y() > EquipmentTab.FRAME_TOP);
         }

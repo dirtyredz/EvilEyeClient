@@ -215,7 +215,7 @@ moving or un-nesting that class silently breaks Dank fills; change DankRecipeTra
 
 The dock is one contiguous 18 px slot column (0.15.6; 0.15.3-0.15.5 stacked slot, switch and launcher per upgrade, 60 px apart,
 which scattered the slots). Each slot's enable switch (6x12) and tab launcher (6x6 chevron) are a strip attached to the slot's right edge.
-Paint `BackpackControlsLayout.slotBlock(page)` as one SlotGroup; the strip overlaps the outline's last pixel on purpose (the action rail at x 314 needs the dock to end by 310).
+Paint `BackpackControlsLayout.slotBlock(page)` as one SlotGroup; the strip overlaps the outline's last pixel on purpose (0.15.9: the dock ends at 313 and the action rail starts at 317, 5 px from the right edge via `PanelActionLayout.RIGHT_MARGIN`; widening the strip or the scrollbar gap needs the rail margin cut further). The settings button is left of the storage grid (x 90, y 54), under the open upgrade tab's stage, so the screen hides it while a tab covers it.
 Sophisticated's settings glyph (UV 16,96) is dark grey: it needs a light button face (0.15.5 drew it on the dark one and it vanished). Keep the column right of the storage scrollbar,
 not merely right of the inventory. The native settings button still opens a separate server menu;
 its ghost slots and settings containers cannot be hosted on the current BackpackContainer.

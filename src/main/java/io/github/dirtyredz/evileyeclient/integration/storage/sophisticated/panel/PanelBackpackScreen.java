@@ -177,7 +177,7 @@ public final class PanelBackpackScreen extends StorageScreenBase<BackpackContain
             return;
         }
         viewport.place(control, dock, leftPos, topPos);
-        controls.place(control, leftPos, topPos, access().evileye$upgradeSwitches(), this::removeWidget);
+        controls.place(control, leftPos, topPos, access().evileye$upgradeSwitches(), this::removeWidget, viewport::covers);
         relocate();
         UpgradeSettingsTab<?> open = BackpackUpgradeViewport.open(control);
         laidOut = new State(control, open, open == null ? 0 : open.getWidth(), open == null ? 0 : open.getHeight(),
