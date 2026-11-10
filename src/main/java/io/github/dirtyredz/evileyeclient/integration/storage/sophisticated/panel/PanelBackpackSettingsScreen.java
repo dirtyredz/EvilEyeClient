@@ -1,6 +1,6 @@
 package io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel;
 
-import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.EmbeddedBackpackScreens;
+import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.SettingsReturnSwap;
 import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.mixin.SettingsScreenAccess;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.EquipmentView;
 import io.github.dirtyredz.evileyeclient.inventory.equipment.layout.backpack.BackpackSettingsLayout;
@@ -33,6 +33,7 @@ public final class PanelBackpackSettingsScreen extends BackpackSettingsScreen
     private final SettingsGhostSlots ghosts = new SettingsGhostSlots();
     private BackpackSettingsLayout layout;
     private boolean returning;
+    private String exitTrigger = "escape-key";
 
     public PanelBackpackSettingsScreen(SettingsContainerMenu<?> menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -69,6 +70,7 @@ public final class PanelBackpackSettingsScreen extends BackpackSettingsScreen
     @Override protected void containerTick() {
         super.containerTick();
         if (width < imageWidth + 8 || height < imageHeight + 8) {
+            exitTrigger = "window-too-small";
             sendStorageInventoryScreenOpenMessage();
         } else {
             shell.rebuildIfTabsChanged(minecraft.player, PanelTab.BACKPACK, this::rebuildWidgets);
@@ -139,7 +141,7 @@ public final class PanelBackpackSettingsScreen extends BackpackSettingsScreen
     @Override protected void sendStorageInventoryScreenOpenMessage() {
         if (!returning) {
             returning = true;
-            EmbeddedBackpackScreens.settingsLeaving(menu.getStorageWrapper().getContentsUuid().orElse(null));
+            SettingsReturnSwap.exitRequested(exitTrigger, menu.getStorageWrapper().getContentsUuid().orElse(null));
             super.sendStorageInventoryScreenOpenMessage();
         }
     }

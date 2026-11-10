@@ -199,12 +199,7 @@ height, moves closed tabs' detached children too, clips drawing/input/tooltips a
 Settings ghost slots are classified UPGRADE (direct input only), and the action rail is suppressed.
 Escape/native return uses Sophisticated's packet and Tweaks' existing cursor-preserving return.
 
-**Settings return (0.15.7).** Leaving panel settings sends Sophisticated's open-backpack request, which makes the server
-open a native `BackpackContainer` (the client builds a native `BackpackScreen`) before Tweaks reopens the embedded menu. `PanelBackpackSettingsScreen` records the exit
-(`EmbeddedBackpackScreens.settingsLeaving`), and `EmbeddedBackpackScreens` swaps that one native `BackpackScreen` for a
-`PanelBackpackScreen` over the native menu in `ScreenEvent.Opening`. The swap is guarded separately by the same
-`BackpackSettingsTransition` check: same connection and contents UUID, within 40 ticks, once per exit. So no native frame
-draws, and Tweaks' embedded menu replaces the stand-in when it arrives.
+**Settings return (0.15.7, reworked 0.15.8).** Leaving panel settings (Escape, the Back tab or the open key) makes the server open a native `BackpackContainer` (the client builds a native `BackpackScreen`) before Tweaks reopens the embedded menu. Sophisticated's provider asks for no client-side close, so the settings screen is still current when that screen opens. `SettingsReturnSwap` (decision: pure `SettingsReturnPolicy`) swaps it in `ScreenEvent.Opening` for a `PanelBackpackScreen` over the native menu when the current screen is `PanelBackpackSettingsScreen` and the contents UUID matches, so no native frame draws; Tweaks' embedded menu replaces the stand-in when it arrives. Each decision is logged (`[EvilEye/settings-return]`).
 
 **Ender tab.** 9-column grid at x=112 above the unchanged inventory block; it grows by whole rows, then scrolls (wheel over the grid)
 with stable slot indices: scrolled-out slots are moved off the panel so they get no hover, drag or gesture. The locked source slot is

@@ -5,7 +5,6 @@ import io.github.dirtyredz.evileyeclient.integration.storage.sophisticated.panel
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackScreen;
 import net.p3pp3rf1y.sophisticatedbackpacks.client.gui.BackpackSettingsScreen;
 import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackSettingsContainerMenu;
 import net.p3pp3rf1y.sophisticatedcore.common.gui.StorageContainerMenuBase;
@@ -14,7 +13,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
-import java.util.UUID;
 import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
 
 /**
@@ -26,9 +24,6 @@ import net.p3pp3rf1y.sophisticatedbackpacks.common.gui.BackpackContainer;
 public final class EmbeddedBackpackScreens {
     public static final String MOD_ID = "sophisticatedbackpacks";
     private static final BackpackSettingsTransition SETTINGS = new BackpackSettingsTransition();
-    /** Settings leaving for the inventory; {@link #RETURN_KEY} stands in for the (by then closed) settings screen. */
-    private static final BackpackSettingsTransition RETURN = new BackpackSettingsTransition();
-    private static final Object RETURN_KEY = new Object();
     private static boolean registered;
 
     private EmbeddedBackpackScreens() {
@@ -39,7 +34,9 @@ public final class EmbeddedBackpackScreens {
         if (!registered) {
             registered = true;
             NeoForge.EVENT_BUS.addListener(ScreenEvent.Opening.class, EmbeddedBackpackScreens::opening);
-            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> { SETTINGS.reset(); RETURN.reset(); });
+            NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> { SETTINGS.reset(); SettingsReturnSwap.reset(); });
+            NeoForge.EVENT_BUS.addListener(ScreenEvent.Closing.class, event -> SettingsReturnSwap.closing(event.getScreen()));
+            SettingsReturnSwap.registered();
         }
         Minecraft minecraft = Minecraft.getInstance();
         if (!(menu instanceof BackpackContainer backpack) || minecraft.player == null || backpack.getNumberOfStorageInventorySlots() < 1) {
@@ -59,28 +56,14 @@ public final class EmbeddedBackpackScreens {
         }
     }
 
-    /**
-     * The panel's settings screen asks the server to reopen the backpack. Evil Eye Tweaks answers that with a native
-     * menu first and the embedded one a server task later, so the native screen's opening is swapped in {@link #opening}.
-     */
-    public static void settingsLeaving(UUID backpack) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level != null) {
-            RETURN.reset();
-            RETURN.begin(RETURN_KEY, mc.getConnection(), backpack, mc.level.getGameTime());
-        }
-    }
-
     private static void opening(ScreenEvent.Opening event) {
         Minecraft mc = Minecraft.getInstance();
-        if (event.getNewScreen() instanceof BackpackScreen screen && screen.getMenu().getClass() == BackpackContainer.class
-                && mc.player != null && mc.level != null
-                && RETURN.consume(RETURN_KEY, mc.getConnection(),
-                screen.getMenu().getStorageWrapper().getContentsUuid().orElse(null), mc.level.getGameTime())) {
-            // Settings -> back: the native menu is a one-tick stand-in the server replaces with the embedded one.
-            // Show the panel over it from the first frame instead of the native screen.
-            event.setNewScreen(new PanelBackpackScreen(screen.getMenu(), mc.player.getInventory(), screen.getTitle()));
-        } else if (event.getNewScreen() instanceof BackpackSettingsScreen screen
+        Screen replacement = SettingsReturnSwap.opening(event.getCurrentScreen(), event.getNewScreen());
+        if (replacement != event.getNewScreen()) {
+            event.setNewScreen(replacement);
+            return;
+        }
+        if (event.getNewScreen() instanceof BackpackSettingsScreen screen
                 && !(screen instanceof PanelBackpackSettingsScreen)
                 && screen.getMenu() instanceof BackpackSettingsContainerMenu menu
                 && mc.player != null && mc.level != null

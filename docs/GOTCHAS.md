@@ -236,11 +236,24 @@ footer. The settings dock uses native categories; storage upgrade slots are avai
 
 - Storage panel height: it is centred by vanilla, so the bottom margin equals the top one. Anything that adds height must go through `EquipmentStorageLayout.verticalMargin`, or the hotbar row slides under the HUD hotbar and EMI's bottom bar (0.15.5).
 
-## Settings back flash (0.15.7)
+## Settings back flash (0.15.7, corrected 0.15.8)
 
-Back/Escape on the panel's settings screen sends Sophisticated's `BackpackOpenPayload`; the server opens a plain native
+Leaving the panel's settings screen sends Sophisticated's `BackpackOpenPayload`; the server opens a plain native
 `BackpackContainer` and Evil Eye Tweaks (`BackpackSettingsReturn`) swaps in the embedded menu in a server task, so the
-client first builds a native `BackpackScreen`. `EmbeddedBackpackScreens.opening` replaces that screen with a
-`PanelBackpackScreen` over the native menu, only within 40 ticks of the settings screen's own exit request
-(`settingsLeaving`); the embedded menu's arrival then swaps in the final screen. Do not rely on `mc.screen` there:
-the server's container-close packet has already cleared it.
+client first builds a native `BackpackScreen`. Facts that bit, from the decompiled jars:
+
+- **Three controls send the payload, only one through our override.** Escape reaches `sendStorageInventoryScreenOpenMessage`
+  (overridden); the settings screen's **Back tab** (`BackToBackpackTab.onTabIconClicked`) and the open-backpack key send the
+  payload directly. 0.15.7 armed its swap from the override, so the Back tab never armed it. Do not key a swap on one control.
+- **The settings screen is still the current screen when the native one opens.** `SophisticatedMenuProvider(..., false)` makes
+  `ServerPlayer.openMenu` skip the client-side container close, so no close packet clears `mc.screen`; `Minecraft.setScreen`
+  posts `ScreenEvent.Opening(current=settings, new=native)` and calls `settings.removed()` only afterwards. The 0.15.7 note
+  that the close packet had already cleared it was wrong. `SettingsReturnSwap` therefore swaps when `event.getCurrentScreen()`
+  is the panel settings screen and the new screen is a native `BackpackScreen` over an exact `BackpackContainer` with the same
+  contents UUID (`SettingsReturnPolicy`); no timer, no armed state.
+- The stand-in `PanelBackpackScreen` is replaced when the embedded menu arrives (a different menu from Tweaks' screen factory).
+- If a future Sophisticated sends the close first, the settings screen is closed before the opening: the log then says
+  `origin=CLOSED_EARLIER ... rejected` (reported, not swapped).
+
+Every decision logs at INFO with the prefix `[EvilEye/settings-return]` (one line each; nothing per tick). Read those lines
+first when this regresses.
