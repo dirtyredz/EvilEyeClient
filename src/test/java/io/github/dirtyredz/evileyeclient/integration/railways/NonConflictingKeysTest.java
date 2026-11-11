@@ -26,7 +26,7 @@ class NonConflictingKeysTest {
     @Test
     void noRailwaysMeansNoExemption() {
         assertFalse(NonConflictingKeys.bothIn(null, "a", "b"));
-        assertFalse(NonConflictingKeys.exempt("a", "b"));
+        assertFalse(NonConflictingKeys.exempt(null, null));
     }
 
     @Test

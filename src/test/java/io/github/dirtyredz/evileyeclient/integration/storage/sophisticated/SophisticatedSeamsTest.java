@@ -31,7 +31,9 @@ class SophisticatedSeamsTest {
         String mods = Files.readString(Path.of("src/main/resources/META-INF/neoforge.mods.toml"));
         assertTrue(mods.contains("config=\"evileye_client.sophisticated.mixins.json\""));
         String gate = Files.readString(Path.of("src/main/java/io/github/dirtyredz/evileyeclient/integration/storage/sophisticated/SophisticatedMixinGate.java"));
-        assertTrue(gate.contains("Dist.CLIENT") && gate.contains("\"sophisticatedcore\""), "client and Sophisticated Core only");
+        assertTrue(gate.contains("extends OptionalClientMixinGate") && gate.contains("\"sophisticatedcore\""), "Sophisticated Core only");
+        String base = Files.readString(Path.of("src/main/java/io/github/dirtyredz/evileyeclient/integration/OptionalClientMixinGate.java"));
+        assertTrue(base.contains("Dist.CLIENT"), "the shared gate keeps every optional mixin client-only");
     }
 
     @Test

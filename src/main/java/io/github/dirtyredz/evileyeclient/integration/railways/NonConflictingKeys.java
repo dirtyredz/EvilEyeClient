@@ -3,6 +3,7 @@ package io.github.dirtyredz.evileyeclient.integration.railways;
 import java.lang.reflect.Field;
 import java.util.Collection;
 import java.util.Optional;
+import net.minecraft.client.KeyMapping;
 
 /**
  * Which key bindings Steam 'n' Rails declares as never conflicting with each other ({@code CRKeys.NON_CONFLICTING_KEYMAPPINGS}).
@@ -19,7 +20,7 @@ public final class NonConflictingKeys {
     private NonConflictingKeys() {}
 
     /** True when both bindings are in Railways' exempt set (vanilla then must not report them as conflicting). */
-    public static boolean exempt(Object a, Object b) {
+    public static boolean exempt(KeyMapping a, KeyMapping b) {
         return bothIn(railways(), a, b);
     }
 

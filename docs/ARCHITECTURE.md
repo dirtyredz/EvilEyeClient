@@ -255,6 +255,7 @@ The crafting-grid keys and their server protocol were removed in 0.3.2.
 | JEI | `integration/jei/ScreenAreasJeiPlugin`, `integration/professions/ProfessionsJeiPlugin` | JEI's `@JeiPlugin` scan |
 | EMI | `integration/emi/ScreenAreasEmiPlugin` | EMI's `@EmiEntrypoint` scan |
 | Thirst Was Taken | `integration/thirst/*` | `ModList.isLoaded("thirst")` in `ClientBootstrap` |
+| Steam 'n' Rails | `integration/railways/NonConflictingKeys`, `railways/mixin/KeyEntryConflictMixin`, `RailwaysMixinGate` | Client-only; the mixin applies only with `railways` loaded. Optional-mod mixin configs (EMI, Sophisticated, Dank, Interstellaris, Railways) share `integration/OptionalClientMixinGate` (client-only plus one required mod id) |
 
 
 ## Inventory actions (0.5.1)
