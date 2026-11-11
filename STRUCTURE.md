@@ -87,6 +87,8 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/`; every bullet be
 - `src/main/java/io/github/dirtyredz/evileyeclient/integration/thirst/` — Thirst Was Taken overlay and tooltip adapters
 - `src/main/java/io/github/dirtyredz/evileyeclient/integration/interstellaris/` — loader gate and null-camera policy
 - `src/main/java/io/github/dirtyredz/evileyeclient/integration/interstellaris/mixin/` — ShipGravity orientation guard; nothing else may live here
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/railways/` — loader gate and `NonConflictingKeys` (reflective read of Railways' exempt key set)
+- `src/main/java/io/github/dirtyredz/evileyeclient/integration/railways/mixin/` — `KeyEntryConflictMixin` (Controls-screen conflict rule); nothing else may live here
 - `src/main/java/io/github/dirtyredz/evileyeclient/integration/settings/` — exposes only the local CLIENT spec to the settings screen (`OwnedConfigDiscovery`); remote providers arrive through `tweaks/TweaksSettingsBridge`
 - `src/main/resources/` — `META-INF/neoforge.mods.toml`, one mixin config per feature, lang, generated textures, `assets/minecraft/atlases/gui.json`, `assets/appleskin/` (re-skinnable default food sheet)
 - `src/test/java/io/github/dirtyredz/evileyeclient/` — pure JUnit tests mirroring the feature packages
@@ -134,7 +136,7 @@ Package root `src/main/java/io/github/dirtyredz/evileyeclient/`; every bullet be
 | Cosmetic armour display | `inventory/cosmeticarmor/CosmeticArmorState`, `CosmeticArmorRenderPolicy` (pure), `CosmeticArmorRenderScope`, `CosmeticArmorRendering`, `CosmeticArmorSettings`, `mixin/PlayerRendererMixin` | Draws own and other players' cosmetic armour by swapping the armour list around the player render |
 | Curios entry | `integration/curios/CuriosEquipmentIntegration`, `mixin/CuriosClientEventHandlerMixin`, `mixin/CuriosButtonMixin` | Replace only Curios's opening request with the panel's, when available |
 | Tweaks hand-off | `integration/tweaks/TweaksBridge` (enqueue and the one receive loop), `EquipmentTweaksBridge` (installs `TweaksPanelOpener` as the panel's `PanelOpener`), `EquipmentStorageTweaksBridge` (registers `EmbeddedStorageTabs` into the panel), `CosmeticArmorTweaksBridge`, `SortTweaksBridge`, `TransferTweaksBridge`, `RefillTweaksBridge`, `TweaksSettingsBridge` | Each bridge owns its feature's messages; `TweaksBridge.process` checks the sender, offers each message to every bridge's `accept` and warns on unknown ones |
-| Other integrations | `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*`, `storage/dank/*`, `interstellaris/*` | Optional mods, each loaded only when present |
+| Other integrations | `jei/*`, `emi/*` (incl. `EquipmentEmiPlugin`), `enderio/EnderScreenDepth`, `professions/*`, `thirst/*`, `storage/dank/*`, `interstellaris/*`, `railways/*` | Optional mods, each loaded only when present |
 
 ## Dependency direction
 

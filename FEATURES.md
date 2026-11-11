@@ -1,5 +1,9 @@
 # Features
 
+## Railways keybinds on the Controls screen (0.15.10)
+
+With Steam 'n' Rails installed, its keybinds that it lists as non-conflicting no longer show as conflicting with each other in the Controls screen.
+
 ## Client 0.9 settings and equipment
 
 Equipment slot groups paint like CozyUI (alternating cells, rounded outline, crafting arrow) from the active

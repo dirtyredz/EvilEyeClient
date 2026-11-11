@@ -154,6 +154,7 @@ If both a settings save and its rollback fail, the editor rereads and validates 
 
 - IMC streams consume rejected messages too: keep exactly one incoming dispatcher. A downstream Stream.filter
   is not a queue filter. Mixed-queue tests exercise FML's consuming queue, not only accept functions.
+- Steam 'n' Rails 0.3.0-beta.2's `MixinKeyBindsListKeyEntry` targets the pre-1.21 `screens.controls.KeyBindsList$KeyEntry`, so it never applies and the pack audit lists it as a missing target (allow-listed in the pack, `dk-2d33cee0`; that warning cannot be silenced without patching its jar). `integration/railways` re-applies the rule on `screens.options.controls.KeyBindsList$KeyEntry` by wrapping the `same` call in `refreshEntry`, reading `CRKeys.NON_CONFLICTING_KEYMAPPINGS` reflectively. If Railways fixes its target, both wraps run and agree; remove ours then.
 - Interstellaris 0.6.1 orientation dereferences a null Ponder scene-camera entity. Guard orientation at HEAD,
   never disable ship tilt globally. Audit the exact descriptor after upstream updates.
 - Pause render checks must retain an entry after an initially crowded init. Never log or exhaustively search

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.dirtyredz.evileyeclient.integration.railways.mixin",
+  "plugin": "io.github.dirtyredz.evileyeclient.integration.railways.RailwaysMixinGate",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "KeyEntryConflictMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

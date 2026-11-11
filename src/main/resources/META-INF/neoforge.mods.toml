@@ -95,3 +95,7 @@ config="evileye_client.interstellaris.mixins.json"
 # Sophisticated Core seams for the panel's Backpack tab: client only, gated on sophisticatedcore.
 [[mixins]]
 config="evileye_client.sophisticated.mixins.json"
+
+# Steam 'n' Rails's Controls-screen key-conflict mixin targets a pre-1.21 class; ours applies the same rule. Client only, gated on railways.
+[[mixins]]
+config="evileye_client.railways.mixins.json"

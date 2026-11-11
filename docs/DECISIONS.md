@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-11-11 - Client 0.15.10 carries Railways' Controls-screen conflict fix
+
+Railways 0.3.0-beta.2 never applies its `KeyBindsList$KeyEntry` wrap because the class moved in 1.21. We re-implement the behaviour (not the code) in a client mixin gated on `railways`, reading its exempt key set by reflection so there is no compile dependency and an absent or changed Railways means vanilla behaviour. **Rejected:** repacking the Railways jar; waiting for upstream; a Railways compile dependency.
+
 ## 2026-11-09 - Client 0.15.6 contiguous Backpack dock and visible settings
 
 The dock shows the settings button, then all upgrade slots as one column with switch and launcher beside each slot. The launcher shrank from an 18 px button to a 6x6 chevron because the panel has only 25 px between the scrollbar and the action rail. The settings screen keeps the storage tabs' vertical margin and draws its category tabs in front of the frame. **Rejected:** widening the panel (shared 340 px width, 363 px screens), a launcher column (no room beside the rail), showing the inventory in settings (the menu has no player slots).

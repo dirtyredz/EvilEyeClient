@@ -316,3 +316,9 @@ EnderChests 1.0: `EnderChests.CURIO_SCANNER` and `IOpenable.Type` BAG / POUCH, u
   the JEI registry name as id, category `VanillaEmiRecipeCategories.CRAFTING`.
 - `StandardRecipeHandler.renderMissing(recipe, inventory, widgets, draw)` (static, `@Internal`) for the highlight;
   `EmiPlayerInventory(List<EmiStack>)` and its public `inventory` map.
+
+## Steam 'n' Rails 0.3.0-beta.2 Controls-screen conflicts (0.15.10)
+
+- `com.railwayteam.railways.registry.CRKeys.NON_CONFLICTING_KEYMAPPINGS`: `public static final Set<KeyMapping>`, read by reflection (`NonConflictingKeys`).
+- Vanilla/NeoForge 21.1.265: `KeyBindsList$KeyEntry.refreshEntry` calls `KeyMapping.same(KeyMapping)` once, as `this.key.same(other)`; `KeyEntryConflictMixin` wraps it. The `keymapping.hasKeyModifierConflict(key)` branch (modifier-key vs bound key) is deliberately untouched.
+- Audit: pack `tools/testing/client_mixin/run.cjs` must show `KeyEntryConflictMixin` applied; Railways' own stale mixin still reports as a missing target (allow-listed in the pack).
